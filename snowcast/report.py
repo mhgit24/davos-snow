@@ -8,7 +8,7 @@ from zoneinfo import ZoneInfo
 from . import avalanche as av
 from . import config
 from .patterns import PATTERNS
-from . import safer, snowreport
+from . import layout, safer, snowreport
 
 TZ = ZoneInfo(config.TIMEZONE)
 
@@ -80,41 +80,45 @@ def render(fc, pats, regions, ind, raw, failed, run_utc, frames=None, sp=None):
     }
 
     # ------------------------------------------------------------ sections
-    body = f"""
-<header>
- <div class=wrap>
-  <p class=kick>Davos Klosters snow &amp; avalanche outlook · updated {now:%a %d %b %Y, %H:%M}</p>
-  <h1>{e(headline)}</h1>
-  <p class=sub>{e(sub)}</p>
-  <div class=figs>{figs}{lvl_fig}</div>
-  <div class=chartbox>
-   <div class=chartbar><span>Daily new snow, cm (bar: median · line: 10–90 % range · colour: weather pattern)</span>
+    chart_html = f"""<div class=chartbox>
+   <div class=chartbar><span>Daily new snow, cm</span>
     <select id=pt aria-label="Forecast point">{''.join(f'<option value={i}{" selected" if i == chart["summit"] else ""}>{e(p["meta"]["name"])} {p["meta"]["elev"]} m</option>' for i, p in enumerate(pts.values()))}</select></div>
    <svg id=chart role=img aria-label="Daily new snow forecast"></svg>
-  </div>
- </div>
-</header>
-<nav class=scroll><div class=wrap><a href=#avalanche>Avalanche</a><a href=#snowpack>Snowpack</a><a href=#safer>Getting safer?</a><a href=#maps>Weather maps</a><a href=#elevation>By elevation</a><a href=#patterns>Weather patterns</a><a href=#snowline>Snow line</a><a href=#models>Models</a><a href=#glossary>Glossary</a><a href=#method>Method</a></div></nav>
-<main class=wrap>
-{bulletin_section(regions)}
-{indicator_section(ind[:nd], days)}
-{snowreport.snowpack_section(sp)}
-{safer.section(fc, pats, ind, regions, sp)}
-{maps_section(frames)}
-{elevation_section(pts, days)}
-{pattern_section(pats[:nd], days)}
-{snowline_section(fc["snowline"][:nd], pts, days)}
-{model_section(summit, days, raw)}
-{snowreport.glossary_section()}
-{method_section(failed, run_utc)}
-</main>
+  </div>"""
+    rules = "".join(f"<tr><td>{snowreport.gl(x)}</td><td>{snowreport.gl(y)}</td><td><span class='rk {k}'>{snowreport.gl(c)}</span></td></tr>"
+                    for x, y, k, c in snowreport.RULES)
+    rules_html = f"""<section id=rules><h2>Start here</h2>
+ <p>This site combines weather forecasts, the SLF avalanche bulletin and snow station data for Davos Klosters.
+ <b>Today</b> sums everything up; each card leads to a page with the details. Tap <b>i</b> or <b>How to read this</b>
+ for explanations, and any underlined word for its meaning.</p>
+ <h3 class=sp-h>How weak and strong layers form</h3>
+ <div class=scroll><table class=rules><thead><tr><th>Weather</th><th>What forms</th><th>Effect</th></tr></thead><tbody>{rules}</tbody></table></div></section>"""
+    sec = {
+        "chart": chart_html,
+        "avalanche": bulletin_section(regions),
+        "indicators": indicator_section(ind[:nd], days),
+        "safer": safer.section(fc, pats, ind, regions, sp),
+        "snowpack": snowreport.snowpack_section(sp),
+        "maps": maps_section(frames),
+        "elevation": elevation_section(pts, days),
+        "patterns": pattern_section(pats[:nd], days),
+        "snowline": snowline_section(fc["snowline"][:nd], pts, days),
+        "models": model_section(summit, days, raw),
+        "glossary": snowreport.glossary_section(),
+        "method": method_section(failed, run_utc),
+        "rules": rules_html,
+    }
+    ctx = {"fc": fc, "pats": pats, "regions": regions, "sp": sp, "days": days, "now": now, "span": span,
+           "headline": headline, "sub": sub, "flags": safer.red_flags(fc, pats, ind),
+           "check": safer.checklist(fc, pats, ind, sp)}
+    body = layout.assemble(ctx, sec) + f"""
 <script id=data type="application/json">{json.dumps(chart).replace("</", "<\\/")}</script>
 <script id=frames type="application/json">{json.dumps(frames or []).replace("</", "<\\/")}</script>
 """
     patc = json.dumps({k: [v["label"], v["color"]] for k, v in PATTERNS.items()})
     page = PAGE.replace("%BODY%", body).replace("%PATCOLORS%", patc)
-    page = page.replace("</style>", snowreport.CSS + safer.CSS + "</style>", 1)
-    return page.replace("</body>", "<script>" + snowreport.JS + "</script>\n</body>")
+    page = page.replace("</style>", snowreport.CSS + safer.CSS + layout.CSS + "</style>", 1)
+    return page.replace("</body>", "<script>" + snowreport.JS + "</script><script>" + layout.JS + "</script>\n</body>")
 
 
 # ---------------------------------------------------------------- bulletin

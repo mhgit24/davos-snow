@@ -6,6 +6,10 @@ avalanche bulletin (the one the White Risk app shows).
 
 ## What it produces
 
+An app-style site with six pages (Today, Snow, Avalanche, Snowpack, Weather, Learn).
+Today is a summary of cards; explanations sit behind ⓘ / "How to read this" buttons, and
+underlined terms open their glossary entry in a pop-up.
+
 `site/index.html`, a single self-contained dashboard with:
 
 - **Headline**: new snow over the next 3 days and the next 7 days at Weissfluhjoch
@@ -88,6 +92,7 @@ Then open `site/index.html`. Responses are cached for 3 hours in `data/cache/`.
 | `snowcast/snowpack.py` | Season data (IMIS, SLF bulletins, model history) and the layer model |
 | `snowcast/snowreport.py` | Snowpack section and glossary |
 | `snowcast/safer.py` | 'What would make it safer' section |
+| `snowcast/layout.py` | Pages, tab bar, Today overview, info pop-ups |
 | `snowcast/report.py` | HTML dashboard |
 
 ## Next steps
