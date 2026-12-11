@@ -24,6 +24,8 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - run: python run.py --text
+        env:
+          PAGES_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

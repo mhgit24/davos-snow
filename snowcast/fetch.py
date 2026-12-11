@@ -11,6 +11,7 @@ from . import config
 
 CACHE_DIR = Path(__file__).resolve().parent.parent / "data" / "cache"
 USER_AGENT = "davos-snowcast/0.1 (personal snow forecast)"
+LAST_FROM_CACHE = False  # whether the last get_json call was served from the cache
 
 
 def get_json(url, params=None, max_age_s=3 * 3600, retries=3, post=False):
@@ -19,7 +20,10 @@ def get_json(url, params=None, max_age_s=3 * 3600, retries=3, post=False):
     full = url + ("?" + urllib.parse.urlencode(params, safe=",") if params else "")
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     cache = CACHE_DIR / (hashlib.sha1(full.encode()).hexdigest()[:16] + ".json")
+    global LAST_FROM_CACHE
+    LAST_FROM_CACHE = False
     if cache.exists() and time.time() - cache.stat().st_mtime < max_age_s:
+        LAST_FROM_CACHE = True
         return json.loads(cache.read_text())
 
     err = None

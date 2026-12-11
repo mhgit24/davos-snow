@@ -66,14 +66,18 @@ def fetch_grid():
         for b in LONS:
             la.append(a)
             lo.append(b)
+    import time
     merged = None
-    for var in VARS:
+    for n, var in enumerate(VARS):
         params = {
             "latitude": ",".join(map(str, la)), "longitude": ",".join(map(str, lo)),
             "hourly": var, "models": MODEL, "forecast_days": 8,
             "temporal_resolution": "hourly_6", "timezone": "UTC",
         }
         data = fetch.get_json(config.ENSEMBLE_URL, params, post=True)
+        # each grid point counts as one call; the free API allows 600 calls a minute
+        if not fetch.LAST_FROM_CACHE and n < len(VARS) - 1:
+            time.sleep(65)
         data = data if isinstance(data, list) else [data]
         if merged is None:
             merged = data
@@ -301,4 +305,34 @@ def build(out_dir, pattern_by_day, days):
                        "lead": int(round((t - now).total_seconds() / 3600)),
                        "text": text,
                        "pattern": pat["dominant"] if pat else None})
+    (mdir / "frames.json").write_text(json.dumps(frames))
     return frames
+
+
+def previous(out_dir, base_url):
+    """Fallback when the map data cannot be fetched: reuse the maps of the last
+    published update (still-future frames only), downloaded from the live site."""
+    import urllib.request
+    if not base_url:
+        return []
+    base_url = base_url.rstrip("/") + "/"
+    with urllib.request.urlopen(base_url + "maps/frames.json", timeout=30) as r:
+        frames = json.loads(r.read())
+    now = datetime.now(timezone.utc)
+    mdir = Path(out_dir) / "maps"
+    mdir.mkdir(parents=True, exist_ok=True)
+    keep = []
+    for f in frames:
+        stamp = re.search(r"map_(\d{10})", f["src"])
+        if not stamp:
+            continue
+        t = datetime.strptime(stamp.group(1), "%Y%m%d%H").replace(tzinfo=timezone.utc)
+        if t < now - timedelta(hours=6):
+            continue
+        with urllib.request.urlopen(base_url + f["src"], timeout=30) as r:
+            (mdir / Path(f["src"]).name).write_bytes(r.read())
+        f["lead"] = int(round((t - now).total_seconds() / 3600))
+        f["text"] = list(f["text"]) + ["(Map from the previous update: fresh map data was not available this time.)"]
+        keep.append(f)
+    (mdir / "frames.json").write_text(json.dumps(keep))
+    return keep

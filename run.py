@@ -6,6 +6,7 @@
 """
 
 import argparse
+import os
 import sys
 from pathlib import Path
 
@@ -46,7 +47,12 @@ def main():
         frames = maps.build(out.parent, pats, fc["days"])
     except Exception as e:
         print(f"warning: weather maps: {e}", file=sys.stderr)
-        frames = []
+        try:
+            frames = maps.previous(out.parent, os.environ.get("PAGES_URL"))
+            print(f"weather maps: reused {len(frames)} maps from the previous update", file=sys.stderr)
+        except Exception as e2:
+            print(f"warning: no previous maps either: {e2}", file=sys.stderr)
+            frames = []
     try:
         sp = snowpack.build()
     except Exception as e:
