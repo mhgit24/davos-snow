@@ -287,7 +287,7 @@ TYPES = {
     "slab": ("Wind slab", "#a99bd9"),
     "facets": ("Faceted snow (kantig)", "#f4a340"),
     "depth": ("Depth hoar (Schwimmschnee)", "#d9541e"),
-    "hoar": ("Buried surface hoar on top", "#e0115f"),
+    "hoar": ("Buried surface hoar on top", "#c40e52"),
     "crust": ("Melt-freeze crust", "#4a4a4a"),
 }
 WEAK = {"facets", "depth", "hoar"}

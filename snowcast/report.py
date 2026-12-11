@@ -81,7 +81,7 @@ def render(fc, pats, regions, ind, raw, failed, run_utc, frames=None, sp=None):
 
     # ------------------------------------------------------------ sections
     chart_html = f"""<div class=chartbox>
-   <div class=chartbar><span>Daily new snow, cm (bar: median · line: 10–90 % range · colour: weather pattern)</span>
+   <div class=chartbar><span>Daily new snow, cm. Bar: median; line: 10–90 % range; colour: weather pattern.</span>
     <select id=pt aria-label="Forecast point">{''.join(f'<option value={i}{" selected" if i == chart["summit"] else ""}>{e(p["meta"]["name"])} {p["meta"]["elev"]} m</option>' for i, p in enumerate(pts.values()))}</select></div>
    <svg id=chart role=img aria-label="Daily new snow forecast"></svg>
   </div>"""
@@ -158,7 +158,7 @@ def bulletin_section(regions):
                     "below " + p["upper"] + " m" if p["upper"] and not p["lower"] else
                     f"{p['lower']}–{p['upper']} m" if p["lower"] else "all elevations")
             probs.append(f"<div class=prob>{rose(p['aspects'], av.LEVEL_COLORS.get(p['level'] or lv, '#888'))}"
-                         f"<div><b>{e(p['type'])}</b><span>{e(elev)} · {e(', '.join(p['aspects']) or '–')}</span></div></div>")
+                         f"<div><b>{e(p['type'])}</b><span>{e(elev)}; {e(', '.join(p['aspects']) or '–')}</span></div></div>")
         comment = next((p["comment"] for p in b["problems"] if p["comment"]), "")
         valid = f"{b['start'].astimezone(TZ):%a %H:%M} – {b['end'].astimezone(TZ):%a %H:%M}"
         cards.append(f"""
@@ -166,7 +166,7 @@ def bulletin_section(regions):
  <div class=lvlbox style='--lv:{av.LEVEL_COLORS.get(lv, '#ccc')}'><b>{lv}{e(sub)}</b><span>{e(av.LEVEL_NAMES.get(lv, '?'))}</span></div>
  <div class=bmain>
   <h3>{e(', '.join(g['names']))}</h3>
-  <p class=meta>Valid {e(valid)}{' · next update ' + e(datetime.fromisoformat(b['next_update'].replace('Z', '+00:00')).astimezone(TZ).strftime('%a %H:%M')) if b.get('next_update') else ''}</p>
+  <p class=meta>Valid {e(valid)}{'. Next update ' + e(datetime.fromisoformat(b['next_update'].replace('Z', '+00:00')).astimezone(TZ).strftime('%a %H:%M')) if b.get('next_update') else ''}</p>
   <div class=probs>{''.join(probs)}</div>
   {f"<p>{e(comment).replace(chr(10), '<br>')}</p>" if comment else ''}
   {f"<details><summary>Snowpack and tendency</summary><p>{e(b['snowpack']).replace(chr(10), '<br>')}</p><p><b>Tendency:</b> {e(b['tendency'])}</p></details>" if b['snowpack'] or b['tendency'] else ''}
@@ -179,7 +179,7 @@ def bulletin_section(regions):
  <p class=lead>This is the bulletin from the WSL Institute for Snow and Avalanche Research SLF,
  the same one the White Risk app shows. It is the authority for any off-piste decision.
  Full bulletin and maps: <a href="https://www.slf.ch/en/avalanche-bulletin-and-snow-situation/">slf.ch</a>
- · <a href="https://www.whiterisk.ch">whiterisk.ch</a></p>
+ and <a href="https://www.whiterisk.ch">whiterisk.ch</a></p>
  {''.join(cards)}
 </section>"""
 
@@ -192,7 +192,7 @@ def indicator_section(ind, days):
         rows.append(f"""
 <tr><td data-l=Day><b>{days[d]:%a %d %b}</b> <span class='pill {i['level']}'>{i['level']}</span></td>
 <td data-l="3-day new snow">{fmt_cm(hn3['p50'] if hn3 else None)} cm <small>({rng(hn3)})</small></td>
-<td data-l="Critical amount">{i['crit']} cm{'<small> · ' + e(', '.join(i['unfav'])) + '</small>' if i['unfav'] else ''}</td>
+<td data-l="Critical amount">{i['crit']} cm{'<br><small>' + e(', '.join(i['unfav'])) + '</small>' if i['unfav'] else ''}</td>
 <td data-l="Warning signs"><ul>{flags}</ul></td></tr>""")
     return f"""
 <section id=indicators>
@@ -202,7 +202,7 @@ def indicator_section(ind, days):
  The critical amount follows the Swiss rule of thumb: about 30–50 cm with favourable conditions, 20–30 cm mixed,
  10–20 cm when strong wind, cold or a weak old snowpack make it worse.</p>
  <table class="ind stack">
- <thead><tr><th>Day · loading</th><th>3-day new snow</th><th>Critical amount</th><th>Warning signs</th></tr></thead>
+ <thead><tr><th>Day and loading</th><th>3-day new snow</th><th>Critical amount</th><th>Warning signs</th></tr></thead>
  <tbody>{''.join(rows)}</tbody></table>
 </section>"""
 
@@ -275,7 +275,7 @@ def shade(cm):
     if cm is None:
         return ""
     a = min(cm / 40, 1)
-    return f" style='--a:{a:.2f}'" + (" data-dk" if a >= 0.55 else "")
+    return f" style='--a:{a:.2f}'" + (" data-dk" if a >= 0.9 else "")
 
 
 def elevation_section(pts, days):
@@ -318,7 +318,7 @@ def pattern_section(pats, days):
         if p["dominant"] not in seen:
             seen.append(p["dominant"])
         rows.append(f"<div class=prow><span class=pd>{days[d]:%a %d}</span><span class=pbar>{segs}</span>"
-                    f"<span class=pl><b>{e(PATTERNS[p['dominant']]['label'])}</b> {p['confidence']:.0%} · "
+                    f"<span class=pl><b>{e(PATTERNS[p['dominant']]['label'])}</b> {p['confidence']:.0%}, "
                     f"{e(av.compass(p['wind_dir']))} {p['wind_avg_p50']:.0f} km/h</span></div>")
     expl = "".join(f"<div class=pexp><i style='background:{PATTERNS[k]['color']}'></i><div><b>{e(PATTERNS[k]['label'])}</b>"
                    f"<p>{e(PATTERNS[k]['meaning'])}</p></div></div>" for k in seen)
@@ -420,10 +420,10 @@ PAGE = r"""<!DOCTYPE html>
 <link rel=preconnect href=https://fonts.googleapis.com><link rel=preconnect href=https://fonts.gstatic.com crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;600&display=swap" rel=stylesheet>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1424);--ink:light-dark(#0b1f4b,#e6ecf7);--mute:light-dark(#4c5a78,#9fb0cc);--line:light-dark(#dde3ee,#22314d);--band:#0b1f4b;--snow:light-dark(#1f6fb2,#6fb4ef);--acc:#e0115f;--rose:light-dark(#e4e8f0,#24324c);--card:light-dark(#f4f6fa,#111d33)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1424);--ink:light-dark(#0b1f4b,#e6ecf7);--mute:light-dark(#4c5a78,#9fb0cc);--line:light-dark(#dde3ee,#22314d);--band:#0b1f4b;--snow:light-dark(#1f6fb2,#6fb4ef);--acc:light-dark(#c40e52,#ff6b9d);--rose:light-dark(#e4e8f0,#24324c);--card:light-dark(#f4f6fa,#111d33)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
 pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
 a{color:var(--snow)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
@@ -442,7 +442,7 @@ h1{font-size:clamp(30px,4.6vw,50px);max-width:20ch}
 .chartbox{background:#fff;color:#0b1f4b;border-radius:6px;padding:12px 12px 4px}
 .chartbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;font-size:14px;color:#4c5a78}
 select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:1px solid #c5cfe2;border-radius:6px;background:#fff;color:#0b1f4b}
-select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--snow);outline-offset:2px}
 #chart{width:100%;height:clamp(240px,34vw,340px);display:block}
 #chart text{font:13px "Red Hat Text",sans-serif;fill:#4c5a78}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -471,9 +471,9 @@ small{color:var(--mute);font-size:13px}
 .grid{width:auto;min-width:100%}.grid th,.grid td{text-align:center;padding:6px 4px;min-width:48px}
 .grid .rowh,.models .rowh{text-align:left;white-space:nowrap;position:sticky;left:0;background:var(--bg);z-index:1}
 .rowh small{display:block}
-.cell{background:color-mix(in srgb,var(--snow) calc(var(--a)*85%),transparent)}
+.cell{background:color-mix(in srgb,var(--snow) calc(var(--a)*55%),transparent)}.cell[data-dk]{background:var(--snow)}
 .cell b{display:block;font-size:17px}.cell small{font-size:13px}
-.cell[data-dk]{color:#fff}.cell[data-dk] small{color:#e6efff}
+.cell small{color:var(--ink)}.cell[data-dk],.cell[data-dk] small{color:var(--bg)}
 .wins{margin-top:18px}.wins td{white-space:nowrap}
 .prows{display:grid;gap:6px}
 .prow,.srow{display:grid;grid-template-columns:62px minmax(0,1fr) minmax(0,1.1fr);gap:12px;align-items:center}
@@ -493,9 +493,9 @@ small{color:var(--mute);font-size:13px}
 .sv{font-size:14px;font-weight:600;text-align:right}
 .models td{text-align:center}.models .blend td,.models .blend th{border-top:2px solid var(--ink)}
 button{font:inherit;font-weight:600;min-height:44px;min-width:44px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);cursor:pointer}
-button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--snow);outline-offset:2px}
 .viewer{background:var(--card);border-radius:8px;padding:12px}
-.vbar{display:flex;gap:8px;align-items:center}.vbar input{flex:1;accent-color:var(--acc);min-height:44px}
+.vbar{display:flex;gap:8px;align-items:center}.vbar input{flex:1;accent-color:var(--snow);min-height:44px}
 #prev,#next{font-size:24px;padding:0}
 .vtime{margin:6px 0 8px;font-size:17px}.vtime span{color:var(--mute);font-size:15px}
 .vpat{display:inline-block;color:#fff!important;padding:1px 10px;border-radius:999px;font-weight:600;margin-left:6px}

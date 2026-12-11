@@ -30,7 +30,7 @@ PATTERNS = {
     },
     "foehn": {
         "label": "South föhn",
-        "color": "#d84a3a",
+        "color": "#c7392a",
         "meaning": "Dry, warm downslope wind on the north side. Little or no snow, "
                    "strong wind on ridges, wind-packed and drifted snow.",
     },

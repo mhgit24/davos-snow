@@ -12,7 +12,7 @@ from . import config
 from .patterns import PATTERNS
 
 G, A, R = "g", "a", "r"
-MARK = {G: "✓", A: "!", R: "✕"}
+MARK = {G: "<svg viewBox='0 0 24 24' width=14 height=14 fill=none stroke=currentColor stroke-width=3 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d='M20 6 9 17l-5-5'/></svg>", A: "<svg viewBox='0 0 24 24' width=14 height=14 fill=none stroke=currentColor stroke-width=3 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d='M12 6v7M12 18h.01'/></svg>", R: "<svg viewBox='0 0 24 24' width=14 height=14 fill=none stroke=currentColor stroke-width=3 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d='M18 6 6 18M6 6l12 12'/></svg>"}
 WORD = {G: "good", A: "watch", R: "bad"}
 
 LOAD_CM = 5          # daily new snow that counts as notable loading
@@ -274,18 +274,18 @@ def section(fc, pats, ind, regions, sp):
  {banner}
 
  <div class=probs2>
-  <div class=prob2><h3>1. New snow and {gl('triebschnee', 'wind slabs')}: eases in days</h3>
+  <div class=prob2><h3>New snow and {gl('triebschnee', 'wind slabs')}: eases in days</h3>
    <p>Fresh snow and wind slabs bond to the snow below within a few days, as long as no new load comes on top.
    What helps: no new snow, light wind, and mild but not warm temperatures, which speed up
    {gl('setzung', 'settlement')}. After about {SETTLE_DAYS[0]}–{SETTLE_DAYS[1]} quiet days this problem usually eases.</p></div>
-  <div class=prob2><h3>2. {gl('altschneeproblem', 'Persistent weak layers')}: takes weeks</h3>
+  <div class=prob2><h3>{gl('altschneeproblem', 'Persistent weak layers')}: takes weeks</h3>
    <p>Buried {gl('oberflaechenreif', 'surface hoar')}, {gl('kantig', 'facets')} and {gl('schwimmschnee', 'depth hoar')}
    stay weak for weeks. They gain strength only slowly, with a weak {gl('temperaturgradient', 'temperature gradient')}
    and no new loading. Even then a single skier can still trigger them at thin spots.</p></div>
  </div>
 
- <h3 class=sp-h>A. Daily calming checklist, next 7 days (problem 1)</h3>
- <p class=small>✓ green = helps the snowpack calm down, ! amber = watch, ✕ red = works against it.
+ <h3 class=sp-h>Daily calming checklist, next 7 days (new snow and wind slabs)</h3>
+ <p class=small><span class='sf g'><b>{MARK[G]}</b></span> green = helps the snowpack calm down, <span class='sf a'><b>{MARK[A]}</b></span> amber = watch, <span class='sf r'><b>{MARK[R]}</b></span> red = works against it.
  New snow is the median at Weissfluhjoch (2660 m) with the wetter scenario in brackets. The critical amount comes from the
  loading table above. Ridge wind is the daily mean at about 3000 m. Temperature is the daily maximum at 2000 m:
  −3 to 0 °C is ideal; red means precipitation with a snow line above {SNOWLINE_RAIN} m. A quiet day has under {LOAD_CM} cm
@@ -295,11 +295,11 @@ def section(fc, pats, ind, regions, sp):
  <tbody>{''.join(trs)}</tbody></table>
 
  <div class=probs2>
-  <div><h3 class=sp-h>B. Persistent weak layer status (problem 2)</h3>{weak_html}
+  <div><h3 class=sp-h>Persistent weak layer status</h3>{weak_html}
    <p class=small>This improves over weeks. Real confirmation only comes from the field:
    no {gl('wumm', 'whumpfing')}, no {gl('fernausloesung', 'remote triggering')}, and an
    {gl('stabilitaetstest', 'ECT')} that shows no propagation.</p></div>
-  <div><h3 class=sp-h>D. Signals it's getting safer</h3><ul class=wstat>{sig_html}</ul></div>
+  <div><h3 class=sp-h>Signals it's getting safer</h3><ul class=wstat>{sig_html}</ul></div>
  </div>
 </section>"""
 
@@ -314,7 +314,7 @@ CSS = """
 .sf{display:inline-flex;gap:6px;align-items:baseline;font-size:14px}
 .sf b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;color:#fff;font-size:13px;flex:none}
 .sf{align-items:center}
-.sf.g b{background:#2e8b57}.sf.a b{background:#d99a00}.sf.r b{background:#c8102e}
+.sf.g b{background:#2e8b57}.sf.a b{background:#f0b400;color:#3a2a00}.sf.r b{background:#c8102e}
 .calm td{vertical-align:middle}
 .wstat{list-style:none;padding:0;margin:0}.wstat li{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
 .wstat li{align-items:flex-start}.wstat li>.sf{flex:none;width:22px;margin-top:1px}.wstat li p{margin:2px 0 0;font-size:15px;color:var(--mute)}.wz{margin:0 0 6px}

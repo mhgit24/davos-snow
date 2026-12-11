@@ -6,6 +6,7 @@ from datetime import date
 from html import escape as e
 
 from . import avalanche as av
+from .colors import ink_on
 from .snowpack import TYPES, WEAK, GRAD_FACET, GRAD_STRONG
 
 # ---------------------------------------------------------------- glossary
@@ -176,17 +177,16 @@ def snowpack_section(sp):
         extra = ""
         if len(ks) > 1:
             name = "Thin old layers"
-            extra = ", ".join(dict.fromkeys(TYPES[x][0].split(" (")[0].lower() for x in ks)) + " · "
+            extra = ", ".join(dict.fromkeys(TYPES[x][0].split(" (")[0].lower() for x in ks)) + ", "
         h = max(40 if len(ks) > 1 else 30, g["t"] / total * 420)
-        dark = k in ("depth", "hoar", "crust", "slab")
         rows.append(f"<div class='pl{' weak' if k in WEAK else ''}' style='min-height:{h:.0f}px;flex:none;background:{color};"
-                    f"color:{'#fff' if dark else '#0b1f4b'}'>"
-                    f"<span>{e(name)}</span><small>{e(extra)}{g['t']:.0f} cm · from {date.fromisoformat(g['date']):%d %b}</small></div>")
+                    f"color:{ink_on(color)}'>"
+                    f"<span>{e(name)}</span><small>{e(extra)}{g['t']:.0f} cm, from {date.fromisoformat(g['date']):%d %b}</small></div>")
     profile = "".join(rows)
 
     zones = []
     for z in sp["weak"]:
-        checks = "".join(f"<li class={'y' if ok else 'n'}><b>{'✓' if ok else '–'}</b> {e(lbl)} <small>{e(note)}</small></li>"
+        checks = "".join(f"<li class={'y' if ok else 'n'}><b>{"<svg viewBox='0 0 24 24' width=14 height=14 fill=none stroke=currentColor stroke-width=3 stroke-linecap=round stroke-linejoin=round aria-label=yes><path d='M20 6 9 17l-5-5'/></svg>" if ok else '–'}</b> {e(lbl)} <small>{e(note)}</small></li>"
                          for lbl, ok, note in z["checks"])
         verdict = ("Many warning signs: this layer is a likely failure plane for slab avalanches."
                    if z["score"] >= 4 else
@@ -206,8 +206,8 @@ def snowpack_section(sp):
     slf_now = sp["slf"][-1] if sp["slf"] else None
 
     # --- story
-    kinds = {"load": ("Loading", "#e0115f"), "snow": ("Snowfall", "#1f6fb2"),
-             "weak": ("Weakening", "#d9541e"), "good": ("Strengthening", "#2e8b57")}
+    kinds = {"load": ("Loading", "#c40e52"), "snow": ("Snowfall", "#1f6fb2"),
+             "weak": ("Weakening", "#b8440f"), "good": ("Strengthening", "#2e8b57")}
     chapters = "".join(
         f"<li><span class=chd>{date.fromisoformat(c['start']):%d %b}"
         f"{'' if c['start'] == c['end'] else ' – ' + date.fromisoformat(c['end']).strftime('%d %b')}</span>"
@@ -288,6 +288,7 @@ a.gl{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}
 .prof .surf,.prof .gnd{font-size:12px;color:var(--mute);text-align:center;background:var(--bg);padding:2px}
 .prof .gnd{background:repeating-linear-gradient(45deg,#8a6d4b 0 4px,#a5865f 4px 8px);color:#fff}
 .pl{display:flex;flex-direction:column;justify-content:center;padding:2px 10px;border-top:1px solid rgba(0,0,0,.15);overflow:hidden}
+.dkv{display:flex;flex-wrap:wrap;gap:4px 18px;margin:4px 0 6px}.dkv span{display:flex;flex-direction:column}.dkv small{color:var(--mute);font-size:12px}
 .pl span{font-weight:600;font-size:14px;line-height:1.2}.pl small{font-size:12px;color:inherit;opacity:.85}
 .pl.weak{outline:3px dashed #e0115f;outline-offset:-3px}
 .zone{background:var(--card);border-radius:8px;padding:12px 14px;margin-bottom:12px}
@@ -373,10 +374,10 @@ function info(i){
   const h=document.createElement('b');h.textContent=new Date(d.date+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'long'})+(d.src==='model'?' (reconstructed)':' (measured)');box.appendChild(h);
   const p=document.createElement('div');
   const f=(v,u,dg=0)=>v==null?'–':v.toFixed(dg)+u;
-  p.textContent=`Snow depth ${f(d.hs,' cm')} · new snow ${f(d.hn,' cm')} · air ${f(d.tmin,'')} to ${f(d.tmax,' °C')} · surface at night ${f(d.tss,' °C')}${d.est?' (est.)':''} · gradient ${f(d.g,' °C/m')} · gusts ${f(d.w,' km/h')}${d.lv?' · SLF level '+d.lv:''}`;
+  p.className='dkv';[['Snow depth',f(d.hs,' cm')],['New snow',f(d.hn,' cm')],['Air',f(d.tmin,'')+' to '+f(d.tmax,' °C')],['Surface at night',f(d.tss,' °C')+(d.est?' (est.)':'')],['Gradient',f(d.g,' °C/m')],['Gusts',f(d.w,' km/h')]].concat(d.lv?[['SLF level',String(d.lv)]]:[]).forEach(([k,v])=>{const s=document.createElement('span'),l=document.createElement('small');l.textContent=k;s.append(l,v);p.appendChild(s)});
   box.appendChild(p);
   if(d.ev.length){const q=document.createElement('div');q.textContent='What happened: '+d.ev.join('; ');box.appendChild(q)}
-  if(st.length){const q=document.createElement('div');q.className='small';q.textContent='Layers (bottom → top): '+st.map(([k,t])=>S.types[k][0]+' '+t.toFixed(0)+' cm').join(' · ');box.appendChild(q)}
+  if(st.length){const q=document.createElement('div');q.className='small';q.textContent='Layers (bottom → top): '+st.map(([k,t])=>S.types[k][0]+' '+t.toFixed(0)+' cm').join(', ');box.appendChild(q)}
 }
 function pick(ev){if(!geo)return;const r=svg.getBoundingClientRect();const i=Math.floor((ev.clientX-r.left-geo.L)/geo.cw);if(i>=0&&i<n&&i!==sel){sel=i;draw();info(i)}}
 svg.addEventListener('pointermove',pick);svg.addEventListener('pointerdown',pick);

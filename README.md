@@ -93,6 +93,7 @@ Then open `site/index.html`. Responses are cached for 3 hours in `data/cache/`.
 | `snowcast/snowreport.py` | Snowpack section and glossary |
 | `snowcast/safer.py` | 'What would make it safer' section |
 | `snowcast/layout.py` | Pages, tab bar, Today overview, info pop-ups |
+| `snowcast/colors.py` | Picks readable text colour on coloured backgrounds |
 | `snowcast/report.py` | HTML dashboard |
 
 ## Next steps

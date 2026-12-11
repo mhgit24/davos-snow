@@ -7,6 +7,7 @@ from html import escape as e
 
 from . import avalanche as av
 from . import config
+from .colors import ink_on
 from .patterns import PATTERNS
 
 PAGES = [
@@ -68,7 +69,7 @@ def tipify(section, tips, title_hint=""):
         section = section.replace(lead.group(0), f"<p class=sub2>{sub}</p>" if sub else "", 1)
         section = section.replace(h2.group(0),
                                   f"<div class=sh><h2>{h2.group(1)}</h2><button class=info data-tip={tid} "
-                                  f"aria-label='About: {e(title)}'>i</button></div>", 1)
+                                  f"aria-label='About: {e(title)}'>{icon('M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 16v-4M12 8h.01', 18)}</button></div>", 1)
     elif h2 and sid in SUBTITLES:
         section = section.replace(h2.group(0), h2.group(0) + f"<p class=sub2>{SUBTITLES[sid]}</p>", 1)
 
@@ -105,7 +106,7 @@ def today_page(ctx, tips):
                     f"<span>SLF avalanche danger</span><em>{e(av.LEVEL_NAMES[top_lv])}, Davos Klosters regions</em></div>")
     hero = f"""
 <div class=hero><div class=wrap>
- <p class=kick>Davos Klosters snow &amp; avalanche outlook · updated {ctx['now']:%a %d %b %Y, %H:%M}</p>
+ <p class=kick>Davos Klosters snow &amp; avalanche outlook. Updated {ctx['now']:%a %d %b %Y, %H:%M}</p>
  <h1>{e(ctx['headline'])}</h1>
  <p class=hsub>{e(ctx['sub'])}</p>
  <div class=hfigs>{''.join(figs)}</div>
@@ -126,7 +127,7 @@ def today_page(ctx, tips):
         b = top["bulletin"]
         lv = b["max_level"]
         sub = next((r["sub"] for r in b["ratings"] if r["level"] == lv), "")
-        probs = "".join(f"<li>{e(p['type'])} <small>{e('above ' + p['lower'] + ' m' if p['lower'] else '')}</small></li>"
+        probs = "".join(f"<li>{e(p['type'])} <small>{e('above ' + p['lower'] + '\u00a0m' if p['lower'] else '')}</small></li>"
                         for p in b["problems"])
         quiet = next((r for r in ctx["check"] if r["quiet"] >= 2), None)
         calm = (f"New-snow problem settling from about <b>{quiet['day']:%a %d %b}</b> (2 quiet days)."
@@ -173,7 +174,7 @@ def today_page(ctx, tips):
     for d in range(min(7, len(days), len(pats))):
         p = pats[d]
         if p:
-            chips.append(f"<span class=pc style='--c:{PATTERNS[p['dominant']]['color']}'><b>{days[d]:%a}</b>"
+            chips.append(f"<span class=pc style='--c:{PATTERNS[p['dominant']]['color']};--t:{ink_on(PATTERNS[p['dominant']]['color'])}'><b>{days[d]:%a}</b>"
                          f"{e(PATTERNS[p['dominant']]['label'].split(' (')[0])}</span>")
     wx_card = f"""
 <a class=card href=#weather><div class=ch>{icon(PAGES[4][2])}<h2>Weather pattern</h2></div>
@@ -238,7 +239,7 @@ body{background:var(--page)}
  .tabs{display:none}
  .bottom{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;bottom:0;left:0;right:0;z-index:20;background:var(--panel);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
  .bottom a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 6px;font-size:11px;font-weight:600;color:var(--mute);text-decoration:none;min-height:54px}
- .bottom a[aria-current=page]{color:var(--acc)}
+ .bottom a[aria-current=page]{color:var(--snow)}
  body{padding-bottom:70px}
 }
 .page{display:none}.page.on{display:block}
@@ -268,14 +269,14 @@ body{background:var(--page)}
 .kv b.warn{color:var(--acc)}
 .pcs{display:flex;flex-wrap:wrap;gap:6px}
 .pc{display:inline-flex;gap:6px;align-items:center;border-radius:999px;padding:3px 10px 3px 4px;background:color-mix(in srgb,var(--c) 18%,transparent);font-size:13px}
-.pc b{background:var(--c);color:#fff;border-radius:999px;padding:1px 8px;font-size:12px}
+.pc b{background:var(--c);color:var(--t,#fff);border-radius:999px;padding:1px 8px;font-size:12px}
 .disc{color:var(--mute);font-size:14px;margin-top:22px}
 .ptitle{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.ptitle h1{font-size:clamp(28px,3.4vw,38px)}
 .panel,main section{background:var(--panel);border-radius:16px;padding:18px clamp(14px,2.4vw,24px);box-shadow:var(--shadow);margin-bottom:16px;border:0}
 main section:last-child{border:0}
 .sh{display:flex;align-items:center;gap:10px}.sh h2{margin:0}
 .sub2{color:var(--mute);margin:4px 0 14px}
-button.info{min-width:28px;min-height:28px;width:28px;height:28px;padding:0;border-radius:50%;font:italic 700 15px Georgia,serif;background:var(--card);border:1px solid var(--line);color:var(--snow);flex:none}
+button.info{min-width:28px;min-height:28px;width:28px;height:28px;padding:0;border-radius:50%;display:inline-grid;place-items:center;background:var(--card);border:1px solid var(--line);color:var(--snow);flex:none}
 button.howto{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;font-size:14px;font-weight:600;background:var(--card);border:1px solid var(--line);color:var(--snow);margin:4px 0 12px}
 .seg{display:flex;gap:4px;background:var(--card);border-radius:999px;padding:4px;margin:0 0 16px;width:fit-content;max-width:100%;overflow-x:auto}
 .seg a{padding:8px 14px;border-radius:999px;text-decoration:none;color:var(--mute);font-weight:600;font-size:15px;white-space:nowrap}
