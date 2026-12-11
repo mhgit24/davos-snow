@@ -81,7 +81,7 @@ def render(fc, pats, regions, ind, raw, failed, run_utc, frames=None, sp=None):
 
     # ------------------------------------------------------------ sections
     chart_html = f"""<div class=chartbox>
-   <div class=chartbar><span>Daily new snow, cm</span>
+   <div class=chartbar><span>Daily new snow, cm (bar: median · line: 10–90 % range · colour: weather pattern)</span>
     <select id=pt aria-label="Forecast point">{''.join(f'<option value={i}{" selected" if i == chart["summit"] else ""}>{e(p["meta"]["name"])} {p["meta"]["elev"]} m</option>' for i, p in enumerate(pts.values()))}</select></div>
    <svg id=chart role=img aria-label="Daily new snow forecast"></svg>
   </div>"""

@@ -93,15 +93,19 @@ def today_page(ctx, tips):
 
     # --- hero
     figs = []
-    for label, s in ((f"{ctx['span']} · {summit['meta']['name'].split(' /')[0]}", summit["windows"]["72h"]),
-                     (f"{ctx['span']} · {village['meta']['name']}", village["windows"]["72h"]),
-                     (f"7 days · {summit['meta']['name'].split(' /')[0]}", summit["windows"]["7d"])):
+    for label, s in ((f"{ctx['span']}, {summit['meta']['name']}", summit["windows"]["72h"]),
+                     (f"{ctx['span']}, {village['meta']['name']}", village["windows"]["72h"]),
+                     (f"7 days, {summit['meta']['name']}", summit["windows"]["7d"])):
         if s:
             figs.append(f"<div class=hfig><b>{s['p50']:.0f}<small> cm</small></b><span>{e(label)}</span>"
-                        f"<em>likely {s['p10']:.0f}–{s['p90']:.0f} cm</em></div>")
+                        f"<em>likely range {s['p10']:.0f}–{s['p90']:.0f} cm</em></div>")
+    top_lv = max([r["bulletin"]["max_level"] or 0 for r in regions.values()] + [0]) if regions else 0
+    if top_lv:
+        figs.append(f"<div class=hfig><b><i class=hlv style='background:{av.LEVEL_COLORS[top_lv]}'>{top_lv}</i></b>"
+                    f"<span>SLF avalanche danger</span><em>{e(av.LEVEL_NAMES[top_lv])}, Davos Klosters regions</em></div>")
     hero = f"""
 <div class=hero><div class=wrap>
- <p class=kick>Updated {ctx['now']:%a %d %b, %H:%M}</p>
+ <p class=kick>Davos Klosters snow &amp; avalanche outlook · updated {ctx['now']:%a %d %b %Y, %H:%M}</p>
  <h1>{e(ctx['headline'])}</h1>
  <p class=hsub>{e(ctx['sub'])}</p>
  <div class=hfigs>{''.join(figs)}</div>
@@ -243,7 +247,7 @@ body{background:var(--page)}
 .hero h1{font-size:clamp(28px,4.2vw,46px);max-width:22ch}.hsub{color:#dbe4f7;margin:10px 0 18px;font-size:17px}
 .hfigs{display:flex;flex-wrap:wrap;gap:12px}
 .hfig{display:flex;flex-direction:column;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 16px;min-width:160px;flex:1}
-.hfig b{font:700 36px/1 "Red Hat Display",sans-serif}.hfig b small{font-size:16px;color:#b8c6e6}.hfig span{font-weight:600;margin-top:6px}.hfig em{font-style:normal;color:#b8c6e6;font-size:14px}
+.hfig b{font:700 36px/1 "Red Hat Display",sans-serif}.hfig b small{font-size:16px;color:#b8c6e6}.hfig span{font-weight:600;margin-top:6px}.hlv{font-style:normal;display:inline-grid;place-items:center;width:44px;height:36px;border-radius:8px;color:#111}.hfig em{font-style:normal;color:#b8c6e6;font-size:14px}
 .flag{display:block;border-radius:14px;padding:14px 18px;margin:-18px 0 18px;position:relative;text-decoration:none;box-shadow:var(--shadow)}
 .flag.red{background:#c8102e;color:#fff}.flag.ok{background:light-dark(#e3f4e1,#173a26);color:var(--ink)}
 .flag .more{color:inherit;text-decoration:underline}.flag ul{margin:6px 0 0;padding-left:20px}.flag li{margin:3px 0}
