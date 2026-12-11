@@ -30,6 +30,11 @@ avalanche bulletin (the one the White Risk app shows).
   story in plain language, and SLF's own snowpack descriptions through the season.
   Data: SLF IMIS station WFJ2 (measured, archived from 5 Dec 2026 on), SLF bulletins,
   and model history for the time before (reconstructed, marked as such).
+- **What would make it safer**: red-flag banner for the 7-day forecast (new critical
+  load, rain on the snowpack, first sunny day after a storm, return of Nordstau), a daily
+  calming checklist for the new-snow / wind-slab problem with a quiet-day counter, the
+  status of the persistent weak layer (depth, gradient, days since loading, time since
+  burial), and signals of improvement. An interpretation aid, not an SLF product.
 - **Glossary** of snow and avalanche terms (German and English).
 - **New snow by elevation and day**: Klosters 1190 m, Davos 1560 m,
   Jakobshorn 2590 m and Weissfluhjoch 2660 m, with the chance of 10+ cm.
@@ -82,6 +87,7 @@ Then open `site/index.html`. Responses are cached for 3 hours in `data/cache/`.
 | `snowcast/geo.json` | Coastlines and borders (Natural Earth, public domain) |
 | `snowcast/snowpack.py` | Season data (IMIS, SLF bulletins, model history) and the layer model |
 | `snowcast/snowreport.py` | Snowpack section and glossary |
+| `snowcast/safer.py` | 'What would make it safer' section |
 | `snowcast/report.py` | HTML dashboard |
 
 ## Next steps

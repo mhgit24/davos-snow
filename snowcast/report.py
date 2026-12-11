@@ -8,7 +8,7 @@ from zoneinfo import ZoneInfo
 from . import avalanche as av
 from . import config
 from .patterns import PATTERNS
-from . import snowreport
+from . import safer, snowreport
 
 TZ = ZoneInfo(config.TIMEZONE)
 
@@ -94,11 +94,12 @@ def render(fc, pats, regions, ind, raw, failed, run_utc, frames=None, sp=None):
   </div>
  </div>
 </header>
-<nav class=scroll><div class=wrap><a href=#avalanche>Avalanche</a><a href=#snowpack>Snowpack</a><a href=#maps>Weather maps</a><a href=#elevation>By elevation</a><a href=#patterns>Weather patterns</a><a href=#snowline>Snow line</a><a href=#models>Models</a><a href=#glossary>Glossary</a><a href=#method>Method</a></div></nav>
+<nav class=scroll><div class=wrap><a href=#avalanche>Avalanche</a><a href=#snowpack>Snowpack</a><a href=#safer>Getting safer?</a><a href=#maps>Weather maps</a><a href=#elevation>By elevation</a><a href=#patterns>Weather patterns</a><a href=#snowline>Snow line</a><a href=#models>Models</a><a href=#glossary>Glossary</a><a href=#method>Method</a></div></nav>
 <main class=wrap>
 {bulletin_section(regions)}
 {indicator_section(ind[:nd], days)}
 {snowreport.snowpack_section(sp)}
+{safer.section(fc, pats, ind, regions, sp)}
 {maps_section(frames)}
 {elevation_section(pts, days)}
 {pattern_section(pats[:nd], days)}
@@ -112,7 +113,7 @@ def render(fc, pats, regions, ind, raw, failed, run_utc, frames=None, sp=None):
 """
     patc = json.dumps({k: [v["label"], v["color"]] for k, v in PATTERNS.items()})
     page = PAGE.replace("%BODY%", body).replace("%PATCOLORS%", patc)
-    page = page.replace("</style>", snowreport.CSS + "</style>", 1)
+    page = page.replace("</style>", snowreport.CSS + safer.CSS + "</style>", 1)
     return page.replace("</body>", "<script>" + snowreport.JS + "</script>\n</body>")
 
 
