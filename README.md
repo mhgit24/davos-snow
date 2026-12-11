@@ -1,0 +1,82 @@
+# Davos Klosters snow & avalanche outlook
+
+A personal forecasting tool that turns professional weather-model ensembles into
+snow probabilities for Davos Klosters, and puts them next to the official SLF
+avalanche bulletin (the one the White Risk app shows).
+
+## What it produces
+
+`site/index.html`, a single self-contained dashboard with:
+
+- **Headline**: new snow over the next 3 days and the next 7 days at Weissfluhjoch
+  and in Davos, plus the current SLF danger level.
+- **Daily new-snow chart** per point (median bar, 10–90 % range, coloured by the
+  weather pattern).
+- **Official SLF bulletin** for Davos, Southern and Northern Prättigau (Klosters)
+  and Western Silvretta: danger level, avalanche problems, aspects, elevations,
+  snowpack and tendency.
+- **What the coming weather does to the snowpack**: day-by-day warning signs from
+  the forecast. These are critical new-snow amount, wind slabs and the slopes they
+  load, warming, and rain on snow. They are not danger levels.
+- **New snow by elevation and day**: Klosters 1190 m, Davos 1560 m,
+  Jakobshorn 2590 m and Weissfluhjoch 2660 m, with the chance of 10+ cm.
+- **Large-scale weather pattern** per day (Nordstau, westerly, southern flow,
+  föhn, east, high pressure), from how the 102 ECMWF ensemble members split.
+- **Snow line** and **model agreement** tables.
+
+Every run is archived in `data/archive.sqlite`: the forecasts, the bulletins and
+the new snow that SLF measured. This is the base for the next stage, which corrects
+the models for this valley.
+
+## Run it
+
+```bash
+pip install -r requirements.txt
+```
+
+```bash
+python run.py --text
+```
+
+Then open `site/index.html`. Responses are cached for 3 hours in `data/cache/`.
+
+## Run it automatically (GitHub)
+
+1. Push this folder to a GitHub repository.
+2. In the repository, open Settings → Pages → Source and choose "GitHub Actions".
+3. The workflow `.github/workflows/update.yml` runs 4 times a day. It rebuilds the
+   page, publishes it to GitHub Pages and commits the archive.
+   You can also start it manually from the Actions tab.
+
+## Data sources
+
+- Forecasts: [Open-Meteo](https://open-meteo.com) ensemble API (CC BY 4.0), using
+  MeteoSwiss ICON-CH1/CH2-EPS, DWD ICON-EPS, ECMWF IFS and AIFS ENS, and NOAA GEFS.
+  The free tier is for non-commercial use.
+- Avalanche bulletin: SLF, `aws.slf.ch/api/bulletin/caaml`.
+
+## Code layout
+
+| File | Purpose |
+|---|---|
+| `snowcast/config.py` | Points, models, weights, SLF regions |
+| `snowcast/fetch.py` | HTTP with retries and cache |
+| `snowcast/snow.py` | Rain/snow split, snow density, daily totals, weighted blend, snow line |
+| `snowcast/patterns.py` | Weather-pattern classification |
+| `snowcast/avalanche.py` | SLF bulletin parsing and forecast warning signs |
+| `snowcast/store.py` | SQLite archive |
+| `snowcast/report.py` | HTML dashboard |
+
+## Next steps
+
+1. **Bias correction.** After a few weeks of archive, compare forecasts with the
+   new snow SLF measured, then scale each model per elevation.
+2. **IMIS station data.** Add live snow height and wind from SLF stations
+   (Weissfluhjoch, Parsenn and others) as ground truth.
+3. **Pattern climatology.** Use ERA5 history to learn what each weather pattern
+   really delivers to Davos.
+4. **Alerts.** Send a push or email notification when P(≥30 cm in 3 days) crosses
+   a threshold.
+
+This is a personal forecasting tool. For avalanche decisions, follow the SLF
+bulletin and the conditions on the ground.

@@ -1,0 +1,458 @@
+"""Render the self-contained HTML dashboard."""
+
+import json
+from datetime import datetime
+from html import escape as e
+from zoneinfo import ZoneInfo
+
+from . import avalanche as av
+from . import config
+from .patterns import PATTERNS
+
+TZ = ZoneInfo(config.TIMEZONE)
+
+
+def fmt_cm(x):
+    return "–" if x is None else f"{x:.0f}"
+
+
+def rng(s):
+    return "–" if not s else f"{s['p10']:.0f}–{s['p90']:.0f}"
+
+
+def render(fc, pats, regions, ind, raw, failed, run_utc):
+    days = fc["days"]
+    pts = fc["points"]
+    summit = pts[config.SUMMIT]
+    # keep only days that have snow data for the summit
+    nd = max((d + 1 for d in range(len(days)) if summit["daily"][d]), default=0)
+    days = days[:nd]
+    now = datetime.now(TZ)
+
+    # ------------------------------------------------------------ headline
+    w72 = summit["windows"]["72h"]
+    best = max(range(min(7, nd)), key=lambda d: summit["daily"][d]["p50"] if summit["daily"][d] else -1)
+    bs = summit["daily"][best]
+    top_level = max((r["bulletin"]["max_level"] or 0 for r in regions.values()), default=0)
+    span = f"{days[0]:%a}–{days[min(2, nd - 1)]:%a}"
+    if w72 and w72["p50"] >= 5:
+        headline = (f"{w72['p50']:.0f} cm of new snow likely at {summit['meta']['elev']} m "
+                    f"from today to {days[min(2, nd - 1)]:%A}")
+    elif bs and bs["p50"] >= 5:
+        headline = f"Next real snowfall: {days[best]:%A} ({bs['p50']:.0f} cm likely up high)"
+    else:
+        headline = "No significant snowfall in the coming week"
+    pat_next = [p for p in pats[:7] if p]
+    nord_days = [days[d] for d in range(min(7, nd)) if pats[d] and pats[d]["dominant"] == "nordstau"]
+    sub = (f"Nordstau, the classic big-snow setup for Davos Klosters, dominates on "
+           f"{len(nord_days)} of the next 7 days." if nord_days else
+           f"Main pattern this week: {PATTERNS[pat_next[0]['dominant']]['label']}." if pat_next else "")
+
+    def fig(label, s, note=""):
+        if not s:
+            return ""
+        return (f"<div class=fig><b>{s['p50']:.0f}<small> cm</small></b>"
+                f"<span>{e(label)}</span><em>likely range {s['p10']:.0f}–{s['p90']:.0f} cm{note}</em></div>")
+
+    figs = "".join([
+        fig(f"{span}, {summit['meta']['name']}", w72),
+        fig(f"{span}, {pts[config.VILLAGE]['meta']['name']}", pts[config.VILLAGE]["windows"]["72h"]),
+        fig(f"7 days, {summit['meta']['name']}", summit["windows"]["7d"]),
+    ])
+    lvl_fig = ""
+    if top_level:
+        lvl_fig = (f"<div class='fig lvl'><b style='--lv:{av.LEVEL_COLORS[top_level]}'>{top_level}</b>"
+                   f"<span>SLF avalanche danger</span><em>{av.LEVEL_NAMES[top_level]}, "
+                   f"Davos Klosters regions</em></div>")
+
+    # ------------------------------------------------------------ chart data
+    chart = {
+        "days": [f"{d:%a %d}" for d in days],
+        "points": [{"name": p["meta"]["name"], "elev": p["meta"]["elev"],
+                    "d": [None if not s else [round(s["p10"], 1), round(s["p25"], 1), round(s["p50"], 1),
+                                             round(s["p75"], 1), round(s["p90"], 1)]
+                          for s in p["daily"][:nd]]}
+                   for p in pts.values()],
+        "pat": [None if not p else {"k": p["dominant"], "c": PATTERNS[p["dominant"]]["color"]}
+                for p in pats[:nd]],
+        "summit": list(pts).index(config.SUMMIT),
+    }
+
+    # ------------------------------------------------------------ sections
+    body = f"""
+<header>
+ <div class=wrap>
+  <p class=kick>Davos Klosters snow &amp; avalanche outlook · updated {now:%a %d %b %Y, %H:%M}</p>
+  <h1>{e(headline)}</h1>
+  <p class=sub>{e(sub)}</p>
+  <div class=figs>{figs}{lvl_fig}</div>
+  <div class=chartbox>
+   <div class=chartbar><span>Daily new snow, cm (bar: median · line: 10–90 % range · colour: weather pattern)</span>
+    <select id=pt aria-label="Forecast point">{''.join(f'<option value={i}{" selected" if i == chart["summit"] else ""}>{e(p["meta"]["name"])} {p["meta"]["elev"]} m</option>' for i, p in enumerate(pts.values()))}</select></div>
+   <svg id=chart role=img aria-label="Daily new snow forecast"></svg>
+  </div>
+ </div>
+</header>
+<nav class=scroll><div class=wrap><a href=#avalanche>Avalanche</a><a href=#elevation>By elevation</a><a href=#patterns>Weather patterns</a><a href=#snowline>Snow line</a><a href=#models>Models</a><a href=#method>Method</a></div></nav>
+<main class=wrap>
+{bulletin_section(regions)}
+{indicator_section(ind[:nd], days)}
+{elevation_section(pts, days)}
+{pattern_section(pats[:nd], days)}
+{snowline_section(fc["snowline"][:nd], pts, days)}
+{model_section(summit, days, raw)}
+{method_section(failed, run_utc)}
+</main>
+<script id=data type="application/json">{json.dumps(chart).replace("</", "<\\/")}</script>
+"""
+    return PAGE.replace("%BODY%", body)
+
+
+# ---------------------------------------------------------------- bulletin
+
+def rose(aspects, color):
+    """Small compass with the affected aspects filled."""
+    segs = []
+    for i, a in enumerate(av.ASPECTS):
+        a0, a1 = (i * 45 - 22.5 - 90), (i * 45 + 22.5 - 90)
+        import math
+        x0, y0 = 20 + 18 * math.cos(math.radians(a0)), 20 + 18 * math.sin(math.radians(a0))
+        x1, y1 = 20 + 18 * math.cos(math.radians(a1)), 20 + 18 * math.sin(math.radians(a1))
+        fill = color if a in aspects else "var(--rose)"
+        segs.append(f"<path d='M20 20L{x0:.1f} {y0:.1f}A18 18 0 0 1 {x1:.1f} {y1:.1f}Z' fill='{fill}' stroke='var(--bg)' stroke-width=1.2 />")
+    return f"<svg class=rose viewBox='0 0 40 40' aria-label='Aspects: {e(', '.join(aspects))}'>{''.join(segs)}<text x=20 y=7 text-anchor=middle>N</text></svg>"
+
+
+def bulletin_section(regions):
+    if not regions:
+        return ("<section id=avalanche><h2>Avalanche bulletin unavailable</h2><p>The SLF bulletin "
+                "could not be fetched. Check it at <a href='https://www.slf.ch/en/avalanche-bulletin-and-snow-situation/'>slf.ch</a> "
+                "or in the White Risk app before going off-piste.</p></section>")
+    groups = {}
+    for rid, r in regions.items():
+        b = r["bulletin"]
+        key = (b["max_level"], b["start"], tuple((p["raw_type"], p["lower"], p["upper"], tuple(p["aspects"]), p["comment"])
+                                                for p in b["problems"]))
+        groups.setdefault(key, {"b": b, "names": []})["names"].append(r["name"])
+    cards = []
+    for g in groups.values():
+        b = g["b"]
+        lv = b["max_level"] or 0
+        sub = next((r["sub"] for r in b["ratings"] if r["level"] == lv), "")
+        probs = []
+        for p in b["problems"]:
+            elev = ("above " + p["lower"] + " m" if p["lower"] and not p["upper"] else
+                    "below " + p["upper"] + " m" if p["upper"] and not p["lower"] else
+                    f"{p['lower']}–{p['upper']} m" if p["lower"] else "all elevations")
+            probs.append(f"<div class=prob>{rose(p['aspects'], av.LEVEL_COLORS.get(p['level'] or lv, '#888'))}"
+                         f"<div><b>{e(p['type'])}</b><span>{e(elev)} · {e(', '.join(p['aspects']) or '–')}</span></div></div>")
+        comment = next((p["comment"] for p in b["problems"] if p["comment"]), "")
+        valid = f"{b['start'].astimezone(TZ):%a %H:%M} – {b['end'].astimezone(TZ):%a %H:%M}"
+        cards.append(f"""
+<article class=bull>
+ <div class=lvlbox style='--lv:{av.LEVEL_COLORS.get(lv, '#ccc')}'><b>{lv}{e(sub)}</b><span>{e(av.LEVEL_NAMES.get(lv, '?'))}</span></div>
+ <div class=bmain>
+  <h3>{e(', '.join(g['names']))}</h3>
+  <p class=meta>Valid {e(valid)}{' · next update ' + e(datetime.fromisoformat(b['next_update'].replace('Z', '+00:00')).astimezone(TZ).strftime('%a %H:%M')) if b.get('next_update') else ''}</p>
+  <div class=probs>{''.join(probs)}</div>
+  {f"<p>{e(comment).replace(chr(10), '<br>')}</p>" if comment else ''}
+  {f"<details><summary>Snowpack and tendency</summary><p>{e(b['snowpack']).replace(chr(10), '<br>')}</p><p><b>Tendency:</b> {e(b['tendency'])}</p></details>" if b['snowpack'] or b['tendency'] else ''}
+  {f"<details><summary>SLF weather review and forecast</summary><p>{e(b['weather_review']).replace(chr(10), '<br>')}</p><p>{e(b['weather_forecast']).replace(chr(10), '<br>')}</p></details>" if b['weather_review'] or b['weather_forecast'] else ''}
+ </div>
+</article>""")
+    return f"""
+<section id=avalanche>
+ <h2>Official avalanche bulletin (SLF)</h2>
+ <p class=lead>This is the bulletin from the WSL Institute for Snow and Avalanche Research SLF,
+ the same one the White Risk app shows. It is the authority for any off-piste decision.
+ Full bulletin and maps: <a href="https://www.slf.ch/en/avalanche-bulletin-and-snow-situation/">slf.ch</a>
+ · <a href="https://www.whiterisk.ch">whiterisk.ch</a></p>
+ {''.join(cards)}
+</section>"""
+
+
+def indicator_section(ind, days):
+    rows = []
+    for d, i in enumerate(ind):
+        flags = "".join(f"<li class={k}>{e(t)}</li>" for k, t in i["flags"]) or "<li>No notable weather loading</li>"
+        hn3 = i["hn3"]
+        rows.append(f"""
+<tr><td data-l=Day><b>{days[d]:%a %d %b}</b> <span class='pill {i['level']}'>{i['level']}</span></td>
+<td data-l="3-day new snow">{fmt_cm(hn3['p50'] if hn3 else None)} cm <small>({rng(hn3)})</small></td>
+<td data-l="Critical amount">{i['crit']} cm{'<small> · ' + e(', '.join(i['unfav'])) + '</small>' if i['unfav'] else ''}</td>
+<td data-l="Warning signs"><ul>{flags}</ul></td></tr>""")
+    return f"""
+<section id=indicators>
+ <h2>What the coming weather does to the snowpack</h2>
+ <p class=lead>Computed from the forecast at Weissfluhjoch, 2660 m. These are <b>weather warning signs</b>, not avalanche
+ danger levels: they flag the classic triggers the SLF watches for (critical new-snow amount, wind drift, warming, rain on snow).
+ The critical amount follows the Swiss rule of thumb: about 30–50 cm with favourable conditions, 20–30 cm mixed,
+ 10–20 cm when strong wind, cold or a weak old snowpack make it worse.</p>
+ <table class="ind stack">
+ <thead><tr><th>Day · loading</th><th>3-day new snow</th><th>Critical amount</th><th>Warning signs</th></tr></thead>
+ <tbody>{''.join(rows)}</tbody></table>
+</section>"""
+
+
+# ---------------------------------------------------------------- snow tables
+
+def shade(cm):
+    if cm is None:
+        return ""
+    a = min(cm / 40, 1)
+    return f" style='--a:{a:.2f}'" + (" data-dk" if a >= 0.55 else "")
+
+
+def elevation_section(pts, days):
+    head = "".join(f"<th>{d:%a}<br>{d:%d}</th>" for d in days)
+    rows = []
+    for p in sorted(pts.values(), key=lambda p: -p["meta"]["elev"]):
+        cells = []
+        for s in p["daily"][:len(days)]:
+            if not s:
+                cells.append("<td>–</td>")
+                continue
+            cells.append(f"<td class=cell{shade(s['p50'])}><b>{s['p50']:.0f}</b>"
+                         f"<small>{s['prob'][10] * 100:.0f}%</small></td>")
+        rows.append(f"<tr><th class=rowh>{e(p['meta']['name'])}<small>{p['meta']['elev']} m</small></th>{''.join(cells)}</tr>")
+    wins = []
+    for p in sorted(pts.values(), key=lambda p: -p["meta"]["elev"]):
+        w = p["windows"]
+        wins.append(f"<tr><td>{e(p['meta']['name'])} <small>{p['meta']['elev']} m</small></td>"
+                    + "".join(f"<td>{fmt_cm(w[k]['p50'] if w[k] else None)} <small>{rng(w[k])}</small></td>" for k in ("72h", "7d"))
+                    + "".join(f"<td>{w['72h']['prob'][t] * 100:.0f}%</td>" if w["72h"] else "<td>–</td>" for t in (10, 30, 50))
+                    + "</tr>")
+    return f"""
+<section id=elevation>
+ <h2>New snow by elevation and day</h2>
+ <p class=lead>Big number: median new snow in cm (unsettled, as measured on a snow board).
+ Small number: chance of at least 10 cm that day. Darker means more snow.</p>
+ <div class=scroll><table class=grid><thead><tr><th></th>{head}</tr></thead><tbody>{''.join(rows)}</tbody></table></div>
+ <div class=scroll><table class=wins><thead><tr><th>Point</th><th>Today + 2 days</th><th>Next 7 days</th><th>≥10 cm in 3 days</th><th>≥30 cm</th><th>≥50 cm</th></tr></thead>
+ <tbody>{''.join(wins)}</tbody></table></div>
+</section>"""
+
+
+def pattern_section(pats, days):
+    rows, seen = [], []
+    for d, p in enumerate(pats):
+        if not p:
+            continue
+        segs = "".join(f"<i style='width:{v * 100:.1f}%;background:{PATTERNS[k]['color']}' title='{e(PATTERNS[k]['label'])} {v:.0%}'></i>"
+                       for k, v in p["shares"].items())
+        if p["dominant"] not in seen:
+            seen.append(p["dominant"])
+        rows.append(f"<div class=prow><span class=pd>{days[d]:%a %d}</span><span class=pbar>{segs}</span>"
+                    f"<span class=pl><b>{e(PATTERNS[p['dominant']]['label'])}</b> {p['confidence']:.0%} · "
+                    f"{e(av.compass(p['wind_dir']))} {p['wind_avg_p50']:.0f} km/h</span></div>")
+    expl = "".join(f"<div class=pexp><i style='background:{PATTERNS[k]['color']}'></i><div><b>{e(PATTERNS[k]['label'])}</b>"
+                   f"<p>{e(PATTERNS[k]['meaning'])}</p></div></div>" for k in seen)
+    return f"""
+<section id=patterns>
+ <h2>Large-scale weather pattern</h2>
+ <p class=lead>Each ECMWF ensemble member (102 in total, IFS and AIFS) is classified by its 700 hPa flow (about 3000 m)
+ and 500 hPa height over Davos. The bar shows how the members split; agreement above ~70 % is a confident signal.
+ Wind is the ensemble-median daily mean at ridge level.</p>
+ <div class=prows>{''.join(rows)}</div>
+ <div class=pexps>{expl}</div>
+</section>"""
+
+
+def snowline_section(sl, pts, days):
+    top = 2800
+    marks, last = [], -999
+    for p in sorted(pts.values(), key=lambda p: p["meta"]["elev"]):
+        el = p["meta"]["elev"]
+        if el - last < 300:
+            continue
+        last = el
+        marks.append(f"<span class=mk style='left:{el / top * 100:.1f}%'>{e(p['meta']['name'].split()[0].split('/')[0])} {el}</span>")
+    marks = "".join(marks)
+    rows = []
+    for d, s in enumerate(sl):
+        if not s:
+            continue
+        l, m, h = (min(max(x, 0), top) / top * 100 for x in (s["p25"], s["p50"], s["p75"]))
+        rows.append(f"<div class=srow><span class=pd>{days[d]:%a %d}</span><span class=strack>"
+                    f"<i class=sband style='left:{l:.1f}%;width:{max(h - l, 0.8):.1f}%'></i>"
+                    f"<i class=smed style='left:{m:.1f}%'></i></span><span class=sv>{s['p50']:.0f} m</span></div>")
+    return f"""
+<section id=snowline>
+ <h2>Snow line</h2>
+ <p class=lead>Estimated height where precipitation turns from rain to snow (where the median temperature is +1 °C),
+ during the hours with precipitation. Shaded: middle 50 % of models and hours. Scale 0–{top} m.</p>
+ <div class=srows><div class=srow><span class=pd></span><span class='strack axis'>{marks}</span><span class=sv></span></div>{''.join(rows)}</div>
+</section>"""
+
+
+def model_section(summit, days, raw):
+    names = {m["id"]: m["name"] for m in config.MODELS}
+    n = min(10, len(days))
+    head = "".join(f"<th>{d:%a %d}</th>" for d in days[:n])
+    rows = []
+    for m, meds in summit["model_medians"].items():
+        if not any(x is not None for x in meds[:n]):
+            continue
+        members = None
+        try:
+            members = sum(1 for k in raw[m][0]["hourly"] if k.startswith("precipitation"))
+        except Exception:
+            pass
+        rows.append(f"<tr><th class=rowh>{e(names.get(m, m))}<small>{members or '?'} members</small></th>"
+                    + "".join(f"<td>{fmt_cm(x)}</td>" for x in meds[:n]) + "</tr>")
+    blend = "".join(f"<td><b>{fmt_cm(s['p50'] if s else None)}</b></td>" for s in summit["daily"][:n])
+    return f"""
+<section id=models>
+ <h2>Model agreement at {e(summit['meta']['name'])}</h2>
+ <p class=lead>Median daily new snow (cm) from each ensemble. The short-range MeteoSwiss models resolve the Alps best
+ and get the most weight while they run; the global ensembles carry the outlook beyond day 5.</p>
+ <div class=scroll><table class=models><thead><tr><th>Model</th>{head}</tr></thead>
+ <tbody>{''.join(rows)}<tr class=blend><th class=rowh>Weighted blend</th>{blend}</tr></tbody></table></div>
+</section>"""
+
+
+def method_section(failed, run_utc):
+    fail = ""
+    if failed:
+        fail = "<p class=warn>Missing this run: " + e("; ".join(n for n, _ in failed)) + "</p>"
+    return f"""
+<section id=method>
+ <h2>How this works</h2>
+ {fail}
+ <ol>
+  <li><b>Ensembles.</b> Hourly precipitation and temperature for every member of six ensembles
+  (MeteoSwiss ICON-CH1 and CH2, DWD ICON, ECMWF IFS and AIFS, NOAA GEFS) via Open-Meteo, with temperatures corrected to
+  each point's real elevation.</li>
+  <li><b>Rain or snow.</b> All snow at or below 0 °C, all rain at +2 °C or above, mixed in between.</li>
+  <li><b>Depth.</b> Water turned into snow depth with a temperature-dependent density (Hedström &amp; Pomeroy):
+  about 1 mm → 0.8 cm near 0 °C, 1 mm → 1.4 cm at −10 °C.</li>
+  <li><b>Blend.</b> Each model gets a weight, shared across its members; the probabilities come from the pooled members.
+  Multi-day totals only use models that cover the whole period, so they can differ from the sum of the daily medians.
+  Today counts from midnight, including hours already past.</li>
+  <li><b>Archive.</b> Every run and every SLF bulletin is stored, including the new snow SLF measured, so the forecasts can later be checked and
+  corrected for this valley.</li>
+ </ol>
+ <p class=small>Run {e(run_utc)}. Forecast data: Open-Meteo (CC BY 4.0), from MeteoSwiss, DWD, ECMWF and NOAA.
+ Avalanche bulletin: WSL Institute for Snow and Avalanche Research SLF. This page is a personal forecasting tool, not an official
+ product: for avalanche decisions, follow the SLF bulletin and local conditions.</p>
+</section>"""
+
+
+PAGE = r"""<!DOCTYPE html>
+<html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Davos Klosters snow outlook</title>
+<meta name="claude:search" content="A snow and avalanche outlook dashboard for an alpine ski region. It shows daily new-snow forecasts by elevation from several weather-model ensembles, the large-scale weather pattern, snow line, model agreement, and the official avalanche bulletin with danger levels and problem aspects. Similar to a powder forecast or snow report.">
+<link rel=preconnect href=https://fonts.googleapis.com><link rel=preconnect href=https://fonts.gstatic.com crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;600&display=swap" rel=stylesheet>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1424);--ink:light-dark(#0b1f4b,#e6ecf7);--mute:light-dark(#4c5a78,#9fb0cc);--line:light-dark(#dde3ee,#22314d);--band:#0b1f4b;--snow:light-dark(#1f6fb2,#6fb4ef);--acc:#e0115f;--rose:light-dark(#e4e8f0,#24324c);--card:light-dark(#f4f6fa,#111d33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+a{color:var(--snow)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+header{background:var(--band);color:#fff;padding:28px 0 24px}
+header a{color:#cfe3ff}
+.kick{margin:0 0 6px;color:#b8c6e6;font-size:14px}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(30px,4.6vw,50px);max-width:20ch}
+.sub{color:#dbe4f7;margin:10px 0 18px;max-width:62ch;font-size:17px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:2px;margin-bottom:18px;border-top:1px solid #2b417a;border-bottom:1px solid #2b417a}
+.fig{padding:12px 14px 12px 0;display:flex;flex-direction:column}
+.fig b{font:700 clamp(32px,4vw,44px)/1 "Red Hat Display",sans-serif}
+.fig b small{font-size:18px;font-weight:500;color:#b8c6e6}
+.fig span{font-weight:600;margin-top:4px}.fig em{font-style:normal;color:#b8c6e6;font-size:14px}
+.fig.lvl b{display:inline-grid;place-items:center;width:52px;height:52px;background:var(--lv);color:#111;border-radius:4px;font-size:34px}
+.chartbox{background:#fff;color:#0b1f4b;border-radius:6px;padding:12px 12px 4px}
+.chartbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;font-size:14px;color:#4c5a78}
+select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:1px solid #c5cfe2;border-radius:6px;background:#fff;color:#0b1f4b}
+select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#chart{width:100%;height:clamp(240px,34vw,340px);display:block}
+#chart text{font:13px "Red Hat Text",sans-serif;fill:#4c5a78}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:22px;white-space:nowrap}nav a{flex:none;padding:12px 0;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px}
+@media(max-width:900px){nav{position:static}}
+section{padding:40px 0 8px;border-bottom:1px solid var(--line)}
+section:last-child{border:0}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:8px}
+.lead{color:var(--mute);max-width:75ch;margin:0 0 18px}
+.bull{display:grid;grid-template-columns:110px minmax(0,1fr);gap:20px;padding:18px;background:var(--card);border-radius:8px;margin-bottom:14px}
+@media(max-width:600px){.bull{grid-template-columns:1fr}}
+.lvlbox{background:var(--lv);color:#111;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 6px;align-self:start}
+.lvlbox b{font:700 48px/1 "Red Hat Display",sans-serif}.lvlbox span{font-weight:600}
+.bull h3{font-size:22px}.meta{color:var(--mute);font-size:14px;margin:4px 0 10px}
+.probs{display:flex;flex-wrap:wrap;gap:12px 28px;margin-bottom:8px}
+.prob{display:flex;gap:10px;align-items:center}.prob div{display:flex;flex-direction:column}.prob span{color:var(--mute);font-size:14px}
+.rose{width:56px;height:56px;flex:none}.rose text{font-size:6px;fill:var(--ink);font-weight:700}
+details{margin:6px 0}summary{cursor:pointer;font-weight:600;min-height:32px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{font-size:13px;color:var(--mute);font-weight:600}
+.ind ul{margin:0;padding-left:18px}.ind li.critical{color:light-dark(#b0003a,#ff7aa6);font-weight:600}
+small{color:var(--mute);font-size:13px}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:700;font-size:13px;text-transform:capitalize}
+.pill.low{background:light-dark(#e3f4e1,#173a26);color:light-dark(#1d5b2a,#9be0a9)}.pill.elevated{background:#ffd76a;color:#4a3500}.pill.high{background:var(--acc);color:#fff}
+.grid{width:auto;min-width:100%}.grid th,.grid td{text-align:center;padding:6px 4px;min-width:48px}
+.grid .rowh,.models .rowh{text-align:left;white-space:nowrap;position:sticky;left:0;background:var(--bg);z-index:1}
+.rowh small{display:block}
+.cell{background:color-mix(in srgb,var(--snow) calc(var(--a)*85%),transparent)}
+.cell b{display:block;font-size:17px}.cell small{font-size:13px}
+.cell[data-dk]{color:#fff}.cell[data-dk] small{color:#e6efff}
+.wins{margin-top:18px}.wins td{white-space:nowrap}
+.prows{display:grid;gap:6px}
+.prow,.srow{display:grid;grid-template-columns:62px minmax(0,1fr) minmax(0,1.1fr);gap:12px;align-items:center}
+@media(max-width:600px){.prow{grid-template-columns:54px minmax(0,1fr)}.prow .pl{grid-column:1/-1;margin-top:-4px;margin-bottom:6px}}
+.pd{font-weight:600;font-size:14px}
+.pbar{display:flex;height:22px;border-radius:4px;overflow:hidden;background:var(--rose)}.pbar i{display:block;height:100%}
+.pl{font-size:14px;color:var(--mute)}.pl b{color:var(--ink)}
+.pexps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:24px 0}
+.pexp{display:flex;gap:10px}.pexp i{flex:none;width:14px;height:14px;border-radius:3px;margin-top:5px}.pexp p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.srows{display:grid;gap:6px}.srow{grid-template-columns:62px minmax(0,1fr) 70px}
+.strack{position:relative;height:18px;background:var(--rose);border-radius:4px}
+.strack.axis{background:none;height:22px}
+.mk{position:absolute;top:0;transform:translateX(-50%);font-size:12px;color:var(--mute);white-space:nowrap}
+.mk::after{content:"";position:absolute;left:50%;top:16px;height:8px;border-left:1px solid var(--mute)}
+.sband{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--snow) 45%,transparent);border-radius:4px}
+.smed{position:absolute;top:-3px;bottom:-3px;width:3px;margin-left:-1px;background:var(--ink)}
+.sv{font-size:14px;font-weight:600;text-align:right}
+.models td{text-align:center}.models .blend td,.models .blend th{border-top:2px solid var(--ink)}
+#method ol{max-width:75ch;padding-left:20px}#method li{margin-bottom:8px}
+.small{font-size:14px;color:var(--mute);max-width:80ch}
+.warn{color:var(--acc);font-weight:600}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute);font-size:13px}.stack td[data-l=Day]{padding-inline-start:0}.stack td[data-l=Day]::before{content:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+%BODY%
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const svg=document.getElementById('chart'),sel=document.getElementById('pt');
+const NS='http://www.w3.org/2000/svg';
+function el(n,a,t){const x=document.createElementNS(NS,n);for(const k in a)x.setAttribute(k,a[k]);if(t!=null)x.textContent=t;svg.appendChild(x);return x}
+function draw(){
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.textContent='';
+  const p=D.points[+sel.value],n=D.days.length;
+  const L=34,R=6,T=10,B=40,cw=(W-L-R)/n;
+  const vmax=Math.max(10,...p.d.filter(Boolean).map(v=>v[4]));
+  const step=vmax>60?20:vmax>25?10:5,top=Math.ceil(vmax/step)*step;
+  const y=v=>T+(H-T-B)*(1-v/top);
+  for(let v=0;v<=top;v+=step){el('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:'#dde3ee'});el('text',{x:L-6,y:y(v)+4,'text-anchor':'end'},v)}
+  const every=cw<34?2:1;
+  p.d.forEach((v,i)=>{
+    const cx=L+cw*i+cw/2,bw=Math.max(4,Math.min(30,cw*.6));
+    const pc=D.pat[i];
+    if(v){
+      el('line',{x1:cx,x2:cx,y1:y(v[4]),y2:y(v[0]),stroke:'#0b1f4b','stroke-width':1.5});
+      el('rect',{x:cx-bw/2,y:y(v[2]),width:bw,height:Math.max(0,y(0)-y(v[2])),fill:pc?pc.c:'#1f6fb2',rx:2});
+      if(v[2]>=1&&cw>=26)el('text',{x:cx,y:y(Math.max(v[2],v[4]))-5,'text-anchor':'middle','font-weight':700,fill:'#0b1f4b'},Math.round(v[2]));
+    }
+    if(i%every===0){const d=D.days[i].split(' ');el('text',{x:cx,y:H-B+18,'text-anchor':'middle'},d[0]);el('text',{x:cx,y:H-B+33,'text-anchor':'middle'},d[1])}
+  });
+}
+sel.addEventListener('change',draw);
+const ro=new ResizeObserver(draw);ro.observe(svg);draw();
+}
+</script>
+</body></html>"""
