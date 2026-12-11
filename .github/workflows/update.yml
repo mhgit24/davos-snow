@@ -24,16 +24,22 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - run: python run.py --text
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
       - name: Commit forecast archive
+        continue-on-error: true   # never block the page update
         run: |
           git config user.name "snow-outlook-bot"
           git config user.email "snow-outlook-bot@users.noreply.github.com"
           git add data/archive.sqlite
-          git diff --cached --quiet || git commit -m "Archive forecast run"
-          git push
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: site
+          git diff --cached --quiet && exit 0
+          git commit -m "Archive forecast run"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs origin main && git push && exit 0
+            sleep 10
+          done
+          exit 1
   deploy:
     needs: build
     runs-on: ubuntu-latest
