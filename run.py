@@ -9,7 +9,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from snowcast import avalanche, config, fetch, patterns, report, snow, store
+from snowcast import avalanche, config, fetch, maps, patterns, report, snow, store
 
 OUT = Path(__file__).resolve().parent / "site" / "index.html"
 
@@ -42,7 +42,12 @@ def main():
 
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(report.render(fc, pats, regions, ind, raw, failed, run), encoding="utf-8")
+    try:
+        frames = maps.build(out.parent, pats, fc["days"])
+    except Exception as e:
+        print(f"warning: weather maps: {e}", file=sys.stderr)
+        frames = []
+    out.write_text(report.render(fc, pats, regions, ind, raw, failed, run, frames), encoding="utf-8")
     print(f"wrote {out}")
 
     if args.text:

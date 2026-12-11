@@ -20,7 +20,7 @@ def rng(s):
     return "–" if not s else f"{s['p10']:.0f}–{s['p90']:.0f}"
 
 
-def render(fc, pats, regions, ind, raw, failed, run_utc):
+def render(fc, pats, regions, ind, raw, failed, run_utc, frames=None):
     days = fc["days"]
     pts = fc["points"]
     summit = pts[config.SUMMIT]
@@ -93,10 +93,11 @@ def render(fc, pats, regions, ind, raw, failed, run_utc):
   </div>
  </div>
 </header>
-<nav class=scroll><div class=wrap><a href=#avalanche>Avalanche</a><a href=#elevation>By elevation</a><a href=#patterns>Weather patterns</a><a href=#snowline>Snow line</a><a href=#models>Models</a><a href=#method>Method</a></div></nav>
+<nav class=scroll><div class=wrap><a href=#avalanche>Avalanche</a><a href=#maps>Weather maps</a><a href=#elevation>By elevation</a><a href=#patterns>Weather patterns</a><a href=#snowline>Snow line</a><a href=#models>Models</a><a href=#method>Method</a></div></nav>
 <main class=wrap>
 {bulletin_section(regions)}
 {indicator_section(ind[:nd], days)}
+{maps_section(frames)}
 {elevation_section(pts, days)}
 {pattern_section(pats[:nd], days)}
 {snowline_section(fc["snowline"][:nd], pts, days)}
@@ -104,8 +105,10 @@ def render(fc, pats, regions, ind, raw, failed, run_utc):
 {method_section(failed, run_utc)}
 </main>
 <script id=data type="application/json">{json.dumps(chart).replace("</", "<\\/")}</script>
+<script id=frames type="application/json">{json.dumps(frames or []).replace("</", "<\\/")}</script>
 """
-    return PAGE.replace("%BODY%", body)
+    patc = json.dumps({k: [v["label"], v["color"]] for k, v in PATTERNS.items()})
+    return PAGE.replace("%BODY%", body).replace("%PATCOLORS%", patc)
 
 
 # ---------------------------------------------------------------- bulletin
@@ -191,6 +194,68 @@ def indicator_section(ind, days):
  <table class="ind stack">
  <thead><tr><th>Day · loading</th><th>3-day new snow</th><th>Critical amount</th><th>Warning signs</th></tr></thead>
  <tbody>{''.join(rows)}</tbody></table>
+</section>"""
+
+
+# ---------------------------------------------------------------- maps
+
+MAP_KEY = [
+    ("swatch z5", "Background colour: height of the 500 hPa level (about 5500 m). Blue = low and cold air aloft "
+     "(a trough), orange/red = high and warm (a ridge). The weather is steered along these colours."),
+    ("swatch iso", "Black lines (isobars): air pressure at the surface in hPa. Close-together lines = strong wind. "
+     "Wind blows roughly along the lines: anticlockwise around L, clockwise around H."),
+    ("swatch pr", "Green to purple: precipitation in the 12 hours before the map time (ensemble average, mm)."),
+    ("swatch dots", "Dots: the 51 model runs disagree most here. Expect this part of the map to change."),
+    ("swatch star", "Pink star: Davos."),
+]
+
+GUIDE = [
+    ("nordstau", "High to the west (Atlantic, Bay of Biscay), low to the north-east (Scandinavia, Baltic). "
+     "Isobars run from north-west to south-east across Switzerland, tightly packed. Blue trough just east of the Alps."),
+    ("west", "Isobars run west to east over France and Switzerland. Lows pass between Iceland and Scandinavia; "
+     "fronts come in one after another."),
+    ("south", "Blue trough over France or Spain, a low near the Gulf of Genoa. Isobars bend round from "
+     "the south-west. Precipitation piles up on the south side of the Alps."),
+    ("foehn", "Same shape as southern flow, but Davos lies in the dry lee: tight isobars across the Alps, "
+     "no precipitation north of the main ridge."),
+    ("high", "An H close to the Alps, few and widely spaced isobars, orange/red shading overhead."),
+    ("east", "High over Scandinavia or Russia, low over the Mediterranean; isobars run east to west."),
+]
+
+
+def maps_section(frames):
+    if not frames:
+        return ("<section id=maps><h2>Weather maps</h2><p class=lead>The maps could not be created in this run; "
+                "they will be back with the next update.</p></section>")
+    key = "".join(f"<li><i class='{c}'></i><span>{e(t)}</span></li>" for c, t in MAP_KEY)
+    guide = "".join(f"<div class=pexp><i style='background:{PATTERNS[k]['color']}'></i><div><b>{e(PATTERNS[k]['label'])}</b>"
+                    f"<p>{e(t)}</p></div></div>" for k, t in GUIDE)
+    return f"""
+<section id=maps>
+ <h2>Weather maps: the next 7 days</h2>
+ <p class=lead>The ECMWF ensemble average, every 12 hours. Step through the maps and watch the troughs, highs and lows
+ move in. The text under each map explains what it means for Davos. Use the slider, the buttons or the ← → keys.</p>
+ <div class=viewer id=viewer>
+  <div class=vbar>
+   <button id=prev aria-label="Previous map">‹</button>
+   <input id=slider type=range min=0 max={len(frames) - 1} value=0 aria-label="Map time">
+   <button id=next aria-label="Next map">›</button>
+   <button id=play aria-label="Play">Play</button>
+  </div>
+  <p class=vtime><b id=vlabel></b> <span id=vlead></span> <span id=vpat class=vpat></span></p>
+  <div class=mapwrap><a id=maplink href="#maps" title="Open full size"><img id=mapimg alt="Forecast weather map of Europe" width=1056 height=1012></a></div>
+  <p class=small>Tap or click the map to open it full size.</p>
+  <ul id=vtext class=vtext></ul>
+ </div>
+ <div class=mapinfo>
+  <div><h3>How to read the map</h3><ul class=key>{key}</ul></div>
+  <div><h3>Live radar: what is falling right now</h3>
+   <p>Radar shows current precipitation and the last few hours, not the coming days. For Switzerland the best source is
+   MeteoSwiss: open <a href="https://www.meteoswiss.admin.ch">meteoswiss.admin.ch</a> (or the MeteoSwiss app) and choose the
+   precipitation radar on the map. Use it on the day itself to see when a front reaches Davos.</p></div>
+ </div>
+ <h3 class=gh>What each weather pattern looks like on the map</h3>
+ <div class=pexps>{guide}</div>
 </section>"""
 
 
@@ -417,6 +482,26 @@ small{color:var(--mute);font-size:13px}
 .smed{position:absolute;top:-3px;bottom:-3px;width:3px;margin-left:-1px;background:var(--ink)}
 .sv{font-size:14px;font-weight:600;text-align:right}
 .models td{text-align:center}.models .blend td,.models .blend th{border-top:2px solid var(--ink)}
+button{font:inherit;font-weight:600;min-height:44px;min-width:44px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.viewer{background:var(--card);border-radius:8px;padding:12px}
+.vbar{display:flex;gap:8px;align-items:center}.vbar input{flex:1;accent-color:var(--acc);min-height:44px}
+#prev,#next{font-size:24px;padding:0}
+.vtime{margin:6px 0 8px;font-size:17px}.vtime span{color:var(--mute);font-size:15px}
+.vpat{display:inline-block;color:#fff!important;padding:1px 10px;border-radius:999px;font-weight:600;margin-left:6px}
+.mapwrap{background:#fff;border-radius:6px;overflow:hidden;max-width:880px}
+.mapwrap img{display:block;width:100%;height:auto}
+.vtext{margin:10px 0 2px;padding-left:20px;max-width:80ch}.vtext li{margin-bottom:4px}.vtext li:last-child{color:var(--mute)}
+.vtext li.res{font-weight:600}
+.mapinfo{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;margin-top:24px}
+.mapinfo h3,.gh{font-size:20px;margin-bottom:8px}.gh{margin-top:26px}
+.key{list-style:none;padding:0;margin:0;display:grid;gap:10px}.key li{display:flex;gap:10px;font-size:15px}
+.swatch{flex:none;width:22px;height:16px;border-radius:3px;margin-top:4px}
+.z5{background:linear-gradient(90deg,#4575b4,#ffffbf,#d73027);opacity:.7}
+.iso{background:linear-gradient(transparent 7px,#000 7px,#000 9px,transparent 9px)}
+.pr{background:linear-gradient(90deg,#a8e6a1,#1d9a8a,#2563c9,#6b2fbf)}
+.dots{background:radial-gradient(#4a4a4a 1.2px,transparent 1.6px) 0 0/5px 5px}
+.star{background:none;color:#e0115f;font-style:normal}.star::before{content:"★";font-size:18px;line-height:16px}
 #method ol{max-width:75ch;padding-left:20px}#method li{margin-bottom:8px}
 .small{font-size:14px;color:var(--mute);max-width:80ch}
 .warn{color:var(--acc);font-weight:600}
@@ -452,6 +537,31 @@ function draw(){
   });
 }
 sel.addEventListener('change',draw);
+const F=JSON.parse(document.getElementById('frames').textContent);
+if(F.length){
+  const img=document.getElementById('mapimg'),sl=document.getElementById('slider'),pl=document.getElementById('play');
+  const PC=%PATCOLORS%;
+  let cur=0,timer=null;
+  F.forEach(f=>{const i=new Image();i.src=f.src});
+  function show(i){
+    cur=Math.max(0,Math.min(F.length-1,i));const f=F[cur];sl.value=cur;img.src=f.src;document.getElementById('maplink').href=f.src;
+    img.alt='Forecast weather map of Europe, '+f.label;
+    document.getElementById('vlabel').textContent=f.label;
+    document.getElementById('vlead').textContent=f.lead<=0?'(now)':'(in '+(f.lead<48?f.lead+' h':Math.round(f.lead/24)+' days')+')';
+    const vp=document.getElementById('vpat');
+    if(f.pattern&&PC[f.pattern]){vp.textContent=PC[f.pattern][0];vp.style.background=PC[f.pattern][1];vp.hidden=false}else vp.hidden=true;
+    const ul=document.getElementById('vtext');ul.textContent='';
+    f.text.forEach(t=>{const li=document.createElement('li');li.textContent=t;if(t.startsWith('→'))li.className='res';ul.appendChild(li)});
+  }
+  function stop(){clearInterval(timer);timer=null;pl.textContent='Play'}
+  document.getElementById('prev').addEventListener('click',()=>{stop();show(cur-1)});
+  document.getElementById('next').addEventListener('click',()=>{stop();show(cur+1)});
+  sl.addEventListener('input',()=>{stop();show(+sl.value)});
+  pl.addEventListener('click',()=>{if(timer){stop();return}if(cur>=F.length-1)show(0);pl.textContent='Pause';timer=setInterval(()=>{if(cur>=F.length-1)stop();else show(cur+1)},1400)});
+  document.addEventListener('keydown',ev=>{if(ev.target.closest&&ev.target.closest('select,input:not([type=range])'))return;
+    if(ev.key==='ArrowRight'){ev.preventDefault();stop();show(cur+1)}else if(ev.key==='ArrowLeft'){ev.preventDefault();stop();show(cur-1)}});
+  show(0);
+}
 const ro=new ResizeObserver(draw);ro.observe(svg);draw();
 }
 </script>

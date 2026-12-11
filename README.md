@@ -18,6 +18,10 @@ avalanche bulletin (the one the White Risk app shows).
 - **What the coming weather does to the snowpack**: day-by-day warning signs from
   the forecast. These are critical new-snow amount, wind slabs and the slopes they
   load, warming, and rain on snow. They are not danger levels.
+- **Weather maps of Europe**, every 12 hours for the next 7 days (ECMWF ensemble
+  average): 500 hPa height, surface isobars with H/L centres, 12 h precipitation,
+  dots where the models disagree. Each map has an automatic explanation of what it
+  means for Davos, plus a guide to what each weather pattern looks like on the map.
 - **New snow by elevation and day**: Klosters 1190 m, Davos 1560 m,
   Jakobshorn 2590 m and Weissfluhjoch 2660 m, with the chance of 10+ cm.
 - **Large-scale weather pattern** per day (Nordstau, westerly, southern flow,
@@ -65,6 +69,8 @@ Then open `site/index.html`. Responses are cached for 3 hours in `data/cache/`.
 | `snowcast/patterns.py` | Weather-pattern classification |
 | `snowcast/avalanche.py` | SLF bulletin parsing and forecast warning signs |
 | `snowcast/store.py` | SQLite archive |
+| `snowcast/maps.py` | Europe weather maps and their explanations |
+| `snowcast/geo.json` | Coastlines and borders (Natural Earth, public domain) |
 | `snowcast/report.py` | HTML dashboard |
 
 ## Next steps

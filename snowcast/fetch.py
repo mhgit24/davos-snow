@@ -13,8 +13,9 @@ CACHE_DIR = Path(__file__).resolve().parent.parent / "data" / "cache"
 USER_AGENT = "davos-snowcast/0.1 (personal snow forecast)"
 
 
-def get_json(url, params=None, max_age_s=3 * 3600, retries=3):
-    """GET a JSON document. Reuses a cached copy younger than max_age_s."""
+def get_json(url, params=None, max_age_s=3 * 3600, retries=3, post=False):
+    """Fetch a JSON document (GET, or POST for long parameter lists).
+    Reuses a cached copy younger than max_age_s."""
     full = url + ("?" + urllib.parse.urlencode(params, safe=",") if params else "")
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     cache = CACHE_DIR / (hashlib.sha1(full.encode()).hexdigest()[:16] + ".json")
@@ -24,7 +25,11 @@ def get_json(url, params=None, max_age_s=3 * 3600, retries=3):
     err = None
     for attempt in range(retries):
         try:
-            req = urllib.request.Request(full, headers={"User-Agent": USER_AGENT})
+            if post:
+                body = urllib.parse.urlencode(params, safe=",").encode()
+                req = urllib.request.Request(url, data=body, headers={"User-Agent": USER_AGENT})
+            else:
+                req = urllib.request.Request(full, headers={"User-Agent": USER_AGENT})
             with urllib.request.urlopen(req, timeout=60) as r:
                 data = json.loads(r.read())
             if isinstance(data, dict) and data.get("error"):
@@ -33,7 +38,8 @@ def get_json(url, params=None, max_age_s=3 * 3600, retries=3):
             return data
         except Exception as e:  # network errors, HTTP errors, API errors
             err = e
-            time.sleep(2 * (attempt + 1))
+            # Open-Meteo limits calls per minute; wait that out on retry
+            time.sleep(70 if "429" in str(e) or "limit" in str(e).lower() else 2 * (attempt + 1))
     # fall back to a stale cache rather than failing the whole run
     if cache.exists():
         return json.loads(cache.read_text())
