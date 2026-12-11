@@ -1,0 +1,3037 @@
+{
+"imis": {
+"2026-12-05": {
+"hs": 46.704499999999996,
+"partial": false,
+"rh_night": 35.674285714285716,
+"ta_max": 5.234,
+"ta_min": -3.061,
+"ta_night": -0.9718571428571429,
+"td_night": -14.303713724762696,
+"ts0": -0.5462916666666667,
+"ts25": -10.560714285714285,
+"tss_min": -21.65,
+"tss_night": -16.405714285714286,
+"wind_dir": 338.71240276436345,
+"wind_max": 19.011599999999998,
+"wind_mean": 3.3246,
+"wind_night": 6.804514285714286
+},
+"2026-12-06": {
+"hs": 47.137,
+"partial": false,
+"rh_night": 29.634285714285713,
+"ta_max": 2.873,
+"ta_min": -2.235,
+"ta_night": -0.7813571428571429,
+"td_night": -16.381883530607503,
+"ts0": -0.5538958333333334,
+"ts25": -13.21642857142857,
+"tss_min": -23.9,
+"tss_night": -22.011428571428574,
+"wind_dir": 298.4700640537267,
+"wind_max": 17.0424,
+"wind_mean": 3.1974,
+"wind_night": 2.475514285714286
+},
+"2026-12-07": {
+"hs": 46.5445,
+"partial": false,
+"rh_night": 53.95214285714286,
+"ta_max": 2.427,
+"ta_min": -4.217,
+"ta_night": -1.8667142857142858,
+"td_night": -9.969230077331966,
+"ts0": -0.5703333333333332,
+"ts25": -10.467857142857143,
+"tss_min": -23.51,
+"tss_night": -15.109285714285715,
+"wind_dir": 308.01416246802825,
+"wind_max": 23.4468,
+"wind_mean": 5.321174999999999,
+"wind_night": 7.783457142857143
+},
+"2026-12-08": {
+"hs": 46.972,
+"partial": false,
+"rh_night": 24.534285714285716,
+"ta_max": -1.787,
+"ta_min": -7.89,
+"ta_night": -3.0649285714285712,
+"td_night": -20.587003023281603,
+"ts0": -0.5935,
+"ts25": -13.366428571428571,
+"tss_min": -22.53,
+"tss_night": -19.381428571428568,
+"wind_dir": 310.8013038463538,
+"wind_max": 26.478,
+"wind_mean": 8.779725000000001,
+"wind_night": 9.457714285714287
+},
+"2026-12-09": {
+"hs": 59.502,
+"partial": false,
+"rh_night": 92.83571428571429,
+"ta_max": -4.463,
+"ta_min": -7.28,
+"ta_night": -4.982785714285714,
+"td_night": -5.962844823009182,
+"ts0": -0.5562291666666667,
+"ts25": -6.615785714285714,
+"tss_min": -10.55,
+"tss_night": -6.815357142857144,
+"wind_dir": 303.33943489909916,
+"wind_max": 40.068000000000005,
+"wind_mean": 7.84455,
+"wind_night": 6.9479999999999995
+},
+"2026-12-10": {
+"hs": 79.73700000000001,
+"partial": false,
+"rh_night": 100.0,
+"ta_max": -3.379,
+"ta_min": -5.397,
+"ta_night": -5.274714285714286,
+"td_night": -5.274714285714287,
+"ts0": -0.4600625,
+"ts25": -4.696142857142857,
+"tss_min": -5.824,
+"tss_night": -5.674714285714286,
+"wind_dir": 306.0293043497021,
+"wind_max": 49.788000000000004,
+"wind_mean": 9.379275000000002,
+"wind_night": 12.476057142857144
+},
+"2026-12-11": {
+"hs": 113.237,
+"partial": true,
+"rh_night": 100.0,
+"ta_max": -4.293,
+"ta_min": -11.35,
+"ta_night": -5.5835,
+"td_night": -5.5835,
+"ts0": -0.3990681818181818,
+"ts25": -3.2662142857142853,
+"tss_min": -11.51,
+"tss_night": -5.829642857142857,
+"wind_dir": 301.67251049029517,
+"wind_max": 58.5,
+"wind_mean": 17.0289,
+"wind_night": 14.935885714285718
+}
+},
+"imis_hn": {
+"2026-12-03": 0.0,
+"2026-12-04": 0.0,
+"2026-12-05": 0.0,
+"2026-12-06": 0.0,
+"2026-12-07": 0.0,
+"2026-12-08": 0.0,
+"2026-12-09": 21.2,
+"2026-12-10": 38.0
+},
+"model": {
+"2026-10-01": {
+"cloud_night": 97.14285714285714,
+"hn": 0,
+"hs_raw": 0.0,
+"rain": 0.4,
+"rh_night": 94.42857142857143,
+"ta_max": 8.3,
+"ta_min": 5.6,
+"ta_night": 5.814285714285714,
+"td_night": 4.987764753434338,
+"wind_max": 14.0,
+"wind_mean": 4.545833333333333,
+"wind_night": 5.971428571428571
+},
+"2026-10-02": {
+"cloud_night": 100.0,
+"hn": 0,
+"hs_raw": 0.0,
+"rain": 3.2,
+"rh_night": 99.71428571428571,
+"ta_max": 8.7,
+"ta_min": 4.4,
+"ta_night": 5.271428571428571,
+"td_night": 5.230225680436994,
+"wind_max": 14.4,
+"wind_mean": 4.433333333333334,
+"wind_night": 7.385714285714286
+},
+"2026-10-03": {
+"cloud_night": 76.14285714285714,
+"hn": 0,
+"hs_raw": 0.0,
+"rain": 0,
+"rh_night": 97.85714285714286,
+"ta_max": 9.4,
+"ta_min": 4.7,
+"ta_night": 5.314285714285715,
+"td_night": 5.002583636353604,
+"wind_max": 14.4,
+"wind_mean": 3.85,
+"wind_night": 3.728571428571428
+},
+"2026-10-04": {
+"cloud_night": 69.28571428571429,
+"hn": 0,
+"hs_raw": 0.0,
+"rain": 0,
+"rh_night": 98.14285714285714,
+"ta_max": 9.5,
+"ta_min": 4.1,
+"ta_night": 4.742857142857143,
+"td_night": 4.4743009885653775,
+"wind_max": 14.8,
+"wind_mean": 3.9875000000000003,
+"wind_night": 1.9714285714285715
+},
+"2026-10-05": {
+"cloud_night": 100.0,
+"hn": 0,
+"hs_raw": 0.0,
+"rain": 3.2,
+"rh_night": 96.85714285714286,
+"ta_max": 5.5,
+"ta_min": 2.1,
+"ta_night": 4.485714285714286,
+"td_night": 4.02953639394642,
+"wind_max": 30.2,
+"wind_mean": 4.920833333333333,
+"wind_night": 5.542857142857143
+},
+"2026-10-06": {
+"cloud_night": 41.142857142857146,
+"hn": 0,
+"hs_raw": 0.0,
+"rain": 2.8000000000000003,
+"rh_night": 83.14285714285714,
+"ta_max": 7.5,
+"ta_min": 2.5,
+"ta_night": 2.857142857142857,
+"td_night": 0.2770318204257251,
+"wind_max": 25.9,
+"wind_mean": 6.116666666666667,
+"wind_night": 3.4714285714285715
+},
+"2026-10-07": {
+"cloud_night": 65.71428571428571,
+"hn": 0,
+"hs_raw": 0.0,
+"rain": 0,
+"rh_night": 84.0,
+"ta_max": 6.4,
+"ta_min": 2.2,
+"ta_night": 2.4857142857142853,
+"td_night": 0.054848846153248476,
+"wind_max": 48.2,
+"wind_mean": 14.558333333333335,
+"wind_night": 9.057142857142859
+},
+"2026-10-08": {
+"cloud_night": 94.0,
+"hn": 3.6399999999999997,
+"hs_raw": 0.0,
+"rain": 7.9,
+"rh_night": 84.71428571428571,
+"ta_max": 4.3,
+"ta_min": -1.2,
+"ta_night": 4.057142857142857,
+"td_night": 1.7136566414631291,
+"wind_max": 50.0,
+"wind_mean": 13.9125,
+"wind_night": 14.1
+},
+"2026-10-09": {
+"cloud_night": 99.28571428571429,
+"hn": 0,
+"hs_raw": 0.0,
+"rain": 0,
+"rh_night": 99.71428571428571,
+"ta_max": 4.7,
+"ta_min": -1.5,
+"ta_night": -1.2,
+"td_night": -1.2390840808799892,
+"wind_max": 20.2,
+"wind_mean": 4.3,
+"wind_night": 3.942857142857143
+},
+"2026-10-10": {
+"cloud_night": 100.0,
+"hn": 1.33,
+"hs_raw": 0.0,
+"rain": 2.3,
+"rh_night": 92.0,
+"ta_max": 2.3,
+"ta_min": -0.6,
+"ta_night": 1.3857142857142857,
+"td_night": 0.22757786024628568,
+"wind_max": 35.6,
+"wind_mean": 7.479166666666667,
+"wind_night": 4.442857142857143
+},
+"2026-10-11": {
+"cloud_night": 54.0,
+"hn": 0,
+"hs_raw": 0.0,
+"rain": 0,
+"rh_night": 96.14285714285714,
+"ta_max": 2.4,
+"ta_min": -2.3,
+"ta_night": -1.7571428571428573,
+"td_night": -2.2908856817742667,
+"wind_max": 32.0,
+"wind_mean": 8.075000000000001,
+"wind_night": 7.442857142857143
+},
+"2026-10-12": {
+"cloud_night": 52.57142857142857,
+"hn": 0,
+"hs_raw": 0.0,
+"rain": 0,
+"rh_night": 97.57142857142857,
+"ta_max": 2.8,
+"ta_min": -3.3,
+"ta_night": -2.8285714285714287,
+"td_night": -3.159496799246639,
+"wind_max": 29.5,
+"wind_mean": 6.5874999999999995,
+"wind_night": 5.3
+},
+"2026-10-13": {
+"cloud_night": 8.714285714285714,
+"hn": 0,
+"hs_raw": 0.0,
+"rain": 0.30000000000000004,
+"rh_night": 48.857142857142854,
+"ta_max": 5.4,
+"ta_min": -0.4,
+"ta_night": -0.15714285714285717,
+"td_night": -9.642104583424315,
+"wind_max": 40.7,
+"wind_mean": 10.245833333333334,
+"wind_night": 9.9
+},
+"2026-10-14": {
+"cloud_night": 98.85714285714286,
+"hn": 0,
+"hs_raw": 0.0,
+"rain": 0,
+"rh_night": 100.0,
+"ta_max": 6.9,
+"ta_min": 2.2,
+"ta_night": 2.814285714285714,
+"td_night": 2.8142857142857145,
+"wind_max": 38.5,
+"wind_mean": 7.5125,
+"wind_night": 11.6
+},
+"2026-10-15": {
+"cloud_night": 79.85714285714286,
+"hn": 0,
+"hs_raw": 0.0,
+"rain": 0,
+"rh_night": 45.57142857142857,
+"ta_max": 9.8,
+"ta_min": 3.8,
+"ta_night": 3.957142857142857,
+"td_night": -6.756749334802985,
+"wind_max": 25.2,
+"wind_mean": 7.741666666666667,
+"wind_night": 9.7
+},
+"2026-10-16": {
+"cloud_night": 52.42857142857143,
+"hn": 0,
+"hs_raw": 0.0,
+"rain": 0,
+"rh_night": 24.285714285714285,
+"ta_max": 11.2,
+"ta_min": 4.8,
+"ta_night": 6.871428571428572,
+"td_night": -12.200803262811007,
+"wind_max": 16.6,
+"wind_mean": 6.1499999999999995,
+"wind_night": 3.8285714285714287
+},
+"2026-10-17": {
+"cloud_night": 43.857142857142854,
+"hn": 0,
+"hs_raw": 0.0,
+"rain": 0,
+"rh_night": 63.42857142857143,
+"ta_max": 7.3,
+"ta_min": 2.2,
+"ta_night": 3.5285714285714285,
+"td_night": -2.771548306117429,
+"wind_max": 20.9,
+"wind_mean": 5.704166666666667,
+"wind_night": 7.1000000000000005
+},
+"2026-10-18": {
+"cloud_night": 87.28571428571429,
+"hn": 0,
+"hs_raw": 0.0,
+"rain": 0,
+"rh_night": 96.85714285714286,
+"ta_max": 6.4,
+"ta_min": 1.0,
+"ta_night": 1.4285714285714286,
+"td_night": 0.9835785643207243,
+"wind_max": 55.8,
+"wind_mean": 14.575000000000001,
+"wind_night": 9.4
+},
+"2026-10-19": {
+"cloud_night": 74.71428571428571,
+"hn": 0,
+"hs_raw": 0.0,
+"rain": 0,
+"rh_night": 82.14285714285714,
+"ta_max": 9.4,
+"ta_min": 2.2,
+"ta_night": 2.5714285714285716,
+"td_night": -0.16956603866434414,
+"wind_max": 34.6,
+"wind_mean": 8.466666666666667,
+"wind_night": 7.914285714285714
+},
+"2026-10-20": {
+"cloud_night": 38.57142857142857,
+"hn": 0,
+"hs_raw": 0.0,
+"rain": 0,
+"rh_night": 81.57142857142857,
+"ta_max": 7.4,
+"ta_min": 2.6,
+"ta_night": 3.0714285714285716,
+"td_night": 0.22279273915602346,
+"wind_max": 68.0,
+"wind_mean": 19.212500000000002,
+"wind_night": 13.657142857142857
+},
+"2026-10-21": {
+"cloud_night": 100.0,
+"hn": 10.64,
+"hs_raw": 8.0,
+"rain": 1.5,
+"rh_night": 88.71428571428571,
+"ta_max": 4.6,
+"ta_min": -5.4,
+"ta_night": 2.8714285714285714,
+"td_night": 1.1914258886710507,
+"wind_max": 58.0,
+"wind_mean": 13.633333333333333,
+"wind_night": 13.671428571428573
+},
+"2026-10-22": {
+"cloud_night": 97.28571428571429,
+"hn": 1.47,
+"hs_raw": 7.000000000000001,
+"rain": 0,
+"rh_night": 97.14285714285714,
+"ta_max": -3.5,
+"ta_min": -7.7,
+"ta_night": -6.814285714285715,
+"td_night": -7.191544420875047,
+"wind_max": 55.4,
+"wind_mean": 8.8375,
+"wind_night": 16.714285714285715
+},
+"2026-10-23": {
+"cloud_night": 64.57142857142857,
+"hn": 0.98,
+"hs_raw": 5.0,
+"rain": 0,
+"rh_night": 52.142857142857146,
+"ta_max": -1.1,
+"ta_min": -4.2,
+"ta_night": -3.4428571428571426,
+"td_night": -11.868211391047499,
+"wind_max": 48.6,
+"wind_mean": 16.095833333333335,
+"wind_night": 14.714285714285714
+},
+"2026-10-24": {
+"cloud_night": 100.0,
+"hn": 3.57,
+"hs_raw": 9.0,
+"rain": 0,
+"rh_night": 98.0,
+"ta_max": -4.4,
+"ta_min": -8.2,
+"ta_night": -5.728571428571429,
+"td_night": -5.994048550898498,
+"wind_max": 43.6,
+"wind_mean": 11.041666666666666,
+"wind_night": 14.171428571428573
+},
+"2026-10-25": {
+"cloud_night": 99.71428571428571,
+"hn": 10.360000000000001,
+"hs_raw": 9.0,
+"rain": 0,
+"rh_night": 85.28571428571429,
+"ta_max": 2.0,
+"ta_min": -5.7,
+"ta_night": -3.7857142857142856,
+"td_night": -5.8952218976665565,
+"wind_max": 64.4,
+"wind_mean": 18.775000000000002,
+"wind_night": 13.685714285714285
+},
+"2026-10-26": {
+"cloud_night": 44.285714285714285,
+"hn": 0,
+"hs_raw": 5.0,
+"rain": 0,
+"rh_night": 87.57142857142857,
+"ta_max": 1.7,
+"ta_min": -7.0,
+"ta_night": -6.242857142857143,
+"td_night": -7.968558054554113,
+"wind_max": 42.5,
+"wind_mean": 10.416666666666666,
+"wind_night": 12.87142857142857
+},
+"2026-10-27": {
+"cloud_night": 83.42857142857143,
+"hn": 0,
+"hs_raw": 2.0,
+"rain": 0,
+"rh_night": 79.85714285714286,
+"ta_max": 7.9,
+"ta_min": 1.2,
+"ta_night": 1.3857142857142857,
+"td_night": -1.7135621715549934,
+"wind_max": 26.3,
+"wind_mean": 6.954166666666667,
+"wind_night": 5.071428571428571
+},
+"2026-10-28": {
+"cloud_night": 68.57142857142857,
+"hn": 0.07,
+"hs_raw": 2.0,
+"rain": 0.1,
+"rh_night": 76.42857142857143,
+"ta_max": 3.0,
+"ta_min": -1.7,
+"ta_night": 2.0,
+"td_night": -1.71323816305281,
+"wind_max": 26.6,
+"wind_mean": 8.241666666666667,
+"wind_night": 10.085714285714285
+},
+"2026-10-29": {
+"cloud_night": 37.0,
+"hn": 0,
+"hs_raw": 2.0,
+"rain": 0,
+"rh_night": 88.28571428571429,
+"ta_max": 3.2,
+"ta_min": -2.0,
+"ta_night": -1.8142857142857143,
+"td_night": -3.4960340158975036,
+"wind_max": 19.8,
+"wind_mean": 3.7291666666666665,
+"wind_night": 2.7142857142857144
+},
+"2026-10-30": {
+"cloud_night": 0.0,
+"hn": 0,
+"hs_raw": 2.0,
+"rain": 0,
+"rh_night": 49.0,
+"ta_max": 3.1,
+"ta_min": -1.8,
+"ta_night": -0.9857142857142858,
+"td_night": -10.370431270026165,
+"wind_max": 24.8,
+"wind_mean": 5.641666666666667,
+"wind_night": 4.928571428571429
+},
+"2026-10-31": {
+"cloud_night": 0.0,
+"hn": 0,
+"hs_raw": 2.0,
+"rain": 0,
+"rh_night": 57.57142857142857,
+"ta_max": 2.3,
+"ta_min": -3.8,
+"ta_night": -1.6428571428571428,
+"td_night": -8.931833843784714,
+"wind_max": 39.6,
+"wind_mean": 9.308333333333334,
+"wind_night": 5.885714285714286
+},
+"2026-11-01": {
+"cloud_night": 81.42857142857143,
+"hn": 0,
+"hs_raw": 3.0,
+"rain": 0,
+"rh_night": 96.57142857142857,
+"ta_max": -4.5,
+"ta_min": -8.0,
+"ta_night": -5.985714285714286,
+"td_night": -6.442793049491758,
+"wind_max": 53.6,
+"wind_mean": 18.3875,
+"wind_night": 19.557142857142857
+},
+"2026-11-02": {
+"cloud_night": 0.0,
+"hn": 0,
+"hs_raw": 3.0,
+"rain": 0,
+"rh_night": 68.42857142857143,
+"ta_max": -0.9,
+"ta_min": -7.5,
+"ta_night": -6.914285714285714,
+"td_night": -11.754193810858705,
+"wind_max": 25.6,
+"wind_mean": 5.570833333333333,
+"wind_night": 7.028571428571429
+},
+"2026-11-03": {
+"cloud_night": 63.142857142857146,
+"hn": 0,
+"hs_raw": 3.0,
+"rain": 0,
+"rh_night": 82.42857142857143,
+"ta_max": -0.6,
+"ta_min": -4.6,
+"ta_night": -4.328571428571428,
+"td_night": -6.873352842418174,
+"wind_max": 20.2,
+"wind_mean": 5.483333333333333,
+"wind_night": 4.671428571428572
+},
+"2026-11-04": {
+"cloud_night": 80.28571428571429,
+"hn": 0,
+"hs_raw": 3.0,
+"rain": 0,
+"rh_night": 83.14285714285714,
+"ta_max": -0.5,
+"ta_min": -4.0,
+"ta_night": -3.3857142857142857,
+"td_night": -5.837174339291303,
+"wind_max": 36.0,
+"wind_mean": 12.329166666666666,
+"wind_night": 7.028571428571429
+},
+"2026-11-05": {
+"cloud_night": 2.2857142857142856,
+"hn": 0,
+"hs_raw": 3.0,
+"rain": 0,
+"rh_night": 79.42857142857143,
+"ta_max": 3.5,
+"ta_min": -2.3,
+"ta_night": -2.2142857142857144,
+"td_night": -5.29460252018326,
+"wind_max": 35.6,
+"wind_mean": 10.883333333333333,
+"wind_night": 12.728571428571428
+},
+"2026-11-06": {
+"cloud_night": 62.142857142857146,
+"hn": 0.77,
+"hs_raw": 3.0,
+"rain": 0,
+"rh_night": 55.42857142857143,
+"ta_max": 2.2,
+"ta_min": -2.4,
+"ta_night": 0.9571428571428572,
+"td_night": -6.981999916593031,
+"wind_max": 27.0,
+"wind_mean": 7.116666666666667,
+"wind_night": 6.471428571428571
+},
+"2026-11-07": {
+"cloud_night": 97.0,
+"hn": 0,
+"hs_raw": 3.0,
+"rain": 0,
+"rh_night": 90.85714285714286,
+"ta_max": -2.0,
+"ta_min": -3.8,
+"ta_night": -2.6142857142857143,
+"td_night": -3.9020271329015745,
+"wind_max": 13.0,
+"wind_mean": 2.775,
+"wind_night": 2.2
+},
+"2026-11-08": {
+"cloud_night": 82.42857142857143,
+"hn": 0.07,
+"hs_raw": 3.0,
+"rain": 0,
+"rh_night": 98.42857142857143,
+"ta_max": -1.6,
+"ta_min": -5.3,
+"ta_night": -3.9,
+"td_night": -4.111404354885909,
+"wind_max": 22.3,
+"wind_mean": 5.479166666666667,
+"wind_night": 4.685714285714285
+},
+"2026-11-09": {
+"cloud_night": 88.0,
+"hn": 0.8400000000000001,
+"hs_raw": 3.0,
+"rain": 0,
+"rh_night": 71.28571428571429,
+"ta_max": 0.4,
+"ta_min": -4.1,
+"ta_night": -3.6285714285714286,
+"td_night": -8.076293399995722,
+"wind_max": 40.3,
+"wind_mean": 11.541666666666666,
+"wind_night": 9.557142857142859
+},
+"2026-11-10": {
+"cloud_night": 100.0,
+"hn": 3.15,
+"hs_raw": 4.0,
+"rain": 0,
+"rh_night": 96.14285714285714,
+"ta_max": 1.7,
+"ta_min": -0.2,
+"ta_night": 0.1142857142857143,
+"td_night": -0.42775674985619944,
+"wind_max": 37.1,
+"wind_mean": 9.254166666666666,
+"wind_night": 9.87142857142857
+},
+"2026-11-11": {
+"cloud_night": 96.28571428571429,
+"hn": 0,
+"hs_raw": 3.0,
+"rain": 1.3,
+"rh_night": 85.71428571428571,
+"ta_max": 2.6,
+"ta_min": 0.8,
+"ta_night": 1.4000000000000001,
+"td_night": -0.7327649017204519,
+"wind_max": 40.7,
+"wind_mean": 9.529166666666667,
+"wind_night": 6.857142857142857
+},
+"2026-11-12": {
+"cloud_night": 98.28571428571429,
+"hn": 4.0600000000000005,
+"hs_raw": 6.0,
+"rain": 0,
+"rh_night": 86.14285714285714,
+"ta_max": 1.2,
+"ta_min": -1.7,
+"ta_night": 0.6857142857142857,
+"td_night": -1.366635255711296,
+"wind_max": 34.9,
+"wind_mean": 8.833333333333334,
+"wind_night": 7.528571428571429
+},
+"2026-11-13": {
+"cloud_night": 100.0,
+"hn": 3.85,
+"hs_raw": 16.0,
+"rain": 0,
+"rh_night": 99.85714285714286,
+"ta_max": -1.9,
+"ta_min": -9.6,
+"ta_night": -3.857142857142857,
+"td_night": -3.8762458607253256,
+"wind_max": 37.4,
+"wind_mean": 10.954166666666666,
+"wind_night": 14.585714285714285
+},
+"2026-11-14": {
+"cloud_night": 0.0,
+"hn": 0,
+"hs_raw": 11.0,
+"rain": 0,
+"rh_night": 35.714285714285715,
+"ta_max": -1.0,
+"ta_min": -8.4,
+"ta_night": -7.228571428571429,
+"td_night": -19.885369775122918,
+"wind_max": 29.9,
+"wind_mean": 7.470833333333334,
+"wind_night": 5.3
+},
+"2026-11-15": {
+"cloud_night": 83.14285714285714,
+"hn": 0.21,
+"hs_raw": 10.0,
+"rain": 0,
+"rh_night": 76.42857142857143,
+"ta_max": -1.7,
+"ta_min": -5.1,
+"ta_night": -4.685714285714285,
+"td_night": -8.200608023096938,
+"wind_max": 35.6,
+"wind_mean": 10.370833333333334,
+"wind_night": 10.714285714285714
+},
+"2026-11-16": {
+"cloud_night": 100.0,
+"hn": 0.9800000000000001,
+"hs_raw": 11.0,
+"rain": 0,
+"rh_night": 83.57142857142857,
+"ta_max": -2.1,
+"ta_min": -4.8,
+"ta_night": -2.857142857142857,
+"td_night": -5.251479548940413,
+"wind_max": 49.0,
+"wind_mean": 15.8125,
+"wind_night": 14.5
+},
+"2026-11-17": {
+"cloud_night": 99.71428571428571,
+"hn": 0.6300000000000001,
+"hs_raw": 9.0,
+"rain": 0,
+"rh_night": 78.28571428571429,
+"ta_max": 1.0,
+"ta_min": -2.3,
+"ta_night": -1.2142857142857142,
+"td_night": -4.512838060329027,
+"wind_max": 68.0,
+"wind_mean": 19.962500000000002,
+"wind_night": 19.842857142857145
+},
+"2026-11-18": {
+"cloud_night": 100.0,
+"hn": 2.24,
+"hs_raw": 9.0,
+"rain": 0,
+"rh_night": 86.71428571428571,
+"ta_max": -0.1,
+"ta_min": -4.0,
+"ta_night": -1.3142857142857143,
+"td_night": -3.2444658816715357,
+"wind_max": 72.7,
+"wind_mean": 25.837500000000002,
+"wind_night": 30.142857142857142
+},
+"2026-11-19": {
+"cloud_night": 92.71428571428571,
+"hn": 8.05,
+"hs_raw": 12.0,
+"rain": 0,
+"rh_night": 67.57142857142857,
+"ta_max": -2.0,
+"ta_min": -5.9,
+"ta_night": -2.757142857142857,
+"td_night": -7.929982785849741,
+"wind_max": 52.2,
+"wind_mean": 15.770833333333334,
+"wind_night": 15.771428571428572
+},
+"2026-11-20": {
+"cloud_night": 98.71428571428571,
+"hn": 2.52,
+"hs_raw": 13.0,
+"rain": 0,
+"rh_night": 87.0,
+"ta_max": -3.9,
+"ta_min": -5.9,
+"ta_night": -4.728571428571429,
+"td_night": -6.561876540393187,
+"wind_max": 51.8,
+"wind_mean": 15.879166666666668,
+"wind_night": 15.214285714285714
+},
+"2026-11-21": {
+"cloud_night": 100.0,
+"hn": 5.6,
+"hs_raw": 22.0,
+"rain": 0,
+"rh_night": 99.28571428571429,
+"ta_max": -5.5,
+"ta_min": -6.7,
+"ta_night": -6.142857142857143,
+"td_night": -6.236795246774732,
+"wind_max": 52.9,
+"wind_mean": 14.237499999999999,
+"wind_night": 19.685714285714287
+},
+"2026-11-22": {
+"cloud_night": 86.0,
+"hn": 6.86,
+"hs_raw": 22.0,
+"rain": 0,
+"rh_night": 52.714285714285715,
+"ta_max": -3.1,
+"ta_min": -7.5,
+"ta_night": -4.257142857142857,
+"td_night": -12.491092620443572,
+"wind_max": 63.7,
+"wind_mean": 14.308333333333332,
+"wind_night": 10.271428571428572
+},
+"2026-11-23": {
+"cloud_night": 100.0,
+"hn": 8.19,
+"hs_raw": 37.0,
+"rain": 0,
+"rh_night": 99.71428571428571,
+"ta_max": -7.6,
+"ta_min": -8.7,
+"ta_night": -8.385714285714284,
+"td_night": -8.42251120802788,
+"wind_max": 68.0,
+"wind_mean": 17.05,
+"wind_night": 20.042857142857144
+},
+"2026-11-24": {
+"cloud_night": 96.28571428571429,
+"hn": 0.14,
+"hs_raw": 37.0,
+"rain": 0,
+"rh_night": 99.14285714285714,
+"ta_max": -4.0,
+"ta_min": -9.1,
+"ta_night": -8.442857142857143,
+"td_night": -8.553476565213625,
+"wind_max": 34.6,
+"wind_mean": 9.195833333333333,
+"wind_night": 8.9
+},
+"2026-11-25": {
+"cloud_night": 100.0,
+"hn": 0.49000000000000005,
+"hs_raw": 28.000000000000004,
+"rain": 0,
+"rh_night": 89.0,
+"ta_max": -2.3,
+"ta_min": -6.0,
+"ta_night": -5.685714285714285,
+"td_night": -7.209472748719574,
+"wind_max": 45.0,
+"wind_mean": 12.125,
+"wind_night": 12.771428571428572
+},
+"2026-11-26": {
+"cloud_night": 97.0,
+"hn": 9.03,
+"hs_raw": 42.0,
+"rain": 0,
+"rh_night": 96.57142857142857,
+"ta_max": -4.0,
+"ta_min": -10.1,
+"ta_night": -4.857142857142857,
+"td_night": -5.318578406808047,
+"wind_max": 41.0,
+"wind_mean": 12.258333333333333,
+"wind_night": 7.8999999999999995
+},
+"2026-11-27": {
+"cloud_night": 29.0,
+"hn": 0,
+"hs_raw": 41.0,
+"rain": 0,
+"rh_night": 45.714285714285715,
+"ta_max": -7.5,
+"ta_min": -11.8,
+"ta_night": -9.971428571428572,
+"td_night": -19.49825931094462,
+"wind_max": 23.8,
+"wind_mean": 6.441666666666666,
+"wind_night": 9.785714285714286
+},
+"2026-11-28": {
+"cloud_night": 0.0,
+"hn": 0,
+"hs_raw": 38.0,
+"rain": 0,
+"rh_night": 48.0,
+"ta_max": -3.1,
+"ta_min": -12.6,
+"ta_night": -11.257142857142856,
+"td_night": -20.116340741339236,
+"wind_max": 22.3,
+"wind_mean": 3.266666666666667,
+"wind_night": 4.742857142857143
+},
+"2026-11-29": {
+"cloud_night": 40.0,
+"hn": 0,
+"hs_raw": 35.0,
+"rain": 0,
+"rh_night": 32.142857142857146,
+"ta_max": -0.1,
+"ta_min": -4.0,
+"ta_night": -3.4857142857142853,
+"td_night": -17.79196327973661,
+"wind_max": 28.8,
+"wind_mean": 6.495833333333334,
+"wind_night": 4.828571428571428
+},
+"2026-11-30": {
+"cloud_night": 100.0,
+"hn": 0.35,
+"hs_raw": 35.0,
+"rain": 0,
+"rh_night": 70.0,
+"ta_max": -3.2,
+"ta_min": -6.3,
+"ta_night": -4.585714285714286,
+"td_night": -9.230939041977607,
+"wind_max": 22.7,
+"wind_mean": 4.195833333333334,
+"wind_night": 7.428571428571429
+},
+"2026-12-01": {
+"cloud_night": 25.857142857142858,
+"hn": 0,
+"hs_raw": 34.0,
+"rain": 0,
+"rh_night": 91.71428571428571,
+"ta_max": -0.3,
+"ta_min": -7.1,
+"ta_night": -6.757142857142857,
+"td_night": -7.8797823333674515,
+"wind_max": 21.6,
+"wind_mean": 5.433333333333334,
+"wind_night": 2.7285714285714286
+},
+"2026-12-02": {
+"cloud_night": 0.0,
+"hn": 0,
+"hs_raw": 34.0,
+"rain": 0,
+"rh_night": 34.57142857142857,
+"ta_max": 0.5,
+"ta_min": -3.0,
+"ta_night": -2.3714285714285714,
+"td_night": -15.93280610266274,
+"wind_max": 6.8,
+"wind_mean": 1.7750000000000001,
+"wind_night": 1.9428571428571428
+},
+"2026-12-03": {
+"cloud_night": 15.571428571428571,
+"hn": 0,
+"hs_raw": 33.0,
+"rain": 0,
+"rh_night": 30.571428571428573,
+"ta_max": 0.5,
+"ta_min": -2.7,
+"ta_night": -1.5,
+"td_night": -16.638916844557507,
+"wind_max": 10.1,
+"wind_mean": 2.766666666666667,
+"wind_night": 2.442857142857143
+},
+"2026-12-04": {
+"cloud_night": 0.0,
+"hn": 0,
+"hs_raw": 32.0,
+"rain": 0,
+"rh_night": 31.285714285714285,
+"ta_max": 1.1,
+"ta_min": -2.7,
+"ta_night": -2.4714285714285715,
+"td_night": -17.217842480887473,
+"wind_max": 10.8,
+"wind_mean": 3.3625000000000003,
+"wind_night": 5.428571428571429
+},
+"2026-12-05": {
+"cloud_night": 0.0,
+"hn": 0,
+"hs_raw": 31.0,
+"rain": 0,
+"rh_night": 41.714285714285715,
+"ta_max": 0.5,
+"ta_min": -3.8,
+"ta_night": -2.4857142857142853,
+"td_night": -13.750927876031877,
+"wind_max": 13.0,
+"wind_mean": 2.1708333333333334,
+"wind_night": 1.9000000000000001
+},
+"2026-12-06": {
+"cloud_night": 0.0,
+"hn": 0,
+"hs_raw": 31.0,
+"rain": 0,
+"rh_night": 38.714285714285715,
+"ta_max": -0.1,
+"ta_min": -3.7,
+"ta_night": -2.8857142857142857,
+"td_night": -15.02445939668684,
+"wind_max": 18.7,
+"wind_mean": 3.6333333333333333,
+"wind_night": 2.185714285714286
+},
+"2026-12-07": {
+"cloud_night": 0.0,
+"hn": 0,
+"hs_raw": 31.0,
+"rain": 0,
+"rh_night": 53.57142857142857,
+"ta_max": -2.0,
+"ta_min": -5.4,
+"ta_night": -4.371428571428572,
+"td_night": -12.397376629181998,
+"wind_max": 22.7,
+"wind_mean": 5.533333333333334,
+"wind_night": 7.871428571428572
+},
+"2026-12-08": {
+"cloud_night": 6.857142857142857,
+"hn": 0.14,
+"hs_raw": 32.0,
+"rain": 0,
+"rh_night": 51.285714285714285,
+"ta_max": -3.8,
+"ta_min": -6.2,
+"ta_night": -5.285714285714286,
+"td_night": -13.787922586251224,
+"wind_max": 29.5,
+"wind_mean": 8.970833333333333,
+"wind_night": 7.1571428571428575
+},
+"2026-12-09": {
+"cloud_night": 99.14285714285714,
+"hn": 8.26,
+"hs_raw": 42.0,
+"rain": 0,
+"rh_night": 95.0,
+"ta_max": -5.2,
+"ta_min": -7.3,
+"ta_night": -5.5,
+"td_night": -6.174164799998959,
+"wind_max": 51.1,
+"wind_mean": 13.329166666666666,
+"wind_night": 5.628571428571428
+},
+"2026-12-10": {
+"cloud_night": 100.0,
+"hn": 11.83,
+"hs_raw": 55.00000000000001,
+"rain": 0,
+"rh_night": 100.0,
+"ta_max": -4.0,
+"ta_min": -6.4,
+"ta_night": -6.242857142857143,
+"td_night": -6.242857142857142,
+"wind_max": 74.9,
+"wind_mean": 25.458333333333332,
+"wind_night": 30.785714285714285
+}
+},
+"slf": {
+"2026-10-01": {
+"none": true
+},
+"2026-10-02": {
+"none": true
+},
+"2026-10-03": {
+"none": true
+},
+"2026-10-04": {
+"none": true
+},
+"2026-10-05": {
+"none": true
+},
+"2026-10-06": {
+"none": true
+},
+"2026-10-07": {
+"none": true
+},
+"2026-10-08": {
+"none": true
+},
+"2026-10-09": {
+"none": true
+},
+"2026-10-10": {
+"none": true
+},
+"2026-10-11": {
+"none": true
+},
+"2026-10-12": {
+"none": true
+},
+"2026-10-13": {
+"none": true
+},
+"2026-10-14": {
+"none": true
+},
+"2026-10-15": {
+"none": true
+},
+"2026-10-16": {
+"none": true
+},
+"2026-10-17": {
+"none": true
+},
+"2026-10-18": {
+"none": true
+},
+"2026-10-19": {
+"none": true
+},
+"2026-10-20": {
+"none": true
+},
+"2026-10-21": {
+"none": true
+},
+"2026-10-22": {
+"none": true
+},
+"2026-10-23": {
+"none": true
+},
+"2026-10-24": {
+"none": true
+},
+"2026-10-25": {
+"level": 2,
+"problems": [
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"SE",
+"W",
+"NW"
+],
+"lower": "2800",
+"raw": "wind_slab",
+"type": "Wind slab"
+}
+],
+"snowpack": "Between Wednesday and Saturday, snowfall accompanied by moderate to strong winds was widespread at high altitudes, with the largest amounts falling in the Bernese and Valais Alps and in the Bernina region. Around half a metre of snow fell above 2800 m in these regions. In high alpine regions along the main Alpine ridge from the Monte Rosa region to the Bernina region, the fresh snow was deposited on a thin but already continuous snow cover. Faceted weak layers are present near the ground in these regions. Elsewhere, weak layers are to be expected mainly within the various layers of fresh snow and wind-drifted snow.\nAs the snowfall level rises to around 2600 m during the night to Sunday, the snowpack will become moist or wet over widespread areas, including at high altitudes.",
+"sub": "−",
+"weather": []
+},
+"2026-10-26": {
+"none": true
+},
+"2026-10-27": {
+"none": true
+},
+"2026-10-28": {
+"none": true
+},
+"2026-10-29": {
+"none": true
+},
+"2026-10-30": {
+"none": true
+},
+"2026-10-31": {
+"none": true
+},
+"2026-11-01": {
+"none": true
+},
+"2026-11-02": {
+"none": true
+},
+"2026-11-03": {
+"none": true
+},
+"2026-11-04": {
+"none": true
+},
+"2026-11-05": {
+"none": true
+},
+"2026-11-06": {
+"none": true
+},
+"2026-11-07": {
+"none": true
+},
+"2026-11-08": {
+"none": true
+},
+"2026-11-09": {
+"none": true
+},
+"2026-11-10": {
+"none": true
+},
+"2026-11-11": {
+"none": true
+},
+"2026-11-12": {
+"level": 1,
+"problems": [
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"W",
+"NW"
+],
+"lower": "2400",
+"raw": "no_distinct_avalanche_problem",
+"type": "No distinct problem"
+}
+],
+"snowpack": "Since Monday, snowfall has occurred at high altitudes, accompanied by moderate southwesterly winds. Further snowfall is expected above 2400 m until Thursday afternoon, particularly along the northern Alpine ridge and the main Alpine ridge.\nThe new snow lies mainly on shaded slopes above approximately 2400 m, on top of a thin, mostly faceted old snowpack. Consequently, fractures are expected to occur within the old snowpack, particularly in areas where a continuous snow cover was already present before the snowfall.",
+"sub": "",
+"weather": []
+},
+"2026-11-13": {
+"level": 2,
+"problems": [
+{
+"aspects": [
+"N",
+"NE",
+"NW"
+],
+"lower": "2400",
+"raw": "persistent_weak_layers",
+"type": "Persistent weak layers"
+}
+],
+"snowpack": "Since Monday, there have been repeated episodes of light snow at high altitude, accompanied by a moderate southwesterly wind. Snow will continue to fall in the north until Friday morning, sometimes down to low altitudes towards the end of the precipitation.\nThe fresh snow is primarily lying on shady slopes above approximately 2400 m on a thin old snow cover that has mostly undergone faceting. Fractures are therefore to be expected in the old snowpack, especially where a continuous, widespread snow cover was already present before this week's snowfall.\nIsolated wet slides of fresh snow are possible on sunny slopes.",
+"sub": "−",
+"weather": []
+},
+"2026-11-14": {
+"none": true
+},
+"2026-11-15": {
+"none": true
+},
+"2026-11-16": {
+"level": 1,
+"problems": [
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"W",
+"NW"
+],
+"lower": "2400",
+"raw": "persistent_weak_layers",
+"type": "Persistent weak layers"
+}
+],
+"snowpack": "Snow depths are widely below average for the time of year. The snowpack is very thin, but it contains weak layers widely, especially on high-elevation shady slopes.\nOn shady slopes above around 2500 m the snowpack is in places cohesive. Where terrain roughness is already smoothed out on smooth ground, avalanches can in some places be triggered in the old snow.",
+"sub": "",
+"weather": [
+{
+"end": "2026-11-14",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 3.2,
+"t2000_min": -5.1,
+"wind": 18,
+"wind_dir": "S"
+},
+{
+"end": "2026-11-15",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 2,
+"t2000_min": -0.3,
+"wind": 21,
+"wind_dir": "S"
+},
+{
+"end": "2026-11-16",
+"hn1500": 0,
+"hn2500": 1,
+"t2000_max": 2.6,
+"t2000_min": -1,
+"wind": 25,
+"wind_dir": "W"
+}
+]
+},
+"2026-11-17": {
+"level": 2,
+"problems": [
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"SE",
+"NW"
+],
+"lower": "2400",
+"raw": "wind_slab",
+"type": "Wind slab"
+},
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"SE",
+"NW"
+],
+"lower": "2400",
+"raw": "persistent_weak_layers",
+"type": "Persistent weak layers"
+}
+],
+"snowpack": "There is still only a little snow. Snow depths are far below average for the time of year.\nA continuous old snowpack is generally present only on high-altitude shady slopes with a smooth ground surface. There, local wind slabs and, in isolated cases, avalanches in the old snow can also be triggered.",
+"sub": "−",
+"weather": [
+{
+"end": "2026-11-15",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 2,
+"t2000_min": -0.3,
+"wind": 21,
+"wind_dir": "S"
+},
+{
+"end": "2026-11-16",
+"hn1500": 0,
+"hn2500": 1,
+"t2000_max": 2.6,
+"t2000_min": -1,
+"wind": 24,
+"wind_dir": "W"
+},
+{
+"end": "2026-11-17",
+"hn1500": 0,
+"hn2500": 4,
+"t2000_max": 5.9,
+"t2000_min": 1.2,
+"wind": 32,
+"wind_dir": "SW"
+}
+]
+},
+"2026-11-18": {
+"level": 2,
+"problems": [
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"SE",
+"NW"
+],
+"lower": "2400",
+"raw": "wind_slab",
+"type": "Wind slab"
+},
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"SE",
+"NW"
+],
+"lower": "2400",
+"raw": "persistent_weak_layers",
+"type": "Persistent weak layers"
+}
+],
+"snowpack": "There is only a little snow so far. Snow depths are well below average for the time of year.\nA continuous old snowpack is generally present only on high-altitude shaded slopes with a smooth ground surface. There, local wind slabs and, in isolated cases, avalanches in the old snow can also be triggered.",
+"sub": "−",
+"weather": [
+{
+"end": "2026-11-16",
+"hn1500": 0,
+"hn2500": 1,
+"t2000_max": 2.6,
+"t2000_min": -1,
+"wind": 24,
+"wind_dir": "W"
+},
+{
+"end": "2026-11-17",
+"hn1500": 0,
+"hn2500": 2,
+"t2000_max": 5.8,
+"t2000_min": 1.2,
+"wind": 33,
+"wind_dir": "SW"
+},
+{
+"end": "2026-11-18",
+"hn1500": 0,
+"hn2500": 9,
+"t2000_max": 4.1,
+"t2000_min": -0.7,
+"wind": 37,
+"wind_dir": "W"
+}
+]
+},
+"2026-11-19": {
+"level": 2,
+"problems": [
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"SE",
+"NW"
+],
+"lower": "2400",
+"raw": "wind_slab",
+"type": "Wind slab"
+},
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"SE",
+"NW"
+],
+"lower": "2400",
+"raw": "persistent_weak_layers",
+"type": "Persistent weak layers"
+}
+],
+"snowpack": "The snow depths are far below average for the time of year and are scarcely sufficient for snow sports in open terrain. A continuous old snowpack is usually present only above around 2400 m on shady slopes with a smooth ground surface. There, local wind slabs and, in isolated cases, avalanches in the old snow can be released.",
+"sub": "−",
+"weather": [
+{
+"end": "2026-11-17",
+"hn1500": 0,
+"hn2500": 1,
+"t2000_max": 5.8,
+"t2000_min": 1.2,
+"wind": 33,
+"wind_dir": "SW"
+},
+{
+"end": "2026-11-18",
+"hn1500": 0,
+"hn2500": 6,
+"t2000_max": 4.7,
+"t2000_min": 1.2,
+"wind": 38,
+"wind_dir": "W"
+},
+{
+"end": "2026-11-19",
+"hn1500": 0,
+"hn2500": 5,
+"t2000_max": 3,
+"t2000_min": -1.1,
+"wind": 37,
+"wind_dir": "W"
+}
+]
+},
+"2026-11-20": {
+"level": 2,
+"problems": [
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"SE",
+"NW"
+],
+"lower": "2400",
+"raw": "wind_slab",
+"type": "Wind slab"
+},
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"SE",
+"NW"
+],
+"lower": "2400",
+"raw": "persistent_weak_layers",
+"type": "Persistent weak layers"
+}
+],
+"snowpack": "The snow depths are well below average for the time of year and are scarcely sufficient for snow sports in open terrain. A continuous old snowpack is generally present only above approximately 2400 m on shady slopes with smooth ground. There, local wind slabs and, in isolated cases, also avalanches in old snow can be triggered.",
+"sub": "−",
+"weather": [
+{
+"end": "2026-11-18",
+"hn1500": 0,
+"hn2500": 2,
+"t2000_max": 4.7,
+"t2000_min": 1.2,
+"wind": 38,
+"wind_dir": "W"
+},
+{
+"end": "2026-11-19",
+"hn1500": 0,
+"hn2500": 5,
+"t2000_max": 3,
+"t2000_min": -1.1,
+"wind": 37,
+"wind_dir": "W"
+},
+{
+"end": "2026-11-20",
+"hn1500": 0,
+"hn2500": 1,
+"t2000_max": 0.3,
+"t2000_min": -2.5,
+"wind": 30,
+"wind_dir": "W"
+}
+]
+},
+"2026-11-21": {
+"level": 2,
+"problems": [
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"SE",
+"NW"
+],
+"lower": "2400",
+"raw": "wind_slab",
+"type": "Wind slab"
+},
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"SE",
+"NW"
+],
+"lower": "2400",
+"raw": "persistent_weak_layers",
+"type": "Persistent weak layers"
+}
+],
+"snowpack": "The snow depths are well below average for the time of year and are scarcely sufficient for snow sports in off-piste terrain. Only on shaded slopes with a smooth ground surface above approximately 2400 m is there a cohesive layer of coarse-grained, weak old snow at the snow base. Where bonded snow lies on top of it, avalanches can be triggered.",
+"sub": "+",
+"weather": [
+{
+"end": "2026-11-19",
+"hn1500": 0,
+"hn2500": 8,
+"t2000_max": 3,
+"t2000_min": -1.1,
+"wind": 37,
+"wind_dir": "W"
+},
+{
+"end": "2026-11-20",
+"hn1500": 0,
+"hn2500": 1,
+"t2000_max": 0.3,
+"t2000_min": -2.1,
+"wind": 30,
+"wind_dir": "W"
+},
+{
+"end": "2026-11-21",
+"hn1500": 9,
+"hn2500": 13,
+"t2000_max": -0.5,
+"t2000_min": -3.3,
+"wind": 31,
+"wind_dir": "W"
+}
+]
+},
+"2026-11-22": {
+"level": 2,
+"problems": [
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"SE",
+"NW"
+],
+"lower": "2400",
+"raw": "wind_slab",
+"type": "Wind slab"
+},
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"SE",
+"NW"
+],
+"lower": "2400",
+"raw": "persistent_weak_layers",
+"type": "Persistent weak layers"
+}
+],
+"snowpack": "The snow depths are well below average for the time of year and are scarcely sufficient for snow sports in open terrain. Especially on shady slopes with smooth ground above approximately 2400 m, there is a cohesive layer of coarse-grained, weak old snow at the snow base. These weak layers are in places covered with wind drifted snow from the last few days. These wind slabs are prone to triggering.",
+"sub": "+",
+"weather": [
+{
+"end": "2026-11-20",
+"hn1500": 0,
+"hn2500": 3,
+"t2000_max": 0.3,
+"t2000_min": -2.1,
+"wind": 30,
+"wind_dir": "W"
+},
+{
+"end": "2026-11-21",
+"hn1500": 9,
+"hn2500": 13,
+"t2000_max": -0.5,
+"t2000_min": -2.8,
+"wind": 31,
+"wind_dir": "W"
+},
+{
+"end": "2026-11-22",
+"hn1500": 1,
+"hn2500": 3,
+"t2000_max": 0.7,
+"t2000_min": -1.8,
+"wind": 19,
+"wind_dir": "SW"
+}
+]
+},
+"2026-11-23": {
+"level": 3,
+"problems": [
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"SE",
+"W",
+"NW"
+],
+"lower": "2200",
+"raw": "wind_slab",
+"type": "Wind slab"
+},
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"SE",
+"W",
+"NW"
+],
+"lower": "2200",
+"raw": "persistent_weak_layers",
+"type": "Persistent weak layers"
+}
+],
+"snowpack": "The snow depths are well below average for the time of year and are scarcely sufficient for snow sports in open terrain. Especially on shady slopes with smooth ground above approximately 2400 m, there is a cohesive layer of coarse-grained, weak old snow at the snow base. These weak layers are in some places covered with wind drifted snow from the last few days. These wind slabs are prone to triggering.",
+"sub": "−",
+"weather": [
+{
+"end": "2026-11-21",
+"hn1500": 7,
+"hn2500": 13,
+"t2000_max": -0.5,
+"t2000_min": -2.8,
+"wind": 31,
+"wind_dir": "W"
+},
+{
+"end": "2026-11-22",
+"hn1500": 1,
+"hn2500": 3,
+"t2000_max": 0.4,
+"t2000_min": -1.8,
+"wind": 19,
+"wind_dir": "S"
+},
+{
+"end": "2026-11-23",
+"hn1500": 12,
+"hn2500": 16,
+"t2000_max": -1.8,
+"t2000_min": -4.9,
+"wind": 38,
+"wind_dir": "NW"
+}
+]
+},
+"2026-11-24": {
+"level": 3,
+"problems": [
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"SE",
+"W",
+"NW"
+],
+"lower": "2200",
+"raw": "wind_slab",
+"type": "Wind slab"
+},
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"SE",
+"W",
+"NW"
+],
+"lower": "2200",
+"raw": "persistent_weak_layers",
+"type": "Persistent weak layers"
+}
+],
+"snowpack": "The snow depths are substantially below average for the time of year and are scarcely sufficient for snow sports in open terrain. Especially on shady slopes with a smooth ground surface above around 2400 m, there is a cohesive layer of coarse-grained, weak old snow at the snow base. These weak layers are overlain by mostly thin layers of new and wind-drifted snow from the last week and are prone to triggering.",
+"sub": "−",
+"weather": [
+{
+"end": "2026-11-22",
+"hn1500": 1,
+"hn2500": 3,
+"t2000_max": 0.4,
+"t2000_min": -1.8,
+"wind": 19,
+"wind_dir": "S"
+},
+{
+"end": "2026-11-23",
+"hn1500": 12,
+"hn2500": 16,
+"t2000_max": -1.8,
+"t2000_min": -4.7,
+"wind": 38,
+"wind_dir": "NW"
+},
+{
+"end": "2026-11-24",
+"hn1500": 4,
+"hn2500": 6,
+"t2000_max": -0.3,
+"t2000_min": -5.8,
+"wind": 20,
+"wind_dir": "NW"
+}
+]
+},
+"2026-11-25": {
+"level": 3,
+"problems": [
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"SE",
+"W",
+"NW"
+],
+"lower": "2200",
+"raw": "wind_slab",
+"type": "Wind slab"
+},
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"SE",
+"W",
+"NW"
+],
+"lower": "2200",
+"raw": "persistent_weak_layers",
+"type": "Persistent weak layers"
+}
+],
+"snowpack": "The snow depths are below average for the time of year and are scarcely sufficient for snow sports in open terrain. Especially on shady slopes with a smooth ground surface above approximately 2400 m, there is a cohesive layer of coarse-grained, weak old snow at the snow base. These weak layers are overlain by mostly thin layers of new and wind-drifted snow from the last week and are prone to triggering.",
+"sub": "−",
+"weather": [
+{
+"end": "2026-11-23",
+"hn1500": 12,
+"hn2500": 16,
+"t2000_max": -1.8,
+"t2000_min": -4.7,
+"wind": 38,
+"wind_dir": "NW"
+},
+{
+"end": "2026-11-24",
+"hn1500": 8,
+"hn2500": 10,
+"t2000_max": -0.2,
+"t2000_min": -4.8,
+"wind": 22,
+"wind_dir": "NW"
+},
+{
+"end": "2026-11-25",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 1.2,
+"t2000_min": -1.8,
+"wind": 27,
+"wind_dir": "S"
+}
+]
+},
+"2026-11-26": {
+"level": 2,
+"problems": [
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"SE",
+"S",
+"SW",
+"W",
+"NW"
+],
+"lower": "2200",
+"raw": "wind_slab",
+"type": "Wind slab"
+},
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"SE",
+"S",
+"SW",
+"W",
+"NW"
+],
+"lower": "2200",
+"raw": "persistent_weak_layers",
+"type": "Persistent weak layers"
+}
+],
+"snowpack": "The snow depths are average for the time of year. Snow sports in open terrain are possible only to a limited extent. The new snow from last week lies, especially on north and east-facing slopes above approximately 2600 m, on a weak layer close to the ground consisting of faceted, coarse-grained snow. The covering of this weak layer is still quite thin, so avalanches can be triggered by people in this layer.",
+"sub": "+",
+"weather": [
+{
+"end": "2026-11-24",
+"hn1500": 8,
+"hn2500": 9,
+"t2000_max": -0.2,
+"t2000_min": -4.8,
+"wind": 22,
+"wind_dir": "NW"
+},
+{
+"end": "2026-11-25",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 1.3,
+"t2000_min": -1.9,
+"wind": 28,
+"wind_dir": "S"
+},
+{
+"end": "2026-11-26",
+"hn1500": 6,
+"hn2500": 7,
+"t2000_max": 0.7,
+"t2000_min": -5.4,
+"wind": 18,
+"wind_dir": "N"
+}
+]
+},
+"2026-11-27": {
+"level": 3,
+"problems": [
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"SE",
+"S",
+"SW",
+"W",
+"NW"
+],
+"lower": "2400",
+"raw": "wind_slab",
+"type": "Wind slab"
+},
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"SE",
+"S",
+"SW",
+"W",
+"NW"
+],
+"lower": "2400",
+"raw": "persistent_weak_layers",
+"type": "Persistent weak layers"
+}
+],
+"snowpack": "Snow depths are average for the time of year. Snow sports in open terrain are possible only to a limited extent. Fresh wind slabs at elevated altitudes are in some cases prone to triggering.\nIn addition, especially on north- and east-facing slopes above approximately 2600 m, the new snow from last week lies on a weak layer close to the ground consisting of faceted, coarse-grained snow. This weak layer is covered by a relatively thin layer of snow, so avalanches can be triggered in this layer by people.",
+"sub": "−",
+"weather": [
+{
+"end": "2026-11-25",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 1.5,
+"t2000_min": -1.9,
+"wind": 28,
+"wind_dir": "S"
+},
+{
+"end": "2026-11-26",
+"hn1500": 0,
+"hn2500": 14,
+"t2000_max": 0.2,
+"t2000_min": -6.5,
+"wind": 18,
+"wind_dir": "N"
+},
+{
+"end": "2026-11-27",
+"hn1500": 2,
+"hn2500": 2,
+"t2000_max": -5.6,
+"t2000_min": -6.9,
+"wind": 15,
+"wind_dir": "N"
+}
+]
+},
+"2026-11-28": {
+"level": 3,
+"problems": [
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"W",
+"NW"
+],
+"lower": "2400",
+"raw": "wind_slab",
+"type": "Wind slab"
+},
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"W",
+"NW"
+],
+"lower": "2400",
+"raw": "persistent_weak_layers",
+"type": "Persistent weak layers"
+}
+],
+"snowpack": "Snow depths are average for the time of year. Snow sports in open terrain are quite possible where the underlying ground is smooth. More recent wind slabs at elevated altitudes are in some cases still prone to triggering.\nIn addition, especially on shady slopes above approximately 2600 m, a weak layer of faceted, coarse-grained snow lies at the snow base. This weak layer is not yet overlain by much snow, so avalanches can be triggered by people in this layer.",
+"sub": "−",
+"weather": [
+{
+"end": "2026-11-26",
+"hn1500": 0,
+"hn2500": 14,
+"t2000_max": 0.2,
+"t2000_min": -6.7,
+"wind": 18,
+"wind_dir": "N"
+},
+{
+"end": "2026-11-27",
+"hn1500": 2,
+"hn2500": 2,
+"t2000_max": -4.7,
+"t2000_min": -6.7,
+"wind": 15,
+"wind_dir": "N"
+},
+{
+"end": "2026-11-28",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": -0.3,
+"t2000_min": -8.3,
+"wind": 18,
+"wind_dir": "E"
+}
+]
+},
+"2026-11-29": {
+"level": 3,
+"problems": [
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"NW"
+],
+"lower": "2400",
+"raw": "wind_slab",
+"type": "Wind slab"
+},
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"NW"
+],
+"lower": "2400",
+"raw": "persistent_weak_layers",
+"type": "Persistent weak layers"
+}
+],
+"snowpack": "The snow depths are average for the time of year. Snow sports in open terrain are readily possible on smooth ground. More recent wind slabs at elevated altitudes are in some cases still prone to triggering.\nIn addition, especially on shady slopes above around 2600 m, a weak layer of faceted, coarse-grained snow lies at the snow base. This weak layer is not yet covered by much overlying snow, so avalanches can be triggered in this layer by people.",
+"sub": "−",
+"weather": [
+{
+"end": "2026-11-27",
+"hn1500": 2,
+"hn2500": 2,
+"t2000_max": -4.7,
+"t2000_min": -6.9,
+"wind": 15,
+"wind_dir": "N"
+},
+{
+"end": "2026-11-28",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 0,
+"t2000_min": -9.5,
+"wind": 19,
+"wind_dir": "E"
+},
+{
+"end": "2026-11-29",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 2.4,
+"t2000_min": -0.5,
+"wind": 14,
+"wind_dir": "SE"
+}
+]
+},
+"2026-11-30": {
+"level": 3,
+"problems": [
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"NW"
+],
+"lower": "2400",
+"raw": "persistent_weak_layers",
+"type": "Persistent weak layers"
+}
+],
+"snowpack": "The snow depths are average for the end of November. Snow sports in off-piste terrain are readily possible where the ground surface is smooth.\nEspecially on shady slopes above approximately 2600 m, there is a layer of coarse-grained, weak old snow at the snow base. It is not yet covered by enough overlying snow, so avalanches can be triggered by people in this weak layer. This weak layer is stabilising only slowly.\nOlder wind slabs at elevated altitudes are now prone to triggering only in isolated cases.",
+"sub": "−",
+"weather": [
+{
+"end": "2026-11-28",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 0.3,
+"t2000_min": -9.5,
+"wind": 19,
+"wind_dir": "E"
+},
+{
+"end": "2026-11-29",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 3.2,
+"t2000_min": -0.5,
+"wind": 14,
+"wind_dir": "SE"
+},
+{
+"end": "2026-11-30",
+"hn1500": 0,
+"hn2500": 1,
+"t2000_max": 2.1,
+"t2000_min": -3.1,
+"wind": 12,
+"wind_dir": "N"
+}
+]
+},
+"2026-12-01": {
+"level": 3,
+"problems": [
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"NW"
+],
+"lower": "2600",
+"raw": "persistent_weak_layers",
+"type": "Persistent weak layers"
+}
+],
+"snowpack": "Snow depths are average for early December. Snow sports in open terrain are readily possible on smooth ground.\nEspecially on shady slopes above around 2600 m, there is a layer of coarse-grained, weak old snow at the snow base. It is not yet covered by much snow, so avalanches can be triggered in this weak layer by people. This weak layer is stabilising only slowly.\nOlder wind slabs at elevated altitudes are now prone to triggering only in isolated cases.",
+"sub": "−",
+"weather": [
+{
+"end": "2026-11-29",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 3.3,
+"t2000_min": -0.5,
+"wind": 14,
+"wind_dir": "SE"
+},
+{
+"end": "2026-11-30",
+"hn1500": 0,
+"hn2500": 1,
+"t2000_max": 2.7,
+"t2000_min": -2.8,
+"wind": 16,
+"wind_dir": "NW"
+},
+{
+"end": "2026-12-01",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 2.2,
+"t2000_min": -2.9,
+"wind": 19,
+"wind_dir": "SE"
+}
+]
+},
+"2026-12-02": {
+"level": 2,
+"problems": [
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"W",
+"NW"
+],
+"lower": "2400",
+"raw": "persistent_weak_layers",
+"type": "Persistent weak layers"
+}
+],
+"snowpack": "The snow depths are average for early December. Backcountry snow sports are quite possible on smooth ground.\nEspecially on shaded slopes above approximately 2600 m, there is a layer of coarse-grained, weak old snow at the snow base. It is not yet overlain by much snow, so avalanches can be triggered by people in this weak layer. This weak layer is stabilizing only slowly.",
+"sub": "+",
+"weather": [
+{
+"end": "2026-11-30",
+"hn1500": 0,
+"hn2500": 1,
+"t2000_max": 2.7,
+"t2000_min": -2.8,
+"wind": 16,
+"wind_dir": "NW"
+},
+{
+"end": "2026-12-01",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 3.4,
+"t2000_min": -2.6,
+"wind": 19,
+"wind_dir": "SE"
+},
+{
+"end": "2026-12-02",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 3.3,
+"t2000_min": 1.1,
+"wind": 16,
+"wind_dir": "SE"
+}
+]
+},
+"2026-12-03": {
+"level": 2,
+"problems": [
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"W",
+"NW"
+],
+"lower": "2400",
+"raw": "persistent_weak_layers",
+"type": "Persistent weak layers"
+}
+],
+"snowpack": "The snow depths are average for early December. Snow sports in open terrain are possible where the ground is smooth.\nEspecially on shady slopes above approximately 2600 m, there is a layer of coarse-grained, weak old snow at the snow base. It is not yet deeply buried, so avalanches can be triggered by people in this weak layer. This weak layer is stabilizing only slowly.",
+"sub": "+",
+"weather": [
+{
+"end": "2026-12-01",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 3.2,
+"t2000_min": -2.6,
+"wind": 19,
+"wind_dir": "SE"
+},
+{
+"end": "2026-12-02",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 3.9,
+"t2000_min": 1.4,
+"wind": 16,
+"wind_dir": "SE"
+},
+{
+"end": "2026-12-03",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 3.3,
+"t2000_min": 1.6,
+"wind": 10,
+"wind_dir": "SE"
+}
+]
+},
+"2026-12-04": {
+"level": 2,
+"problems": [
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"W",
+"NW"
+],
+"lower": "2400",
+"raw": "persistent_weak_layers",
+"type": "Persistent weak layers"
+}
+],
+"snowpack": "At elevated altitudes, snow depths are mostly average for early December. Snow sports in open terrain are possible where the underlying ground is smooth.\nEspecially on shady slopes above around 2600 m, there is a layer of coarse-grained, weak old snow at the snow base. It is not yet deeply buried, so avalanches can be triggered by people in this weak layer. With the radiation-dominated weather, the entire snowpack is gradually becoming  faceted. This is reducing the likelihood of triggering avalanches.",
+"sub": "=",
+"weather": [
+{
+"end": "2026-12-02",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 3.9,
+"t2000_min": 1.4,
+"wind": 16,
+"wind_dir": "SE"
+},
+{
+"end": "2026-12-03",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 3.3,
+"t2000_min": 2.1,
+"wind": 10,
+"wind_dir": "SE"
+},
+{
+"end": "2026-12-04",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 3.6,
+"t2000_min": 1.8,
+"wind": 12,
+"wind_dir": "SE"
+}
+]
+},
+"2026-12-05": {
+"level": 2,
+"problems": [
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"W",
+"NW"
+],
+"lower": "2400",
+"raw": "persistent_weak_layers",
+"type": "Persistent weak layers"
+}
+],
+"snowpack": "At elevated altitudes, snow depths are mostly average. Snow sports in open terrain are possible where the ground is smooth.\nEspecially on shady slopes above approximately 2600 m, there is a layer of coarse-grained, weak old snow at the snow base. It is not yet deeply buried, so avalanches in this weak layer can in some places still be triggered by people.\nWith the radiation-dominated weather, the entire snowpack is gradually becoming faceted. As a result, the propensity for avalanches to be triggered decreases further.",
+"sub": "=",
+"weather": [
+{
+"end": "2026-12-03",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 3.3,
+"t2000_min": 2.1,
+"wind": 10,
+"wind_dir": "SE"
+},
+{
+"end": "2026-12-04",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 4.6,
+"t2000_min": 1.8,
+"wind": 11,
+"wind_dir": "S"
+},
+{
+"end": "2026-12-05",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 3.1,
+"t2000_min": 0.4,
+"wind": 11,
+"wind_dir": "E"
+}
+]
+},
+"2026-12-06": {
+"level": 2,
+"problems": [
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"W",
+"NW"
+],
+"lower": "2400",
+"raw": "persistent_weak_layers",
+"type": "Persistent weak layers"
+}
+],
+"snowpack": "At elevated altitudes, snow depths are mostly average. Snow sports in open terrain are possible where the ground is smooth.\nEspecially on shady slopes above around 2600 m, there is a layer of coarse-grained, weak old snow at the snow base. It is not yet deeply buried, so avalanches can in some cases still be triggered by people in this weak layer.\nWith the radiation-dominated weather, the entire snowpack is gradually becoming faceted. The strengthening northeast wind is transporting loose, near-surface snow locally in the high alpine regions.",
+"sub": "=",
+"weather": [
+{
+"end": "2026-12-04",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 4.6,
+"t2000_min": 1.8,
+"wind": 11,
+"wind_dir": "S"
+},
+{
+"end": "2026-12-05",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 3.2,
+"t2000_min": 0.6,
+"wind": 12,
+"wind_dir": "SE"
+},
+{
+"end": "2026-12-06",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 2.1,
+"t2000_min": 0.8,
+"wind": 13,
+"wind_dir": "SE"
+}
+]
+},
+"2026-12-07": {
+"level": 2,
+"problems": [
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"W",
+"NW"
+],
+"lower": "2400",
+"raw": "persistent_weak_layers",
+"type": "Persistent weak layers"
+}
+],
+"snowpack": "At elevated altitudes, snow depths are below average for the time of year. Snow sports in open terrain are possible on smooth ground.\nEspecially on shady slopes above approximately 2600 m, there is a layer of coarse-grained, weak old snow at the snow base. It is not yet overlain by so much snow, so that avalanches in this weak layer can in some cases still be triggered by people.\nWith the radiation-dominated weather, the entire snowpack is gradually becoming angular and faceted. It is a weak base for the snowfall in the second half of the week.",
+"sub": "−",
+"weather": [
+{
+"end": "2026-12-05",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 3.2,
+"t2000_min": 0.6,
+"wind": 12,
+"wind_dir": "SE"
+},
+{
+"end": "2026-12-06",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 2.7,
+"t2000_min": 1.1,
+"wind": 12,
+"wind_dir": "E"
+},
+{
+"end": "2026-12-07",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 1.8,
+"t2000_min": -1.1,
+"wind": 11,
+"wind_dir": "NE"
+}
+]
+},
+"2026-12-08": {
+"level": 2,
+"problems": [
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"W",
+"NW"
+],
+"lower": "2400",
+"raw": "persistent_weak_layers",
+"type": "Persistent weak layers"
+}
+],
+"snowpack": "At elevated altitudes, snow depths are below average for the time of year. Snow sports in open terrain are possible on smooth ground.\nEspecially on shady slopes above around 2600 m, there is a layer of coarse-grained, weak old snow at the snow base. This layer is not yet covered by very much snow, so avalanches in this weak layer can in some cases still be triggered by people.\nWith the clear, radiative weather, the entire snowpack is gradually becoming angular and faceted. It forms a weak substrate for the snowfall in the second half of the week.",
+"sub": "−",
+"weather": [
+{
+"end": "2026-12-06",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 2.7,
+"t2000_min": 1.1,
+"wind": 12,
+"wind_dir": "E"
+},
+{
+"end": "2026-12-07",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 1.5,
+"t2000_min": -0.3,
+"wind": 12,
+"wind_dir": "NE"
+},
+{
+"end": "2026-12-08",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 0.2,
+"t2000_min": -1.9,
+"wind": 10,
+"wind_dir": "E"
+}
+]
+},
+"2026-12-09": {
+"level": 2,
+"problems": [
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"SE",
+"W",
+"NW"
+],
+"lower": "2400",
+"raw": "persistent_weak_layers",
+"type": "Persistent weak layers"
+},
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"SE",
+"W",
+"NW"
+],
+"lower": "2400",
+"raw": "wind_slab",
+"type": "Wind slab"
+}
+],
+"snowpack": "At elevated altitudes, snow depths are below average for the time of year. Snow sports in open terrain are possible where the ground is smooth.\nEspecially on shady slopes above approximately 2600 m, there is a layer of coarse-grained, weak old snow at the snow base. This is not yet very deeply buried, so that avalanches can still in some places be triggered by people in this weak layer.\nWith the clear-sky weather, especially on shady slopes in the treeline area, in some places the entire snowpack has become faceted and loose. In addition, surface hoar is present in some places. The snow surface is a weak substrate for the snowfall of the coming days. On Wednesday afternoon, the increasingly strong northwesterly wind will transport loose old snow in the high alpine regions.",
+"sub": "−",
+"weather": [
+{
+"end": "2026-12-07",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 1.5,
+"t2000_min": -0.3,
+"wind": 12,
+"wind_dir": "NE"
+},
+{
+"end": "2026-12-08",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 0.6,
+"t2000_min": -1.2,
+"wind": 11,
+"wind_dir": "E"
+},
+{
+"end": "2026-12-09",
+"hn1500": 2,
+"hn2500": 4,
+"t2000_max": -1.7,
+"t2000_min": -5,
+"wind": 24,
+"wind_dir": "NW"
+}
+]
+},
+"2026-12-10": {
+"level": 3,
+"problems": [
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"SE",
+"W",
+"NW"
+],
+"lower": "1800",
+"raw": "new_snow",
+"type": "New snow"
+},
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"SE",
+"W",
+"NW"
+],
+"lower": "1800",
+"raw": "persistent_weak_layers",
+"type": "Persistent weak layers"
+}
+],
+"snowpack": "During the fair-weather period that has just ended, the snow surface became faceted and loose, especially on shady slopes. This also applies below the tree line. In addition, there is partly surface hoar. New and wind-drifted snow will thus be deposited on a weak old snow surface.\nOn shady slopes above around 2600 m, a layer of coarse-grained, weak old snow lies at the snow base. There, fractures in the deep old snow are also possible.",
+"sub": "+",
+"weather": [
+{
+"end": "2026-12-08",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 0.6,
+"t2000_min": -1.2,
+"wind": 11,
+"wind_dir": "E"
+},
+{
+"end": "2026-12-09",
+"hn1500": 2,
+"hn2500": 4,
+"t2000_max": -0.8,
+"t2000_min": -4.3,
+"wind": 31,
+"wind_dir": "NW"
+},
+{
+"end": "2026-12-10",
+"hn1500": 19,
+"hn2500": 28,
+"t2000_max": -1.4,
+"t2000_min": -3.5,
+"wind": 40,
+"wind_dir": "NW"
+}
+]
+},
+"2026-12-11": {
+"level": 4,
+"problems": [
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"SE",
+"S",
+"SW",
+"W",
+"NW"
+],
+"lower": "1800",
+"raw": "new_snow",
+"type": "New snow"
+},
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"SE",
+"S",
+"SW",
+"W",
+"NW"
+],
+"lower": "1800",
+"raw": "persistent_weak_layers",
+"type": "Persistent weak layers"
+}
+],
+"snowpack": "New and wind-drifted snow is being deposited on a weak old snow surface which, especially on shady slopes, is faceted and loose. This also applies below the tree line. In addition, surface hoar has been buried in places.\nOn shady slopes above approximately 2600 m, there is a layer of coarse-grained, weak old snow at the snow base. There, fractures in the deep old snow are also possible.",
+"sub": "−",
+"weather": [
+{
+"end": "2026-12-09",
+"hn1500": 2,
+"hn2500": 3,
+"t2000_max": -0.8,
+"t2000_min": -4.3,
+"wind": 31,
+"wind_dir": "NW"
+},
+{
+"end": "2026-12-10",
+"hn1500": 19,
+"hn2500": 28,
+"t2000_max": -0.8,
+"t2000_min": -3.4,
+"wind": 40,
+"wind_dir": "NW"
+},
+{
+"end": "2026-12-11",
+"hn1500": 27,
+"hn2500": 41,
+"t2000_max": -0.9,
+"t2000_min": -5.7,
+"wind": 55,
+"wind_dir": "NW"
+}
+]
+}
+},
+"slf_weather": {
+"2026-11-14": {
+"end": "2026-11-14",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 3.2,
+"t2000_min": -5.1,
+"wind": 18,
+"wind_dir": "S"
+},
+"2026-11-15": {
+"end": "2026-11-15",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 2,
+"t2000_min": -0.3,
+"wind": 21,
+"wind_dir": "S"
+},
+"2026-11-16": {
+"end": "2026-11-16",
+"hn1500": 0,
+"hn2500": 1,
+"t2000_max": 2.6,
+"t2000_min": -1,
+"wind": 24,
+"wind_dir": "W"
+},
+"2026-11-17": {
+"end": "2026-11-17",
+"hn1500": 0,
+"hn2500": 1,
+"t2000_max": 5.8,
+"t2000_min": 1.2,
+"wind": 33,
+"wind_dir": "SW"
+},
+"2026-11-18": {
+"end": "2026-11-18",
+"hn1500": 0,
+"hn2500": 2,
+"t2000_max": 4.7,
+"t2000_min": 1.2,
+"wind": 38,
+"wind_dir": "W"
+},
+"2026-11-19": {
+"end": "2026-11-19",
+"hn1500": 0,
+"hn2500": 8,
+"t2000_max": 3,
+"t2000_min": -1.1,
+"wind": 37,
+"wind_dir": "W"
+},
+"2026-11-20": {
+"end": "2026-11-20",
+"hn1500": 0,
+"hn2500": 3,
+"t2000_max": 0.3,
+"t2000_min": -2.1,
+"wind": 30,
+"wind_dir": "W"
+},
+"2026-11-21": {
+"end": "2026-11-21",
+"hn1500": 7,
+"hn2500": 13,
+"t2000_max": -0.5,
+"t2000_min": -2.8,
+"wind": 31,
+"wind_dir": "W"
+},
+"2026-11-22": {
+"end": "2026-11-22",
+"hn1500": 1,
+"hn2500": 3,
+"t2000_max": 0.4,
+"t2000_min": -1.8,
+"wind": 19,
+"wind_dir": "S"
+},
+"2026-11-23": {
+"end": "2026-11-23",
+"hn1500": 12,
+"hn2500": 16,
+"t2000_max": -1.8,
+"t2000_min": -4.7,
+"wind": 38,
+"wind_dir": "NW"
+},
+"2026-11-24": {
+"end": "2026-11-24",
+"hn1500": 8,
+"hn2500": 9,
+"t2000_max": -0.2,
+"t2000_min": -4.8,
+"wind": 22,
+"wind_dir": "NW"
+},
+"2026-11-25": {
+"end": "2026-11-25",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 1.5,
+"t2000_min": -1.9,
+"wind": 28,
+"wind_dir": "S"
+},
+"2026-11-26": {
+"end": "2026-11-26",
+"hn1500": 0,
+"hn2500": 14,
+"t2000_max": 0.2,
+"t2000_min": -6.7,
+"wind": 18,
+"wind_dir": "N"
+},
+"2026-11-27": {
+"end": "2026-11-27",
+"hn1500": 2,
+"hn2500": 2,
+"t2000_max": -4.7,
+"t2000_min": -6.9,
+"wind": 15,
+"wind_dir": "N"
+},
+"2026-11-28": {
+"end": "2026-11-28",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 0.3,
+"t2000_min": -9.5,
+"wind": 19,
+"wind_dir": "E"
+},
+"2026-11-29": {
+"end": "2026-11-29",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 3.3,
+"t2000_min": -0.5,
+"wind": 14,
+"wind_dir": "SE"
+},
+"2026-11-30": {
+"end": "2026-11-30",
+"hn1500": 0,
+"hn2500": 1,
+"t2000_max": 2.7,
+"t2000_min": -2.8,
+"wind": 16,
+"wind_dir": "NW"
+},
+"2026-12-01": {
+"end": "2026-12-01",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 3.2,
+"t2000_min": -2.6,
+"wind": 19,
+"wind_dir": "SE"
+},
+"2026-12-02": {
+"end": "2026-12-02",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 3.9,
+"t2000_min": 1.4,
+"wind": 16,
+"wind_dir": "SE"
+},
+"2026-12-03": {
+"end": "2026-12-03",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 3.3,
+"t2000_min": 2.1,
+"wind": 10,
+"wind_dir": "SE"
+},
+"2026-12-04": {
+"end": "2026-12-04",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 4.6,
+"t2000_min": 1.8,
+"wind": 11,
+"wind_dir": "S"
+},
+"2026-12-05": {
+"end": "2026-12-05",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 3.2,
+"t2000_min": 0.6,
+"wind": 12,
+"wind_dir": "SE"
+},
+"2026-12-06": {
+"end": "2026-12-06",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 2.7,
+"t2000_min": 1.1,
+"wind": 12,
+"wind_dir": "E"
+},
+"2026-12-07": {
+"end": "2026-12-07",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 1.5,
+"t2000_min": -0.3,
+"wind": 12,
+"wind_dir": "NE"
+},
+"2026-12-08": {
+"end": "2026-12-08",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 0.6,
+"t2000_min": -1.2,
+"wind": 11,
+"wind_dir": "E"
+},
+"2026-12-09": {
+"end": "2026-12-09",
+"hn1500": 2,
+"hn2500": 3,
+"t2000_max": -0.8,
+"t2000_min": -4.3,
+"wind": 31,
+"wind_dir": "NW"
+},
+"2026-12-10": {
+"end": "2026-12-10",
+"hn1500": 19,
+"hn2500": 28,
+"t2000_max": -0.8,
+"t2000_min": -3.4,
+"wind": 40,
+"wind_dir": "NW"
+},
+"2026-12-11": {
+"end": "2026-12-11",
+"hn1500": 27,
+"hn2500": 41,
+"t2000_max": -0.9,
+"t2000_min": -5.7,
+"wind": 55,
+"wind_dir": "NW"
+}
+}
+}

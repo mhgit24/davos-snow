@@ -8,6 +8,7 @@ from zoneinfo import ZoneInfo
 from . import avalanche as av
 from . import config
 from .patterns import PATTERNS
+from . import snowreport
 
 TZ = ZoneInfo(config.TIMEZONE)
 
@@ -20,7 +21,7 @@ def rng(s):
     return "–" if not s else f"{s['p10']:.0f}–{s['p90']:.0f}"
 
 
-def render(fc, pats, regions, ind, raw, failed, run_utc, frames=None):
+def render(fc, pats, regions, ind, raw, failed, run_utc, frames=None, sp=None):
     days = fc["days"]
     pts = fc["points"]
     summit = pts[config.SUMMIT]
@@ -93,22 +94,26 @@ def render(fc, pats, regions, ind, raw, failed, run_utc, frames=None):
   </div>
  </div>
 </header>
-<nav class=scroll><div class=wrap><a href=#avalanche>Avalanche</a><a href=#maps>Weather maps</a><a href=#elevation>By elevation</a><a href=#patterns>Weather patterns</a><a href=#snowline>Snow line</a><a href=#models>Models</a><a href=#method>Method</a></div></nav>
+<nav class=scroll><div class=wrap><a href=#avalanche>Avalanche</a><a href=#snowpack>Snowpack</a><a href=#maps>Weather maps</a><a href=#elevation>By elevation</a><a href=#patterns>Weather patterns</a><a href=#snowline>Snow line</a><a href=#models>Models</a><a href=#glossary>Glossary</a><a href=#method>Method</a></div></nav>
 <main class=wrap>
 {bulletin_section(regions)}
 {indicator_section(ind[:nd], days)}
+{snowreport.snowpack_section(sp)}
 {maps_section(frames)}
 {elevation_section(pts, days)}
 {pattern_section(pats[:nd], days)}
 {snowline_section(fc["snowline"][:nd], pts, days)}
 {model_section(summit, days, raw)}
+{snowreport.glossary_section()}
 {method_section(failed, run_utc)}
 </main>
 <script id=data type="application/json">{json.dumps(chart).replace("</", "<\\/")}</script>
 <script id=frames type="application/json">{json.dumps(frames or []).replace("</", "<\\/")}</script>
 """
     patc = json.dumps({k: [v["label"], v["color"]] for k, v in PATTERNS.items()})
-    return PAGE.replace("%BODY%", body).replace("%PATCOLORS%", patc)
+    page = PAGE.replace("%BODY%", body).replace("%PATCOLORS%", patc)
+    page = page.replace("</style>", snowreport.CSS + "</style>", 1)
+    return page.replace("</body>", "<script>" + snowreport.JS + "</script>\n</body>")
 
 
 # ---------------------------------------------------------------- bulletin

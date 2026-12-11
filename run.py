@@ -9,7 +9,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from snowcast import avalanche, config, fetch, maps, patterns, report, snow, store
+from snowcast import avalanche, config, fetch, maps, patterns, report, snow, snowpack, store
 
 OUT = Path(__file__).resolve().parent / "site" / "index.html"
 
@@ -47,7 +47,12 @@ def main():
     except Exception as e:
         print(f"warning: weather maps: {e}", file=sys.stderr)
         frames = []
-    out.write_text(report.render(fc, pats, regions, ind, raw, failed, run, frames), encoding="utf-8")
+    try:
+        sp = snowpack.build()
+    except Exception as e:
+        print(f"warning: snowpack: {e}", file=sys.stderr)
+        sp = None
+    out.write_text(report.render(fc, pats, regions, ind, raw, failed, run, frames, sp), encoding="utf-8")
     print(f"wrote {out}")
 
     if args.text:

@@ -22,6 +22,15 @@ avalanche bulletin (the one the White Risk app shows).
   average): 500 hPa height, surface isobars with H/L centres, 12 h precipitation,
   dots where the models disagree. Each map has an automatic explanation of what it
   means for Davos, plus a guide to what each weather pattern looks like on the map.
+- **Snowpack this season (Schneedeckenaufbau)** at Weissfluhjoch: a layer model that
+  follows every snowfall through the winter and records what happened to its surface
+  (faceting from a strong temperature gradient, surface hoar, crusts, wind slabs).
+  It shows today's simplified profile, the weak layers with a 5-point threshold check,
+  a season chart (layers, temperatures, gradient, wind, SLF danger level), the season's
+  story in plain language, and SLF's own snowpack descriptions through the season.
+  Data: SLF IMIS station WFJ2 (measured, archived from 5 Dec 2026 on), SLF bulletins,
+  and model history for the time before (reconstructed, marked as such).
+- **Glossary** of snow and avalanche terms (German and English).
 - **New snow by elevation and day**: Klosters 1190 m, Davos 1560 m,
   Jakobshorn 2590 m and Weissfluhjoch 2660 m, with the chance of 10+ cm.
 - **Large-scale weather pattern** per day (Nordstau, westerly, southern flow,
@@ -71,14 +80,16 @@ Then open `site/index.html`. Responses are cached for 3 hours in `data/cache/`.
 | `snowcast/store.py` | SQLite archive |
 | `snowcast/maps.py` | Europe weather maps and their explanations |
 | `snowcast/geo.json` | Coastlines and borders (Natural Earth, public domain) |
+| `snowcast/snowpack.py` | Season data (IMIS, SLF bulletins, model history) and the layer model |
+| `snowcast/snowreport.py` | Snowpack section and glossary |
 | `snowcast/report.py` | HTML dashboard |
 
 ## Next steps
 
 1. **Bias correction.** After a few weeks of archive, compare forecasts with the
    new snow SLF measured, then scale each model per elevation.
-2. **IMIS station data.** Add live snow height and wind from SLF stations
-   (Weissfluhjoch, Parsenn and others) as ground truth.
+2. **More IMIS stations.** Add shady and sunny sites (e.g. Gatschiefer, Hanengretji)
+   to compare how the snowpack differs by aspect and elevation.
 3. **Pattern climatology.** Use ERA5 history to learn what each weather pattern
    really delivers to Davos.
 4. **Alerts.** Send a push or email notification when P(≥30 cm in 3 days) crosses
