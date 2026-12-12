@@ -103,21 +103,38 @@
 "wind_night": 12.476057142857144
 },
 "2026-12-11": {
-"hs": 115.637,
-"partial": true,
+"hs": 117.437,
+"partial": false,
 "rh_night": 100.0,
 "ta_max": -4.293,
-"ta_min": -12.31,
+"ta_min": -12.32,
 "ta_night": -5.5835,
 "td_night": -5.5835,
-"ts0": -0.3974468085106383,
+"ts0": -0.3968958333333334,
 "ts25": -3.2662142857142853,
-"tss_min": -12.46,
+"tss_min": -12.52,
 "tss_night": -5.829642857142857,
-"wind_dir": 302.90600370432844,
+"wind_dir": 302.96375717926026,
 "wind_max": 58.5,
-"wind_mean": 17.180578723404256,
+"wind_mean": 17.165025,
 "wind_night": 14.935885714285718
+},
+"2026-12-12": {
+"hs": 113.937,
+"partial": true,
+"rh_night": 100.0,
+"ta_max": -12.15,
+"ta_min": -12.37,
+"ta_night": -12.245,
+"td_night": -12.245,
+"ts0": -0.3605833333333333,
+"ts25": -2.8867499999999997,
+"tss_min": -12.71,
+"tss_night": -12.548333333333334,
+"wind_dir": 313.595612000195,
+"wind_max": 39.348,
+"wind_mean": 15.6711,
+"wind_night": 15.6711
 }
 },
 "imis_hn": {
@@ -2778,6 +2795,72 @@
 "wind_dir": "NW"
 }
 ]
+},
+"2026-12-12": {
+"level": 4,
+"problems": [
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"SE",
+"S",
+"SW",
+"W",
+"NW"
+],
+"lower": "2000",
+"raw": "new_snow",
+"type": "New snow"
+},
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"SE",
+"S",
+"SW",
+"W",
+"NW"
+],
+"lower": "2000",
+"raw": "persistent_weak_layers",
+"type": "Persistent weak layers"
+}
+],
+"snowpack": "In the last 3 days, 30 to 60 cm of new and wind-drifted snow has been deposited on a weak old snow surface. It was faceted and loose, especially on shady slopes. In addition, surface hoar was buried in some places.\nOn shady slopes above approximately 2600 m, a layer of coarse-grained, weak old snow lies at the snow base. Fractures are possible there too.",
+"sub": "−",
+"weather": [
+{
+"end": "2026-12-10",
+"hn1500": 24,
+"hn2500": 29,
+"t2000_max": -0.8,
+"t2000_min": -3.4,
+"wind": 40,
+"wind_dir": "NW"
+},
+{
+"end": "2026-12-11",
+"hn1500": 22,
+"hn2500": 27,
+"t2000_max": -0.9,
+"t2000_min": -5.9,
+"wind": 53,
+"wind_dir": "NW"
+},
+{
+"end": "2026-12-12",
+"hn1500": 8,
+"hn2500": 10,
+"t2000_max": -6.3,
+"t2000_min": -9.1,
+"wind": 49,
+"wind_dir": "NW"
+}
+]
 }
 },
 "slf_weather": {
@@ -3017,8 +3100,8 @@
 },
 "2026-12-10": {
 "end": "2026-12-10",
-"hn1500": 19,
-"hn2500": 28,
+"hn1500": 24,
+"hn2500": 29,
 "t2000_max": -0.8,
 "t2000_min": -3.4,
 "wind": 40,
@@ -3026,11 +3109,20 @@
 },
 "2026-12-11": {
 "end": "2026-12-11",
-"hn1500": 27,
-"hn2500": 41,
+"hn1500": 22,
+"hn2500": 27,
 "t2000_max": -0.9,
-"t2000_min": -5.7,
-"wind": 55,
+"t2000_min": -5.9,
+"wind": 53,
+"wind_dir": "NW"
+},
+"2026-12-12": {
+"end": "2026-12-12",
+"hn1500": 8,
+"hn2500": 10,
+"t2000_max": -6.3,
+"t2000_min": -9.1,
+"wind": 49,
 "wind_dir": "NW"
 }
 }
