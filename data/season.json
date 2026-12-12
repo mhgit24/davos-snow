@@ -120,21 +120,21 @@
 "wind_night": 14.935885714285718
 },
 "2026-12-12": {
-"hs": 113.937,
+"hs": 113.262,
 "partial": true,
 "rh_night": 100.0,
 "ta_max": -12.15,
-"ta_min": -12.37,
-"ta_night": -12.245,
-"td_night": -12.245,
-"ts0": -0.3605833333333333,
-"ts25": -2.8867499999999997,
-"tss_min": -12.71,
-"tss_night": -12.548333333333334,
-"wind_dir": 313.595612000195,
+"ta_min": -12.86,
+"ta_night": -12.292142857142858,
+"td_night": -12.29214285714286,
+"ts0": -0.3578095238095238,
+"ts25": -2.8835714285714285,
+"tss_min": -13.95,
+"tss_night": -12.61,
+"wind_dir": 315.59416581715016,
 "wind_max": 39.348,
-"wind_mean": 15.6711,
-"wind_night": 15.6711
+"wind_mean": 14.44817142857143,
+"wind_night": 14.80294285714286
 }
 },
 "imis_hn": {
@@ -145,7 +145,8 @@
 "2026-12-07": 0.0,
 "2026-12-08": 0.0,
 "2026-12-09": 21.2,
-"2026-12-10": 38.0
+"2026-12-10": 38.0,
+"2026-12-11": 34.7
 },
 "model": {
 "2026-10-01": {
@@ -1234,6 +1235,7 @@
 }
 ],
 "snowpack": "Between Wednesday and Saturday, snowfall accompanied by moderate to strong winds was widespread at high altitudes, with the largest amounts falling in the Bernese and Valais Alps and in the Bernina region. Around half a metre of snow fell above 2800 m in these regions. In high alpine regions along the main Alpine ridge from the Monte Rosa region to the Bernina region, the fresh snow was deposited on a thin but already continuous snow cover. Faceted weak layers are present near the ground in these regions. Elsewhere, weak layers are to be expected mainly within the various layers of fresh snow and wind-drifted snow.\nAs the snowfall level rises to around 2600 m during the night to Sunday, the snowpack will become moist or wet over widespread areas, including at high altitudes.",
+"snowpack_de": "Zwischen Mittwoch und Samstag fiel in hohen Lagen mit mässigem bis starkem Wind verbreitet Schnee, am meisten in den Berner und Walliser Alpen, sowie im Berninagebiet. Dort fiel oberhalb von 2800 m rund ein halber Meter Schnee. Dieser wurde im Hochgebirge am Alpenhauptkamm vom Monte Rosagebiet bis ins Berninagebiet auf eine dünne, aber bereits geschlossene Schneedecke abgelagert. In diesen Gebieten sind bodennah kantige Schwachschichten vorhanden. Sonst sind Schwachschichten vor allem innerhalb der unterschiedlichen Neu- und Triebschneeschichten zu erwarten.\nMit dem Anstieg der Schneefallgrenze in der Nacht auf Sonntag bis gegen 2600 m wird die Schneedecke verbreitet bis in hohe Lagen angefeuchtet oder nass.",
 "sub": "−",
 "weather": []
 },
@@ -1305,6 +1307,7 @@
 }
 ],
 "snowpack": "Since Monday, snowfall has occurred at high altitudes, accompanied by moderate southwesterly winds. Further snowfall is expected above 2400 m until Thursday afternoon, particularly along the northern Alpine ridge and the main Alpine ridge.\nThe new snow lies mainly on shaded slopes above approximately 2400 m, on top of a thin, mostly faceted old snowpack. Consequently, fractures are expected to occur within the old snowpack, particularly in areas where a continuous snow cover was already present before the snowfall.",
+"snowpack_de": "Seit Montag fiel in hohen Lagen Schnee, begleitet von mässigem Südwestwind. Bis Donnerstagnachmittag fällt oberhalb von 2400 m vor allem am nördlichen Alpenkamm und am Alpenhauptkamm weiter Schnee.\nDer Neuschnee liegt vor allem an Schattenhängen oberhalb von rund 2400 m auf einer dünnen, meist aufbauend umgewandelten Altschneedecke. Brüche sind daher im Altschnee zu erwarten, besonders dort, wo bereits vor den Schneefällen eine geschlossene, flächige Schneedecke lag.",
 "sub": "",
 "weather": []
 },
@@ -1323,6 +1326,7 @@
 }
 ],
 "snowpack": "Since Monday, there have been repeated episodes of light snow at high altitude, accompanied by a moderate southwesterly wind. Snow will continue to fall in the north until Friday morning, sometimes down to low altitudes towards the end of the precipitation.\nThe fresh snow is primarily lying on shady slopes above approximately 2400 m on a thin old snow cover that has mostly undergone faceting. Fractures are therefore to be expected in the old snowpack, especially where a continuous, widespread snow cover was already present before this week's snowfall.\nIsolated wet slides of fresh snow are possible on sunny slopes.",
+"snowpack_de": "Seit Montag fiel in hohen Lagen wiederholt etwas Schnee, begleitet von mässigem Südwestwind. Bis Freitagmorgen schneit es im Norden weiter, gegen Ende des Niederschlags teils bis in tiefe Lagen.\nDer Neuschnee liegt vor allem an Schattenhängen oberhalb von rund 2400 m auf einer dünnen, meist aufbauend umgewandelten Altschneedecke. Brüche sind daher im Altschnee zu erwarten, besonders dort, wo bereits vor den Schneefällen dieser Woche eine geschlossene, flächige Schneedecke lag.\nAn Sonnenhängen sind aus dem Neuschnee einzelne feuchte Rutsche möglich.",
 "sub": "−",
 "weather": []
 },
@@ -1349,6 +1353,7 @@
 }
 ],
 "snowpack": "Snow depths are widely below average for the time of year. The snowpack is very thin, but it contains weak layers widely, especially on high-elevation shady slopes.\nOn shady slopes above around 2500 m the snowpack is in places cohesive. Where terrain roughness is already smoothed out on smooth ground, avalanches can in some places be triggered in the old snow.",
+"snowpack_de": "Die Schneehöhen sind verbreitet unterdurchschnittlich für die Jahreszeit. Die Schneedecke ist sehr dünn, aber sie enthält vor allem an hochgelegenen Schattenhängen verbreitet Schwachschichten.\nAn Schattenhängen oberhalb von rund 2500 m ist die Schneedecke teils zusammenhängend. Dort, wo auf glattem Untergrund die Geländerauhigkeit bereits ausgeglichen ist, können stellenweise Lawinen im Altschnee ausgelöst werden.",
 "sub": "",
 "weather": [
 {
@@ -1409,6 +1414,7 @@
 }
 ],
 "snowpack": "There is still only a little snow. Snow depths are far below average for the time of year.\nA continuous old snowpack is generally present only on high-altitude shady slopes with a smooth ground surface. There, local wind slabs and, in isolated cases, avalanches in the old snow can also be triggered.",
+"snowpack_de": "Es liegt erst wenig Schnee. Die Schneehöhen sind für die Jahreszeit stark unterdurchschnittlich.\nEine flächige Altschneedecke liegt meist nur an hoch gelegenen Schattenhängen mit glattem Untergrund. Dort können lokale Triebschneeansammlungen und vereinzelt auch Lawinen im Altschnee ausgelöst werden.",
 "sub": "−",
 "weather": [
 {
@@ -1469,6 +1475,7 @@
 }
 ],
 "snowpack": "There is only a little snow so far. Snow depths are well below average for the time of year.\nA continuous old snowpack is generally present only on high-altitude shaded slopes with a smooth ground surface. There, local wind slabs and, in isolated cases, avalanches in the old snow can also be triggered.",
+"snowpack_de": "Es liegt erst wenig Schnee. Die Schneehöhen sind für die Jahreszeit stark unterdurchschnittlich.\nEine flächige Altschneedecke liegt meist nur an hoch gelegenen Schattenhängen mit glattem Untergrund. Dort können lokale Triebschneeansammlungen und vereinzelt auch Lawinen im Altschnee ausgelöst werden.",
 "sub": "−",
 "weather": [
 {
@@ -1529,6 +1536,7 @@
 }
 ],
 "snowpack": "The snow depths are far below average for the time of year and are scarcely sufficient for snow sports in open terrain. A continuous old snowpack is usually present only above around 2400 m on shady slopes with a smooth ground surface. There, local wind slabs and, in isolated cases, avalanches in the old snow can be released.",
+"snowpack_de": "Die Schneehöhen sind für die Jahreszeit stark unterdurchschnittlich und reichen kaum für Schneesport im freien Gelände. Eine flächige Altschneedecke liegt meist nur oberhalb von rund 2400 m an Schattenhängen mit glattem Untergrund. Dort können lokale Triebschneeansammlungen und vereinzelt auch Lawinen im Altschnee ausgelöst werden.",
 "sub": "−",
 "weather": [
 {
@@ -1589,6 +1597,7 @@
 }
 ],
 "snowpack": "The snow depths are well below average for the time of year and are scarcely sufficient for snow sports in open terrain. A continuous old snowpack is generally present only above approximately 2400 m on shady slopes with smooth ground. There, local wind slabs and, in isolated cases, also avalanches in old snow can be triggered.",
+"snowpack_de": "Die Schneehöhen sind für die Jahreszeit stark unterdurchschnittlich und reichen kaum für Schneesport im freien Gelände. Eine flächige Altschneedecke liegt meist nur oberhalb von rund 2400 m an Schattenhängen mit glattem Untergrund. Dort können lokale Triebschneeansammlungen und vereinzelt auch Lawinen im Altschnee ausgelöst werden.",
 "sub": "−",
 "weather": [
 {
@@ -1649,6 +1658,7 @@
 }
 ],
 "snowpack": "The snow depths are well below average for the time of year and are scarcely sufficient for snow sports in off-piste terrain. Only on shaded slopes with a smooth ground surface above approximately 2400 m is there a cohesive layer of coarse-grained, weak old snow at the snow base. Where bonded snow lies on top of it, avalanches can be triggered.",
+"snowpack_de": "Die Schneehöhen sind für die Jahreszeit stark unterdurchschnittlich und reichen kaum für Schneesport im freien Gelände. Nur an Schattenhängen mit glattem Untergrund oberhalb von rund 2400 m gibt es an der Basis der Schneedecke eine zusammenhängende Schicht aus grobkörnigen, schwachem Altschnee. Dort, wo darauf gebundener Schnee liegt, können Lawinen ausgelöst werden.",
 "sub": "+",
 "weather": [
 {
@@ -1709,6 +1719,7 @@
 }
 ],
 "snowpack": "The snow depths are well below average for the time of year and are scarcely sufficient for snow sports in open terrain. Especially on shady slopes with smooth ground above approximately 2400 m, there is a cohesive layer of coarse-grained, weak old snow at the snow base. These weak layers are in places covered with wind drifted snow from the last few days. These wind slabs are prone to triggering.",
+"snowpack_de": "Die Schneehöhen sind für die Jahreszeit stark unterdurchschnittlich und reichen kaum für Schneesport im freien Gelände. Vor allem an Schattenhängen mit glattem Untergrund oberhalb von rund 2400 m gibt es an der Basis der Schneedecke eine zusammenhängende Schicht aus grobkörnigen, schwachem Altschnee. Diese Schwachschichten sind teils mit Triebschnee der letzten Tage überdeckt. Diese Triebschneeansammlungen sind störanfällig.",
 "sub": "+",
 "weather": [
 {
@@ -1771,6 +1782,7 @@
 }
 ],
 "snowpack": "The snow depths are well below average for the time of year and are scarcely sufficient for snow sports in open terrain. Especially on shady slopes with smooth ground above approximately 2400 m, there is a cohesive layer of coarse-grained, weak old snow at the snow base. These weak layers are in some places covered with wind drifted snow from the last few days. These wind slabs are prone to triggering.",
+"snowpack_de": "Die Schneehöhen sind für die Jahreszeit stark unterdurchschnittlich und reichen kaum für Schneesport im freien Gelände. Vor allem an Schattenhängen mit glattem Untergrund oberhalb von rund 2400 m gibt es an der Basis der Schneedecke eine zusammenhängende Schicht aus grobkörnigen, schwachem Altschnee. Diese Schwachschichten sind teils mit Triebschnee der letzten Tage überdeckt. Diese Triebschneeansammlungen sind störanfällig.",
 "sub": "−",
 "weather": [
 {
@@ -1833,6 +1845,7 @@
 }
 ],
 "snowpack": "The snow depths are substantially below average for the time of year and are scarcely sufficient for snow sports in open terrain. Especially on shady slopes with a smooth ground surface above around 2400 m, there is a cohesive layer of coarse-grained, weak old snow at the snow base. These weak layers are overlain by mostly thin layers of new and wind-drifted snow from the last week and are prone to triggering.",
+"snowpack_de": "Die Schneehöhen sind für die Jahreszeit stark unterdurchschnittlich und reichen kaum für Schneesport im freien Gelände. Vor allem an Schattenhängen mit glattem Untergrund oberhalb von rund 2400 m gibt es an der Basis der Schneedecke eine zusammenhängende Schicht aus grobkörnigen, schwachem Altschnee. Diese Schwachschichten sind von meist dünnen Neu- und Triebschneeschichten der letzten Woche überlagert und störanfällig.",
 "sub": "−",
 "weather": [
 {
@@ -1895,6 +1908,7 @@
 }
 ],
 "snowpack": "The snow depths are below average for the time of year and are scarcely sufficient for snow sports in open terrain. Especially on shady slopes with a smooth ground surface above approximately 2400 m, there is a cohesive layer of coarse-grained, weak old snow at the snow base. These weak layers are overlain by mostly thin layers of new and wind-drifted snow from the last week and are prone to triggering.",
+"snowpack_de": "Die Schneehöhen sind unterdurchschnittlich für die Jahreszeit und reichen kaum für Schneesport im freien Gelände. Vor allem an Schattenhängen mit glattem Untergrund oberhalb von rund 2400 m gibt es an der Basis der Schneedecke eine zusammenhängende Schicht aus grobkörnigem, schwachem Altschnee. Diese Schwachschichten sind von meist dünnen Neu- und Triebschneeschichten der letzten Woche überlagert und störanfällig.",
 "sub": "−",
 "weather": [
 {
@@ -1961,6 +1975,7 @@
 }
 ],
 "snowpack": "The snow depths are average for the time of year. Snow sports in open terrain are possible only to a limited extent. The new snow from last week lies, especially on north and east-facing slopes above approximately 2600 m, on a weak layer close to the ground consisting of faceted, coarse-grained snow. The covering of this weak layer is still quite thin, so avalanches can be triggered by people in this layer.",
+"snowpack_de": "Die Schneehöhen sind durchschnittlich für die Jahreszeit. Schneesport im freien Gelände ist beschränkt möglich. Der Neuschnee der letzten Woche liegt vor allem an Nord- und Osthängen oberhalb von rund 2600 m auf einer bodennahen Schwachschicht aus aufgebautem, grobkörnigem Schnee. Die Überdeckung dieser Schwachschicht ist noch recht dünn, sodass Lawinen in dieser Schicht durch Personen ausgelöst werden können.",
 "sub": "+",
 "weather": [
 {
@@ -2027,6 +2042,7 @@
 }
 ],
 "snowpack": "Snow depths are average for the time of year. Snow sports in open terrain are possible only to a limited extent. Fresh wind slabs at elevated altitudes are in some cases prone to triggering.\nIn addition, especially on north- and east-facing slopes above approximately 2600 m, the new snow from last week lies on a weak layer close to the ground consisting of faceted, coarse-grained snow. This weak layer is covered by a relatively thin layer of snow, so avalanches can be triggered in this layer by people.",
+"snowpack_de": "Die Schneehöhen sind durchschnittlich für die Jahreszeit. Schneesport im freien Gelände ist beschränkt möglich. Frische Triebschneeansammlungen in der Höhe sind teilweise störanfällig.\nZudem liegt der Neuschnee der letzten Woche vor allem an Nord- und Osthängen oberhalb von rund 2600 m auf einer bodennahen Schwachschicht aus aufgebautem, grobkörnigem Schnee. Diese ist relativ dünn überlagert, sodass Lawinen in dieser Schicht durch Personen ausgelöst werden können.",
 "sub": "−",
 "weather": [
 {
@@ -2087,6 +2103,7 @@
 }
 ],
 "snowpack": "Snow depths are average for the time of year. Snow sports in open terrain are quite possible where the underlying ground is smooth. More recent wind slabs at elevated altitudes are in some cases still prone to triggering.\nIn addition, especially on shady slopes above approximately 2600 m, a weak layer of faceted, coarse-grained snow lies at the snow base. This weak layer is not yet overlain by much snow, so avalanches can be triggered by people in this layer.",
+"snowpack_de": "Die Schneehöhen sind durchschnittlich für die Jahreszeit. Schneesport im freien Gelände ist bei glattem Untergrund gut möglich. Frischere Triebschneeansammlungen in der Höhe sind teilweise noch störanfällig.\nZudem liegt vor allem an Schattenhängen oberhalb von rund 2600 m an der Basis der Schneedecke eine Schwachschicht aus aufgebautem, grobkörnigem Schnee. Diese Schwachschicht ist noch nicht so stark überlagert, sodass Lawinen in dieser Schicht durch Personen ausgelöst werden können.",
 "sub": "−",
 "weather": [
 {
@@ -2145,6 +2162,7 @@
 }
 ],
 "snowpack": "The snow depths are average for the time of year. Snow sports in open terrain are readily possible on smooth ground. More recent wind slabs at elevated altitudes are in some cases still prone to triggering.\nIn addition, especially on shady slopes above around 2600 m, a weak layer of faceted, coarse-grained snow lies at the snow base. This weak layer is not yet covered by much overlying snow, so avalanches can be triggered in this layer by people.",
+"snowpack_de": "Die Schneehöhen sind durchschnittlich für die Jahreszeit. Schneesport im freien Gelände ist bei glattem Untergrund gut möglich. Frischere Triebschneeansammlungen in der Höhe sind teilweise noch störanfällig.\nZudem liegt vor allem an Schattenhängen oberhalb von rund 2600 m an der Basis der Schneedecke eine Schwachschicht aus aufgebautem, grobkörnigem Schnee. Diese Schwachschicht ist noch nicht so stark überlagert, sodass Lawinen in dieser Schicht durch Personen ausgelöst werden können.",
 "sub": "−",
 "weather": [
 {
@@ -2192,6 +2210,7 @@
 }
 ],
 "snowpack": "The snow depths are average for the end of November. Snow sports in off-piste terrain are readily possible where the ground surface is smooth.\nEspecially on shady slopes above approximately 2600 m, there is a layer of coarse-grained, weak old snow at the snow base. It is not yet covered by enough overlying snow, so avalanches can be triggered by people in this weak layer. This weak layer is stabilising only slowly.\nOlder wind slabs at elevated altitudes are now prone to triggering only in isolated cases.",
+"snowpack_de": "Die Schneehöhen sind durchschnittlich für Ende November. Schneesport im freien Gelände ist bei glattem Untergrund gut möglich.\nVor allem an Schattenhängen oberhalb von rund 2600 m gibt es an der Basis der Schneedecke eine Schicht aus grobkörnigem, schwachem Altschnee. Sie ist noch nicht so stark überlagert, sodass Lawinen in dieser Schwachschicht durch Personen ausgelöst werden können. Diese Schwachschicht stabilisiert sich nur langsam.\nÄltere Triebschneeansammlungen in der Höhe sind nur noch vereinzelt störanfällig.",
 "sub": "−",
 "weather": [
 {
@@ -2239,6 +2258,7 @@
 }
 ],
 "snowpack": "Snow depths are average for early December. Snow sports in open terrain are readily possible on smooth ground.\nEspecially on shady slopes above around 2600 m, there is a layer of coarse-grained, weak old snow at the snow base. It is not yet covered by much snow, so avalanches can be triggered in this weak layer by people. This weak layer is stabilising only slowly.\nOlder wind slabs at elevated altitudes are now prone to triggering only in isolated cases.",
+"snowpack_de": "Die Schneehöhen sind durchschnittlich für Anfang Dezember. Schneesport im freien Gelände ist bei glattem Untergrund gut möglich.\nVor allem an Schattenhängen oberhalb von rund 2600 m gibt es an der Basis der Schneedecke eine Schicht aus grobkörnigem, schwachem Altschnee. Sie ist noch nicht so stark überlagert, sodass Lawinen in dieser Schwachschicht durch Personen ausgelöst werden können. Diese Schwachschicht stabilisiert sich nur langsam.\nÄltere Triebschneeansammlungen in der Höhe sind nur noch vereinzelt störanfällig.",
 "sub": "−",
 "weather": [
 {
@@ -2287,6 +2307,7 @@
 }
 ],
 "snowpack": "The snow depths are average for early December. Backcountry snow sports are quite possible on smooth ground.\nEspecially on shaded slopes above approximately 2600 m, there is a layer of coarse-grained, weak old snow at the snow base. It is not yet overlain by much snow, so avalanches can be triggered by people in this weak layer. This weak layer is stabilizing only slowly.",
+"snowpack_de": "Die Schneehöhen sind durchschnittlich für Anfang Dezember. Schneesport im freien Gelände ist bei glattem Untergrund gut möglich.\nVor allem an Schattenhängen oberhalb von rund 2600 m gibt es an der Basis der Schneedecke eine Schicht aus grobkörnigem, schwachem Altschnee. Sie ist noch nicht so stark überlagert, sodass Lawinen in dieser Schwachschicht durch Personen ausgelöst werden können. Diese Schwachschicht stabilisiert sich nur langsam.",
 "sub": "+",
 "weather": [
 {
@@ -2335,6 +2356,7 @@
 }
 ],
 "snowpack": "The snow depths are average for early December. Snow sports in open terrain are possible where the ground is smooth.\nEspecially on shady slopes above approximately 2600 m, there is a layer of coarse-grained, weak old snow at the snow base. It is not yet deeply buried, so avalanches can be triggered by people in this weak layer. This weak layer is stabilizing only slowly.",
+"snowpack_de": "Die Schneehöhen sind durchschnittlich für Anfang Dezember. Schneesport im freien Gelände ist bei glattem Untergrund möglich.\nVor allem an Schattenhängen oberhalb von rund 2600 m gibt es an der Basis der Schneedecke eine Schicht aus grobkörnigem, schwachem Altschnee. Sie ist noch nicht so stark überlagert, sodass Lawinen in dieser Schwachschicht durch Personen ausgelöst werden können. Diese Schwachschicht stabilisiert sich nur langsam.",
 "sub": "+",
 "weather": [
 {
@@ -2383,6 +2405,7 @@
 }
 ],
 "snowpack": "At elevated altitudes, snow depths are mostly average for early December. Snow sports in open terrain are possible where the underlying ground is smooth.\nEspecially on shady slopes above around 2600 m, there is a layer of coarse-grained, weak old snow at the snow base. It is not yet deeply buried, so avalanches can be triggered by people in this weak layer. With the radiation-dominated weather, the entire snowpack is gradually becoming  faceted. This is reducing the likelihood of triggering avalanches.",
+"snowpack_de": "In der Höhe sind die Schneehöhen meist durchschnittlich für Anfang Dezember. Schneesport im freien Gelände ist bei glattem Untergrund möglich.\nVor allem an Schattenhängen oberhalb von rund 2600 m gibt es an der Basis der Schneedecke eine Schicht aus grobkörnigem, schwachem Altschnee. Sie ist noch nicht so stark überlagert, sodass Lawinen in dieser Schwachschicht durch Personen ausgelöst werden können. Mit dem Strahlungswetter wird allmählich die ganze Schneedecke kantig aufbauend umgewandelt. Damit nimmt die Auslösebereitschaft von Lawinen ab.",
 "sub": "=",
 "weather": [
 {
@@ -2431,6 +2454,7 @@
 }
 ],
 "snowpack": "At elevated altitudes, snow depths are mostly average. Snow sports in open terrain are possible where the ground is smooth.\nEspecially on shady slopes above approximately 2600 m, there is a layer of coarse-grained, weak old snow at the snow base. It is not yet deeply buried, so avalanches in this weak layer can in some places still be triggered by people.\nWith the radiation-dominated weather, the entire snowpack is gradually becoming faceted. As a result, the propensity for avalanches to be triggered decreases further.",
+"snowpack_de": "In der Höhe sind die Schneehöhen meist durchschnittlich. Schneesport im freien Gelände ist bei glattem Untergrund möglich.\nVor allem an Schattenhängen oberhalb von rund 2600 m gibt es an der Basis der Schneedecke eine Schicht aus grobkörnigem, schwachem Altschnee. Sie ist noch nicht so stark überlagert, sodass Lawinen in dieser Schwachschicht teils noch durch Personen ausgelöst werden können.\nMit dem Strahlungswetter wird allmählich die ganze Schneedecke kantig aufbauend umgewandelt. Damit nimmt die Auslösebereitschaft von Lawinen weiter ab.",
 "sub": "=",
 "weather": [
 {
@@ -2479,6 +2503,7 @@
 }
 ],
 "snowpack": "At elevated altitudes, snow depths are mostly average. Snow sports in open terrain are possible where the ground is smooth.\nEspecially on shady slopes above around 2600 m, there is a layer of coarse-grained, weak old snow at the snow base. It is not yet deeply buried, so avalanches can in some cases still be triggered by people in this weak layer.\nWith the radiation-dominated weather, the entire snowpack is gradually becoming faceted. The strengthening northeast wind is transporting loose, near-surface snow locally in the high alpine regions.",
+"snowpack_de": "In der Höhe sind die Schneehöhen meist durchschnittlich. Schneesport im freien Gelände ist bei glattem Untergrund möglich.\nVor allem an Schattenhängen oberhalb von rund 2600 m gibt es an der Basis der Schneedecke eine Schicht aus grobkörnigem, schwachem Altschnee. Sie ist noch nicht so stark überlagert, sodass Lawinen in dieser Schwachschicht teils noch durch Personen ausgelöst werden können.\nMit dem Strahlungswetter wird allmählich die ganze Schneedecke kantig aufbauend umgewandelt. Der zunehmende Nordostwind verfrachtet im Hochgebirge lokal den lockeren, oberflächennahen Schnee.",
 "sub": "=",
 "weather": [
 {
@@ -2527,6 +2552,7 @@
 }
 ],
 "snowpack": "At elevated altitudes, snow depths are below average for the time of year. Snow sports in open terrain are possible on smooth ground.\nEspecially on shady slopes above approximately 2600 m, there is a layer of coarse-grained, weak old snow at the snow base. It is not yet overlain by so much snow, so that avalanches in this weak layer can in some cases still be triggered by people.\nWith the radiation-dominated weather, the entire snowpack is gradually becoming angular and faceted. It is a weak base for the snowfall in the second half of the week.",
+"snowpack_de": "In der Höhe sind die Schneehöhen unterdurchschnittlich für die Jahreszeit. Schneesport im freien Gelände ist bei glattem Untergrund möglich.\nVor allem an Schattenhängen oberhalb von rund 2600 m gibt es an der Basis der Schneedecke eine Schicht aus grobkörnigem, schwachem Altschnee. Sie ist noch nicht so stark überlagert, sodass Lawinen in dieser Schwachschicht teils noch durch Personen ausgelöst werden können.\nMit dem Strahlungswetter wird allmählich die ganze Schneedecke kantig aufbauend umgewandelt. Sie ist eine schwache Unterlage für den Schneefall der zweiten Wochenhälfte.",
 "sub": "−",
 "weather": [
 {
@@ -2575,6 +2601,7 @@
 }
 ],
 "snowpack": "At elevated altitudes, snow depths are below average for the time of year. Snow sports in open terrain are possible on smooth ground.\nEspecially on shady slopes above around 2600 m, there is a layer of coarse-grained, weak old snow at the snow base. This layer is not yet covered by very much snow, so avalanches in this weak layer can in some cases still be triggered by people.\nWith the clear, radiative weather, the entire snowpack is gradually becoming angular and faceted. It forms a weak substrate for the snowfall in the second half of the week.",
+"snowpack_de": "In der Höhe sind die Schneehöhen unterdurchschnittlich für die Jahreszeit. Schneesport im freien Gelände ist bei glattem Untergrund möglich.\nVor allem an Schattenhängen oberhalb von rund 2600 m gibt es an der Basis der Schneedecke eine Schicht aus grobkörnigem, schwachem Altschnee. Diese ist noch nicht so stark überlagert, sodass Lawinen in dieser Schwachschicht teils noch durch Personen ausgelöst werden können.\nMit dem Strahlungswetter wird allmählich die ganze Schneedecke kantig aufbauend umgewandelt. Sie ist eine schwache Unterlage für den Schneefall der zweiten Wochenhälfte.",
 "sub": "−",
 "weather": [
 {
@@ -2637,6 +2664,7 @@
 }
 ],
 "snowpack": "At elevated altitudes, snow depths are below average for the time of year. Snow sports in open terrain are possible where the ground is smooth.\nEspecially on shady slopes above approximately 2600 m, there is a layer of coarse-grained, weak old snow at the snow base. This is not yet very deeply buried, so that avalanches can still in some places be triggered by people in this weak layer.\nWith the clear-sky weather, especially on shady slopes in the treeline area, in some places the entire snowpack has become faceted and loose. In addition, surface hoar is present in some places. The snow surface is a weak substrate for the snowfall of the coming days. On Wednesday afternoon, the increasingly strong northwesterly wind will transport loose old snow in the high alpine regions.",
+"snowpack_de": "In der Höhe sind die Schneehöhen unterdurchschnittlich für die Jahreszeit. Schneesport im freien Gelände ist bei glattem Untergrund möglich.\nVor allem an Schattenhängen oberhalb von rund 2600 m gibt es an der Basis der Schneedecke eine Schicht aus grobkörnigem, schwachem Altschnee. Diese ist noch nicht so stark überlagert, sodass Lawinen in dieser Schwachschicht teils noch durch Personen ausgelöst werden können.\nMit dem Strahlungswetter wurde vor allem an Schattenhängen im Waldgrenzbereich teils die ganze Schneedecke aufbauend umgewandelt und locker. Zudem liegt teils Oberflächenreif. Die Schneeoberfläche ist eine schwache Unterlage für den Schneefall der kommenden Tage. Am Mittwochnachmittag verfrachtet der zunehmend starke Nordwestwind im Hochgebirge lockeren Altschnee.",
 "sub": "−",
 "weather": [
 {
@@ -2699,6 +2727,7 @@
 }
 ],
 "snowpack": "During the fair-weather period that has just ended, the snow surface became faceted and loose, especially on shady slopes. This also applies below the tree line. In addition, there is partly surface hoar. New and wind-drifted snow will thus be deposited on a weak old snow surface.\nOn shady slopes above around 2600 m, a layer of coarse-grained, weak old snow lies at the snow base. There, fractures in the deep old snow are also possible.",
+"snowpack_de": "In der zu Ende gegangenen Schönwetterperiode wurde die Schneeoberfläche vor allem an Schattenhängen aufbauend umgewandelt und locker. Dies gilt auch unter der Waldgrenze. Zudem liegt teils Oberflächenreif. Neu- und Triebschnee werden damit auf eine schwache Altschneeoberfläche abgelagert.\nAn Schattenhängen oberhalb von rund 2600 m liegt an der Basis der Schneedecke eine Schicht aus grobkörnigem, schwachem Altschnee. Dort sind auch Brüche im tiefen Altschnee möglich.",
 "sub": "+",
 "weather": [
 {
@@ -2765,6 +2794,7 @@
 }
 ],
 "snowpack": "New and wind-drifted snow is being deposited on a weak old snow surface which, especially on shady slopes, is faceted and loose. This also applies below the tree line. In addition, surface hoar has been buried in places.\nOn shady slopes above approximately 2600 m, there is a layer of coarse-grained, weak old snow at the snow base. There, fractures in the deep old snow are also possible.",
+"snowpack_de": "Neu- und Triebschnee werden auf eine schwache Altschneeoberfläche abgelagert, die vor allem an Schattenhängen aufbauend umgewandelt und locker ist. Dies gilt auch unter der Waldgrenze. Zudem wurde teils Oberflächenreif eingeschneit.\nAn Schattenhängen oberhalb von rund 2600 m liegt an der Basis der Schneedecke eine Schicht aus grobkörnigem, schwachem Altschnee. Dort sind auch Brüche im tiefen Altschnee möglich.",
 "sub": "−",
 "weather": [
 {
@@ -2831,11 +2861,12 @@
 }
 ],
 "snowpack": "In the last 3 days, 30 to 60 cm of new and wind-drifted snow has been deposited on a weak old snow surface. It was faceted and loose, especially on shady slopes. In addition, surface hoar was buried in some places.\nOn shady slopes above approximately 2600 m, a layer of coarse-grained, weak old snow lies at the snow base. Fractures are possible there too.",
+"snowpack_de": "30 bis 60 cm Neu- und Triebschnee wurden in den letzten 3 Tagen auf eine schwache Altschneeoberfläche abgelagert. Diese war vor allem an Schattenhängen aufbauend umgewandelt und locker. Zudem wurde teils Oberflächenreif eingeschneit.\nAn Schattenhängen oberhalb von rund 2600 m liegt an der Basis der Schneedecke eine Schicht aus grobkörnigem, schwachem Altschnee. Auch dort sind Brüche möglich.",
 "sub": "−",
 "weather": [
 {
 "end": "2026-12-10",
-"hn1500": 24,
+"hn1500": 23,
 "hn2500": 29,
 "t2000_max": -0.8,
 "t2000_min": -3.4,
@@ -2844,20 +2875,20 @@
 },
 {
 "end": "2026-12-11",
-"hn1500": 22,
-"hn2500": 27,
+"hn1500": 27,
+"hn2500": 41,
 "t2000_max": -0.9,
-"t2000_min": -5.9,
+"t2000_min": -4.9,
 "wind": 53,
 "wind_dir": "NW"
 },
 {
 "end": "2026-12-12",
-"hn1500": 8,
-"hn2500": 10,
-"t2000_max": -6.3,
-"t2000_min": -9.1,
-"wind": 49,
+"hn1500": 6,
+"hn2500": 8,
+"t2000_max": -5.1,
+"t2000_min": -8.9,
+"wind": 43,
 "wind_dir": "NW"
 }
 ]
@@ -3100,7 +3131,7 @@
 },
 "2026-12-10": {
 "end": "2026-12-10",
-"hn1500": 24,
+"hn1500": 23,
 "hn2500": 29,
 "t2000_max": -0.8,
 "t2000_min": -3.4,
@@ -3109,20 +3140,20 @@
 },
 "2026-12-11": {
 "end": "2026-12-11",
-"hn1500": 22,
-"hn2500": 27,
+"hn1500": 27,
+"hn2500": 41,
 "t2000_max": -0.9,
-"t2000_min": -5.9,
+"t2000_min": -4.9,
 "wind": 53,
 "wind_dir": "NW"
 },
 "2026-12-12": {
 "end": "2026-12-12",
-"hn1500": 8,
-"hn2500": 10,
-"t2000_max": -6.3,
-"t2000_min": -9.1,
-"wind": 49,
+"hn1500": 6,
+"hn2500": 8,
+"t2000_max": -5.1,
+"t2000_min": -8.9,
+"wind": 43,
 "wind_dir": "NW"
 }
 }
