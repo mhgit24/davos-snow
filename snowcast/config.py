@@ -46,4 +46,5 @@ SLF_REGIONS = {
     "CH-5113": "Western Silvretta",
 }
 SLF_BULLETIN_URL = "https://aws.slf.ch/api/bulletin/caaml/en/json"
+SLF_BULLETIN_URL_LANG = "https://aws.slf.ch/api/bulletin/caaml/{lang}/json"
 ENSEMBLE_URL = "https://ensemble-api.open-meteo.com/v1/ensemble"

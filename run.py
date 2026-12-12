@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Davos Klosters snow + avalanche outlook.
 
-    python run.py            # fetch, compute, archive, write site/index.html
+    python run.py            # fetch, compute, archive, write site/index.html (English) and site/de.html (German)
     python run.py --text     # also print a short summary to the terminal
 """
 
@@ -10,7 +10,7 @@ import os
 import sys
 from pathlib import Path
 
-from snowcast import avalanche, config, fetch, maps, patterns, report, snow, snowpack, store
+from snowcast import avalanche, config, fetch, i18n, maps, patterns, report, snow, snowpack, store
 
 OUT = Path(__file__).resolve().parent / "site" / "index.html"
 
@@ -33,13 +33,16 @@ def main():
 
     fc = snow.build(raw)
     pats = patterns.build(raw, fc["days"])
+    i18n.set_lang("en")
     try:
-        regions = avalanche.parse_bulletin(fetch.fetch_bulletin())
+        bulletin_en = fetch.fetch_bulletin("en")
+        regions = avalanche.parse_bulletin(bulletin_en)
     except Exception as e:
         print(f"warning: SLF bulletin: {e}", file=sys.stderr)
-        regions = {}
+        bulletin_en, regions = None, {}
     ind = avalanche.indicators(fc, pats, regions)
     run = store.save(fc, regions)
+    regions_en, ind_en = regions, ind
 
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -53,16 +56,30 @@ def main():
         except Exception as e2:
             print(f"warning: no previous maps either: {e2}", file=sys.stderr)
             frames = []
-    try:
-        sp = snowpack.build()
-    except Exception as e:
-        print(f"warning: snowpack: {e}", file=sys.stderr)
-        sp = None
-    out.write_text(report.render(fc, pats, regions, ind, raw, failed, run, frames, sp), encoding="utf-8")
-    print(f"wrote {out}")
+    # one page per language; the numbers are the same, only the text differs
+    for lang, path in (("en", out), ("de", out.parent / "de.html")):
+        i18n.set_lang(lang)
+        if lang == "en":
+            regions, ind = regions_en, ind_en
+        else:
+            try:
+                regions = avalanche.parse_bulletin(fetch.fetch_bulletin(lang))
+            except Exception as e:
+                print(f"warning: SLF bulletin ({lang}): {e}", file=sys.stderr)
+                regions = avalanche.parse_bulletin(bulletin_en) if bulletin_en else {}
+            ind = avalanche.indicators(fc, pats, regions)
+        try:
+            sp = snowpack.build(update=(lang == "en"))
+        except Exception as e:
+            print(f"warning: snowpack: {e}", file=sys.stderr)
+            sp = None
+        page = report.render(fc, pats, regions, ind, raw, failed, run, maps.localize(frames, lang), sp)
+        path.write_text(page, encoding="utf-8")
+        print(f"wrote {path}")
+    i18n.set_lang("en")
 
     if args.text:
-        print_summary(fc, pats, regions, ind)
+        print_summary(fc, pats, regions_en, ind_en)
 
 
 def print_summary(fc, pats, regions, ind):

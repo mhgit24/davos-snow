@@ -17,7 +17,8 @@ from zoneinfo import ZoneInfo
 
 import numpy as np
 
-from . import config, fetch
+from . import config, fetch, i18n
+from .i18n import _
 from .patterns import PATTERNS
 
 # Map area and grid (2.5° keeps the request small enough for the free API)
@@ -49,7 +50,7 @@ PLACES = [
 def place(lat, lon):
     def dist(p):
         return math.hypot((p[1] - lat), (p[2] - lon) * math.cos(math.radians(lat)))
-    return min(PLACES, key=dist)[0]
+    return _(min(PLACES, key=dist)[0])
 
 
 def compass(deg):
@@ -171,32 +172,33 @@ def trough_ridge(z):
 def explain(z, zsd, p, pr, pattern):
     lines = []
     direction, speed = upper_flow(z)
-    lines.append(f"Upper-level steering flow over the Alps from the {compass(direction)} "
-                 f"at about {speed:.0f} km/h (5500 m).")
+    lines.append(_("Upper-level steering flow over the Alps from the {dir} at about {kmh} km/h (5500 m).",
+                   dir=i18n.aspect(compass(direction)), kmh=f"{speed:.0f}"))
     (lt, at), (lr, ar) = trough_ridge(z)
     if at < -40 and ar > 40:
-        lines.append(f"Trough near {place(50, lt)}, ridge near {place(48, lr)}.")
+        lines.append(_("Trough near {a}, ridge near {b}.", a=place(50, lt), b=place(48, lr)))
     lows, highs = centres(p, "L"), centres(p, "H")
     surf = []
     if lows:
-        surf.append(f"low {lows[0][0]:.0f} hPa over {place(lows[0][1], lows[0][2])}")
+        surf.append(_("low {hpa} hPa over {where}", hpa=f"{lows[0][0]:.0f}", where=place(lows[0][1], lows[0][2])))
     near = [c for c in lows[1:] if math.hypot(c[1] - DAVOS[0], c[2] - DAVOS[1]) < 8]
     if near:
-        surf.append(f"a second low {near[0][0]:.0f} hPa over {place(near[0][1], near[0][2])}")
+        surf.append(_("a second low {hpa} hPa over {where}", hpa=f"{near[0][0]:.0f}", where=place(near[0][1], near[0][2])))
     if highs:
-        surf.append(f"high {highs[0][0]:.0f} hPa over {place(highs[0][1], highs[0][2])}")
+        surf.append(_("high {hpa} hPa over {where}", hpa=f"{highs[0][0]:.0f}", where=place(highs[0][1], highs[0][2])))
     if surf:
-        lines.append("At the surface: " + ", ".join(surf) + ".")
+        lines.append(_("At the surface: {list}.", list=", ".join(surf)))
     pd = bilinear(pr, *DAVOS)
     if pd >= 0.5:
-        lines.append(f"Precipitation over Davos in the 12 hours before: about {pd:.0f} mm on average.")
+        lines.append(_("Precipitation over Davos in the 12 hours before: about {mm} mm on average.", mm=f"{pd:.0f}"))
     sd = bilinear(zsd, *DAVOS)
     if pattern:
         info = PATTERNS[pattern["dominant"]]
-        lines.append(f"→ {info['label']} ({pattern['confidence']:.0%} of members that day). {info['meaning']}")
-    lines.append("Models agree well on the pattern." if sd < 30 else
-                 "Some uncertainty in the pattern." if sd < 60 else
-                 "Large uncertainty: treat this map as one possible scenario.")
+        lines.append("→ " + _("{label} ({share} of members that day).", label=_(info['label']),
+                                      share=f"{pattern['confidence']:.0%}") + " " + _(info['meaning']))
+    lines.append(_("Models agree well on the pattern.") if sd < 30 else
+                 _("Some uncertainty in the pattern.") if sd < 60 else
+                 _("Large uncertainty: treat this map as one possible scenario."))
     return lines, {"lows": lows, "highs": highs}
 
 
@@ -298,10 +300,14 @@ def build(out_dir, pattern_by_day, days):
         local = t.astimezone(TZ)
         di = days.index(local.date()) if local.date() in days else None
         pat = pattern_by_day[di] if di is not None and di < len(pattern_by_day) else None
-        text, marks = explain(zm[i], zsd[i], pm[i], r12, pat)
+        text = {}
+        for lang in i18n.LANGS:
+            i18n.set_lang(lang)
+            text[lang], marks = explain(zm[i], zsd[i], pm[i], r12, pat)
+        i18n.set_lang("en")
         name = f"map_{t:%Y%m%d%H}.webp"
         draw(mdir / name, zm[i], zsd[i], pm[i], r12, marks)
-        frames.append({"src": f"maps/{name}", "label": f"{local:%a %d %b, %H:%M}",
+        frames.append({"src": f"maps/{name}", "time": local.isoformat(), "label": f"{local:%a %d %b, %H:%M}",
                        "lead": int(round((t - now).total_seconds() / 3600)),
                        "text": text,
                        "pattern": pat["dominant"] if pat else None})
@@ -332,7 +338,31 @@ def previous(out_dir, base_url):
         with urllib.request.urlopen(base_url + f["src"], timeout=30) as r:
             (mdir / Path(f["src"]).name).write_bytes(r.read())
         f["lead"] = int(round((t - now).total_seconds() / 3600))
-        f["text"] = list(f["text"]) + ["(Map from the previous update: fresh map data was not available this time.)"]
+        if isinstance(f["text"], list):          # frames.json from before the German page
+            f["text"] = {"en": f["text"]}
+        f["stale"] = True
         keep.append(f)
     (mdir / "frames.json").write_text(json.dumps(keep))
     return keep
+
+
+def localize(frames, lang):
+    """The frames as the page in one language needs them: label and text in that language."""
+    out = []
+    for f in frames or []:
+        text = f["text"]
+        if isinstance(text, dict):
+            text = text.get(lang) or text.get("en") or []
+        text = list(text)
+        if f.get("stale"):
+            text.append(_("(Map from the previous update: fresh map data was not available this time.)"))
+        g = dict(f, text=text)
+        when = f.get("time")
+        if not when:
+            stamp = re.search(r"map_(\d{10})", f.get("src", ""))
+            if stamp:
+                when = datetime.strptime(stamp.group(1), "%Y%m%d%H").replace(tzinfo=timezone.utc).astimezone(TZ).isoformat()
+        if when:
+            g["label"] = i18n.fd(datetime.fromisoformat(when), "%a %d %b, %H:%M")
+        out.append(g)
+    return out

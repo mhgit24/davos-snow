@@ -23,7 +23,8 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import config, fetch
+from . import config, fetch, i18n
+from .i18n import _
 
 TZ = ZoneInfo(config.TIMEZONE)
 FILE = Path(__file__).resolve().parent.parent / "data" / "season.json"
@@ -206,7 +207,11 @@ def update_bulletins(s, start, today):
         d = start + timedelta(days=i)
         key = d.isoformat()
         recent = (today - d).days <= 1
-        if key in s["slf"] and not recent:
+        old = s["slf"].get(key)
+        if old is not None and not recent:
+            # older records may still lack SLF's German text
+            if not old.get("none") and old.get("snowpack") and "snowpack_de" not in old:
+                old["snowpack_de"] = _snowpack_text(key, "de", recent)
             continue
         try:
             data = fetch.get_json(config.SLF_BULLETIN_URL, {"activeAt": f"{key}T12:00:00Z"},
@@ -214,9 +219,22 @@ def update_bulletins(s, start, today):
         except Exception:
             continue
         rec = _bulletin_record(data)
+        if rec and rec.get("snowpack"):
+            rec["snowpack_de"] = _snowpack_text(key, "de", recent)
         s["slf"][key] = rec or {"none": True}
         for w in (rec or {}).get("weather", []):
             s["slf_weather"][w["end"]] = w
+
+
+def _snowpack_text(key, lang, recent):
+    """SLF's snowpack description for one day in another language ('' if unavailable)."""
+    try:
+        data = fetch.get_json(config.SLF_BULLETIN_URL_LANG.format(lang=lang), {"activeAt": f"{key}T12:00:00Z"},
+                              max_age_s=3600 if recent else 30 * 86400)
+    except Exception:
+        return ""
+    rec = _bulletin_record(data)
+    return (rec or {}).get("snowpack", "")
 
 
 # ---------------------------------------------------------------- merged daily series
@@ -317,7 +335,7 @@ def run_layers(days):
         ev = []
         if hs is not None and hs < 3:
             if layers:
-                ev.append(("meltout", "Snowpack melted away"))
+                ev.append(("meltout", _("Snowpack melted away")))
             layers = []
         if hn >= HN_LAYER and (hs is None or hs >= 3):
             loose = sum(x.get("hn", 0) for x in days[max(0, i - 2):i + 1])
@@ -332,7 +350,7 @@ def run_layers(days):
                     layers[-1]["buried"] = True
                 layers.append({"date": r["date"], "thick": hn, "hn": hn, "facet": 0, "hoar": 0,
                                "crust": False, "wind": windy, "buried": False})
-            ev.append(("snow", f"{hn:.0f} cm new snow" + (" with wind" if windy else "")))
+            ev.append(("snow", _("{cm} cm new snow with wind" if windy else "{cm} cm new snow", cm=f"{hn:.0f}")))
         elif not layers and hs and hs >= 5:
             layers.append({"date": r["date"], "thick": hs, "hn": hs, "facet": 0, "hoar": 0,
                            "crust": False, "wind": False, "buried": False})
@@ -343,7 +361,7 @@ def run_layers(days):
             loose = sum(x.get("hn", 0) for x in days[max(0, i - 3):i])
             if not snowing and (r.get("wind_max") or 0) >= WIND_DRIFT + 10 and loose >= 5:
                 layers[-1]["wind"] = True
-                ev.append(("drift", "Wind drifts loose snow into slabs"))
+                ev.append(("drift", _("Wind drifts loose snow into slabs")))
             if g is not None and g >= GRAD_FACET and not snowing:
                 step = 2 if g >= GRAD_STRONG else 1
                 if (hs or 0) < 50:
@@ -356,7 +374,7 @@ def run_layers(days):
                         depth += L["thick"]
                         if depth >= 25:
                             break
-                ev.append(("facet", f"Faceting (gradient {g:.0f} °C/m)"))
+                ev.append(("facet", _("Faceting (gradient {g} °C/m)", g=f"{g:.0f}")))
             elif g is not None and g < 5 and (r.get("ta_max") or -20) > -8:
                 for L in layers:              # weak gradient: grains round and bond (slowly)
                     L["facet"] = max(0, L["facet"] - 0.25)
@@ -367,11 +385,11 @@ def run_layers(days):
                 and (r.get("rh_night") or 0) >= 45
             if not snowing and clear and humid and (r.get("wind_night") or 99) <= 12:
                 layers[-1]["hoar"] += 1
-                ev.append(("hoar", "Surface hoar can grow (clear, calm, humid night)"))
+                ev.append(("hoar", _("Surface hoar can grow (clear, calm, humid night)")))
             # crust: melt (air above 0 °C at 2500 m) or rain, then refreeze
             if (r.get("ta_max") or -99) >= 1.0 or (r.get("rain") or 0) >= 1:
                 if not layers[-1]["crust"]:
-                    ev.append(("crust", "Melt-freeze crust at the surface" if (r.get("rain") or 0) < 1 else "Rain on snow: crust"))
+                    ev.append(("crust", _("Melt-freeze crust at the surface") if (r.get("rain") or 0) < 1 else _("Rain on snow: crust")))
                 layers[-1]["crust"] = True
             # settlement, then match the measured or modelled depth
             for L in layers:
@@ -424,19 +442,19 @@ def weak_layers(stack, days):
         above = z["top"]
         days_buried = (today - date.fromisoformat(z["above_date"])).days
         checks = [
-            ("Persistent weak grains", True, f"{TYPES[main][0]}: these stay weak for weeks"),
-            ("Within reach of a skier (less than 1 m deep)", above < 100, f"top of the weak zone about {above:.0f} cm deep"),
-            ("A slab on top (20 cm or more)", above >= 20, f"{above:.0f} cm of snow above it"),
-            ("Recently loaded (buried in the last 3 weeks, or 20+ cm new snow in 3 days)",
-             days_buried <= 21 or recent_load >= 20, f"buried {days_buried} days ago, {recent_load:.0f} cm new snow in 3 days"),
-            ("Thin snowpack overall (less than 1 m)", total < 100, f"total depth {total:.0f} cm"),
+            (_("Persistent weak grains"), True, _("{name}: these stay weak for weeks", name=_(TYPES[main][0]))),
+            (_("Within reach of a skier (less than 1 m deep)"), above < 100, _("top of the weak zone about {cm} cm deep", cm=f"{above:.0f}")),
+            (_("A slab on top (20 cm or more)"), above >= 20, _("{cm} cm of snow above it", cm=f"{above:.0f}")),
+            (_("Recently loaded (buried in the last 3 weeks, or 20+ cm new snow in 3 days)"),
+             days_buried <= 21 or recent_load >= 20, _("buried {n} days ago, {cm} cm new snow in 3 days", n=days_buried, cm=f"{recent_load:.0f}")),
+            (_("Thin snowpack overall (less than 1 m)"), total < 100, _("total depth {cm} cm", cm=f"{total:.0f}")),
         ]
-        names = {"hoar": "buried surface hoar", "depth": "depth hoar", "facets": "faceted snow"}
+        names = {"hoar": _("buried surface hoar"), "depth": _("depth hoar"), "facets": _("faceted snow")}
         present = [k for k in ("facets", "depth", "hoar") if k in kinds]
         if len(present) == 1:
-            label = {"hoar": "Buried surface hoar", "depth": "Depth hoar at the base", "facets": "Faceted old snow"}[present[0]]
+            label = {"hoar": _("Buried surface hoar"), "depth": _("Depth hoar at the base"), "facets": _("Faceted old snow")}[present[0]]
         else:
-            label = "Weak old snow: " + ", ".join(names[k] for k in present)
+            label = _("Weak old snow: {names}", names=", ".join(names[k] for k in present))
         out.append({"kind": main, "label": label, "from": min(L["date"] for L in ls), "to": max(L["date"] for L in ls),
                     "depth": above, "thick": sum(L["t"] for L in ls), "buried_on": z["above_date"],
                     "checks": checks, "score": sum(1 for _, ok, _ in checks if ok)})
@@ -458,13 +476,22 @@ def story(days, events):
             wmax = max((days[k].get("wind_max") or 0) for k in range(i, j + 1))
             tmin = min((days[k].get("ta_min") or 0) for k in range(i, j + 1))
             kind = "load" if tot >= 20 else "snow"
-            text = (f"{tot:.0f} cm of [[new snow|neuschnee]] fell"
-                    + (f", with wind gusts up to {wmax:.0f} km/h: [[wind slabs|triebschnee]] formed on the downwind slopes"
-                       if wmax >= WIND_DRIFT + 10 else "")
-                    + (". It fell on top of the existing snow and is now the [[slab|brett]] that sits on whatever weak layer lies underneath."
-                       if tot >= 20 and i > 0 else "."))
+            wind_part = wmax >= WIND_DRIFT + 10
+            slab_part = tot >= 20 and i > 0
+            if wind_part and slab_part:
+                text = _("{cm} cm of [[new snow|neuschnee]] fell, with wind gusts up to {kmh} km/h: [[wind slabs|triebschnee]] "
+                         "formed on the downwind slopes. It fell on top of the existing snow and is now the [[slab|brett]] "
+                         "that sits on whatever weak layer lies underneath.", cm=f"{tot:.0f}", kmh=f"{wmax:.0f}")
+            elif wind_part:
+                text = _("{cm} cm of [[new snow|neuschnee]] fell, with wind gusts up to {kmh} km/h: [[wind slabs|triebschnee]] "
+                         "formed on the downwind slopes.", cm=f"{tot:.0f}", kmh=f"{wmax:.0f}")
+            elif slab_part:
+                text = _("{cm} cm of [[new snow|neuschnee]] fell. It fell on top of the existing snow and is now the "
+                         "[[slab|brett]] that sits on whatever weak layer lies underneath.", cm=f"{tot:.0f}")
+            else:
+                text = _("{cm} cm of [[new snow|neuschnee]] fell.", cm=f"{tot:.0f}")
             if tmin <= -8:
-                text += " It was cold, so the new snow settles and bonds slowly."
+                text += " " + _("It was cold, so the new snow settles and bonds slowly.")
             chapters.append({"start": days[i]["date"], "end": days[j]["date"], "kind": kind, "text": text})
             i = j + 1
             continue
@@ -482,23 +509,32 @@ def story(days, events):
             gmax = max((x.get("grad") or 0) for x in snowy)
             parts = []
             if len(fac) >= 3:
-                parts.append(f"{len(fac)} nights with a strong [[temperature gradient|temperaturgradient]] "
-                             f"(up to {gmax:.0f} °C/m) in a {'thin ' if hs_mean < 80 else ''}snowpack of about {hs_mean:.0f} cm: "
-                             "[[faceting|aufbauend]] turned the snow into loose, sugary [[facets|kantig]]"
-                             + (" right down to the ground ([[depth hoar|schwimmschnee]] forms like this)" if hs_mean < 60 else
-                                " near the surface"))
+                kw = dict(n=len(fac), g=f"{gmax:.0f}", cm=f"{hs_mean:.0f}")
+                if hs_mean < 60:
+                    parts.append(_("{n} nights with a strong [[temperature gradient|temperaturgradient]] (up to {g} °C/m) "
+                                   "in a thin snowpack of about {cm} cm: [[faceting|aufbauend]] turned the snow into loose, "
+                                   "sugary [[facets|kantig]] right down to the ground ([[depth hoar|schwimmschnee]] forms like this)", **kw))
+                elif hs_mean < 80:
+                    parts.append(_("{n} nights with a strong [[temperature gradient|temperaturgradient]] (up to {g} °C/m) "
+                                   "in a thin snowpack of about {cm} cm: [[faceting|aufbauend]] turned the snow into loose, "
+                                   "sugary [[facets|kantig]] near the surface", **kw))
+                else:
+                    parts.append(_("{n} nights with a strong [[temperature gradient|temperaturgradient]] (up to {g} °C/m) "
+                                   "in a snowpack of about {cm} cm: [[faceting|aufbauend]] turned the snow into loose, "
+                                   "sugary [[facets|kantig]] near the surface", **kw))
             if hoar:
-                parts.append(f"{hoar} clear, calm nights where [[surface hoar|oberflaechenreif]] could grow")
+                parts.append(_("{n} clear, calm nights where [[surface hoar|oberflaechenreif]] could grow", n=hoar))
             if crust:
-                parts.append(f"{crust} warm day{'s' if crust > 1 else ''} that formed a [[melt-freeze crust|kruste]]")
+                parts.append(_("{n} warm days that formed a [[melt-freeze crust|kruste]]", n=crust) if crust > 1
+                             else _("1 warm day that formed a [[melt-freeze crust|kruste]]"))
             if not parts:
-                parts.append("mild or cloudy weather with a weak gradient: the snow [[settled|setzung]] and "
-                             "[[rounded|abbauend]], which makes it stronger")
+                parts.append(_("mild or cloudy weather with a weak gradient: the snow [[settled|setzung]] and "
+                               "[[rounded|abbauend]], which makes it stronger"))
                 kind = "good"
             else:
                 kind = "weak"
             chapters.append({"start": days[i]["date"], "end": days[j]["date"], "kind": kind,
-                             "text": "Dry spell: " + "; ".join(parts) + "."})
+                             "text": _("Dry spell: {parts}.", parts="; ".join(parts))})
         i = j + 1
     return chapters
 
@@ -512,23 +548,25 @@ def slf_history(s, start, today):
         if not b or b.get("none") or not b.get("snowpack"):
             continue
         if b["snowpack"] != last:
-            out.append({"date": k, "level": b["level"], "sub": b["sub"], "text": b["snowpack"],
-                        "problems": sorted({p["type"] for p in b["problems"]})})
+            text = (b.get("snowpack_de") or b["snowpack"]) if i18n.LANG == "de" else b["snowpack"]
+            out.append({"date": k, "level": b["level"], "sub": b["sub"], "text": text,
+                        "problems": sorted({_(p["type"]) for p in b["problems"]})})
             last = b["snowpack"]
     return out
 
 
-def build(today=None):
+def build(today=None, update=True):
     today = today or datetime.now(TZ).date()
     start = season_start(today)
     s = load()
-    for step, args in ((update_station, (s,)), (update_bulletins, (s, start, today)),
-                       (update_model, (s, start, today))):
-        try:
-            step(*args)
-        except Exception as e:
-            print(f"warning: snowpack {step.__name__}: {e}")
-    save(s)
+    if update:
+        for step, args in ((update_station, (s,)), (update_bulletins, (s, start, today)),
+                           (update_model, (s, start, today))):
+            try:
+                step(*args)
+            except Exception as e:
+                print(f"warning: snowpack {step.__name__}: {e}")
+        save(s)
     days, calib = daily_series(s, start, today)
     # start the season view a few days before the first snowpack
     first = next((i for i, r in enumerate(days) if (r.get("hs") or 0) >= 5), None)

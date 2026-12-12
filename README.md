@@ -95,6 +95,15 @@ Then open `site/index.html`. Responses are cached for 3 hours in `data/cache/`.
 | `snowcast/layout.py` | Pages, tab bar, Today overview, info pop-ups |
 | `snowcast/colors.py` | Picks readable text colour on coloured backgrounds |
 | `snowcast/report.py` | HTML dashboard |
+| `snowcast/i18n.py` | Language switch, German dates and compass points |
+| `snowcast/de.py` | All German texts, keyed by the English text |
+| `tools/check_i18n.py` | Lists English texts that have no German yet |
+
+## German version
+
+Every update writes two pages: `site/index.html` (English) and `site/de.html` (German). The EN / DE switch at the top left moves between them, keeps the page you are on and remembers your choice. The SLF bulletin comes in SLF's own German.
+
+When you change or add English text, add the German in `snowcast/de.py` and run `python tools/check_i18n.py`: it names every text that is still missing. Text without German shows in English.
 
 ## Next steps
 

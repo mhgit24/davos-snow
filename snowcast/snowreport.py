@@ -7,6 +7,8 @@ from html import escape as e
 
 from . import avalanche as av
 from .colors import ink_on
+from . import i18n
+from .i18n import _, fd
 from .snowpack import TYPES, WEAK, GRAD_FACET, GRAD_STRONG
 
 # ---------------------------------------------------------------- glossary
@@ -112,6 +114,13 @@ GLOSSARY = [
 GL_KEYS = {k for k, *_ in GLOSSARY}
 
 
+def links(html):
+    """Turn [[label|key]] in already-escaped HTML into glossary links."""
+    return re.sub(r"\[\[([^|\]]+)\|([a-z]+)\]\]",
+                  lambda m: f"<a class=gl href='#g-{m.group(2)}'>{m.group(1)}</a>" if m.group(2) in GL_KEYS else m.group(1),
+                  html)
+
+
 def gl(text):
     """Escape text, then turn [[label|key]] into glossary links."""
     t = e(text)
@@ -121,13 +130,13 @@ def gl(text):
 
 
 def glossary_section():
-    items = "".join(f"<div class=gterm id='g-{k}'><dt><b>{e(de)}</b> <span>{e(en)}</span></dt><dd>{e(x)}</dd></div>"
+    items = "".join(f"<div class=gterm id='g-{k}'><dt><b>{e(de)}</b> <span>{e(en)}</span></dt><dd>{e(_(x))}</dd></div>"
                     for k, de, en, x in GLOSSARY)
     return f"""
 <section id=glossary>
- <h2>Glossary</h2>
- <p class=lead>The basic terms of snow and avalanche science, German first (as used by SLF and in Swiss courses), then English.
- Underlined words elsewhere on the page link here.</p>
+ <h2>{_("Glossary")}</h2>
+ <p class=lead>{_("The basic terms of snow and avalanche science, German first (as used by SLF and in Swiss courses), then English. "
+   "Underlined words elsewhere on the page link here.")}</p>
  <dl class=gloss>{items}</dl>
 </section>"""
 
@@ -147,8 +156,8 @@ RULES = [
 
 def snowpack_section(sp):
     if not sp or not sp.get("days"):
-        return ("<section id=snowpack><h2>Snowpack this season</h2><p class=lead>No snowpack yet this season, "
-                "or the data could not be loaded in this run.</p></section>")
+        return (f"<section id=snowpack><h2>{_('Snowpack this season')}</h2><p class=lead>"
+                + _("No snowpack yet this season, or the data could not be loaded in this run.") + "</p></section>")
     days, stacks = sp["days"], sp["stacks"]
     today = days[-1]
     stack = stacks[-1]
@@ -174,55 +183,58 @@ def snowpack_section(sp):
         ks = g["kinds"]
         k = next((x for x in ("hoar", "depth", "facets", "crust", "slab", "settled", "new") if x in ks), ks[0])
         name, color = TYPES[k]
+        name = _(name)
         extra = ""
         if len(ks) > 1:
-            name = "Thin old layers"
-            extra = ", ".join(dict.fromkeys(TYPES[x][0].split(" (")[0].lower() for x in ks)) + ", "
+            name = _("Thin old layers")
+            # German nouns keep their capital letter
+            low = (lambda s: s) if i18n.LANG == "de" else str.lower
+            extra = ", ".join(dict.fromkeys(low(_(TYPES[x][0]).split(" (")[0]) for x in ks)) + ", "
         h = max(40 if len(ks) > 1 else 30, g["t"] / total * 420)
+        size = _("{cm} cm, from {date}", cm=f"{g['t']:.0f}", date=fd(date.fromisoformat(g['date']), '%d %b'))
         rows.append(f"<div class='pl{' weak' if k in WEAK else ''}' style='min-height:{h:.0f}px;flex:none;background:{color};"
                     f"color:{ink_on(color)}'>"
-                    f"<span>{e(name)}</span><small>{e(extra)}{g['t']:.0f} cm, from {date.fromisoformat(g['date']):%d %b}</small></div>")
+                    f"<span>{e(name)}</span><small>{e(extra)}{e(size)}</small></div>")
     profile = "".join(rows)
 
     zones = []
     for z in sp["weak"]:
         checks = "".join(f"<li class={'y' if ok else 'n'}><b>{"<svg viewBox='0 0 24 24' width=14 height=14 fill=none stroke=currentColor stroke-width=3 stroke-linecap=round stroke-linejoin=round aria-label=yes><path d='M20 6 9 17l-5-5'/></svg>" if ok else '–'}</b> {e(lbl)} <small>{e(note)}</small></li>"
                          for lbl, ok, note in z["checks"])
-        verdict = ("Many warning signs: this layer is a likely failure plane for slab avalanches."
+        verdict = (_("Many warning signs: this layer is a likely failure plane for slab avalanches.")
                    if z["score"] >= 4 else
-                   "Several warning signs: treat this layer as a potential failure plane." if z["score"] == 3 else
-                   "Few warning signs at the moment.")
-        span = (f"{date.fromisoformat(z['from']):%d %b}" if z["from"] == z["to"] else
-                f"{date.fromisoformat(z['from']):%d %b} – {date.fromisoformat(z['to']):%d %b}")
+                   _("Several warning signs: treat this layer as a potential failure plane.") if z["score"] == 3 else
+                   _("Few warning signs at the moment."))
+        span = (fd(date.fromisoformat(z['from']), '%d %b') if z["from"] == z["to"] else
+                f"{fd(date.fromisoformat(z['from']), '%d %b')} – {fd(date.fromisoformat(z['to']), '%d %b')}")
         zones.append(f"""
-<div class=zone><h4>{e(z['label'])} <small>layers from {span}, buried since {date.fromisoformat(z['buried_on']):%d %b}</small></h4>
-<p class=zscore><b>{z['score']} of 5</b> warning signs ([[threshold check|nietentest]])</p>
+<div class=zone><h4>{e(z['label'])} <small>{e(_("layers from {span}, buried since {date}", span=span, date=fd(date.fromisoformat(z['buried_on']), '%d %b')))}</small></h4>
+<p class=zscore>{_("<b>{n} of 5</b> warning signs ([[threshold check|nietentest]])", n=z['score'])}</p>
 <ul class=checks>{checks}</ul><p>{e(verdict)}</p></div>""")
-    zones_html = "".join(zones).replace("[[threshold check|nietentest]]",
-                                        "<a class=gl href='#g-nietentest'>threshold check</a>")
+    zones_html = links("".join(zones))
     if not zones:
-        zones_html = "<p>No buried weak layer in the model right now.</p>"
+        zones_html = f"<p>{_('No buried weak layer in the model right now.')}</p>"
 
     slf_now = sp["slf"][-1] if sp["slf"] else None
 
     # --- story
-    kinds = {"load": ("Loading", "#c40e52"), "snow": ("Snowfall", "#1f6fb2"),
-             "weak": ("Weakening", "#b8440f"), "good": ("Strengthening", "#2e8b57")}
+    kinds = {"load": (_("Loading"), "#c40e52"), "snow": (_("Snowfall"), "#1f6fb2"),
+             "weak": (_("Weakening"), "#b8440f"), "good": (_("Strengthening"), "#2e8b57")}
     chapters = "".join(
-        f"<li><span class=chd>{date.fromisoformat(c['start']):%d %b}"
-        f"{'' if c['start'] == c['end'] else ' – ' + date.fromisoformat(c['end']).strftime('%d %b')}</span>"
+        f"<li><span class=chd>{fd(date.fromisoformat(c['start']), '%d %b')}"
+        f"{'' if c['start'] == c['end'] else ' – ' + fd(date.fromisoformat(c['end']), '%d %b')}</span>"
         f"<span class=chk style='background:{kinds[c['kind']][1]}'>{kinds[c['kind']][0]}</span>"
         f"<span class=cht>{gl(c['text'])}</span></li>" for c in sp["story"])
 
     slf_hist = "".join(
-        f"<li><b>{date.fromisoformat(x['date']):%a %d %b}</b> <span class=lvchip style='background:{av.LEVEL_COLORS.get(x['level'], '#ccc')}'>"
+        f"<li><b>{fd(date.fromisoformat(x['date']), '%a %d %b')}</b> <span class=lvchip style='background:{av.LEVEL_COLORS.get(x['level'], '#ccc')}'>"
         f"{x['level'] or '?'}{e(x['sub'] or '')}</span> <small>{e(', '.join(x['problems']))}</small><p>{e(x['text'])}</p></li>"
         for x in reversed(sp["slf"]))
 
-    rules = "".join(f"<tr><td>{gl(a)}</td><td>{gl(b)}</td><td><span class='rk {k}'>{gl(c)}</span></td></tr>"
+    rules = "".join(f"<tr><td>{gl(_(a))}</td><td>{gl(_(b))}</td><td><span class='rk {k}'>{gl(_(c))}</span></td></tr>"
                     for a, b, k, c in RULES)
 
-    legend = "".join(f"<span><i style='background:{c}'></i>{e(n)}</span>" for k, (n, c) in TYPES.items())
+    legend = "".join(f"<span><i style='background:{c}'></i>{e(_(n))}</span>" for k, (n, c) in TYPES.items())
 
     chart = {
         "d": [{"date": r["date"], "hs": r.get("hs"), "hn": r.get("hn"), "tmin": r.get("ta_min"), "tmax": r.get("ta_max"),
@@ -230,52 +242,58 @@ def snowpack_section(sp):
                "lv": r.get("level"), "src": r.get("src"),
                "ev": [x[1] for x in sp["events"][i]]} for i, r in enumerate(days)],
         "s": [[[L["k"], L["t"]] for L in s] for s in stacks],
-        "types": {k: list(v) for k, v in TYPES.items()},
+        "types": {k: [_(v[0]), v[1]] for k, v in TYPES.items()},
         "lvc": av.LEVEL_COLORS,
         "station_from": first_station,
         "gf": GRAD_FACET, "gs": GRAD_STRONG,
+        "tx": {"locale": _("en-GB"), "layers": _("Snowpack layers (cm)"), "measured": _("measured →"),
+               "temp": _("Temperature (°C): air band, snow surface at night (line)"),
+               "grad": _("Temperature gradient (°C/m)"), "gusts": _("Wind gusts (km/h)"),
+               "reconstructed": _(" (reconstructed)"), "measured_day": _(" (measured)"),
+               "hs": _("Snow depth"), "hn": _("New snow"), "air": _("Air"), "to": _(" to "),
+               "surf": _("Surface at night"), "est": _(" (est.)"), "g": _("Gradient"), "w": _("Gusts"),
+               "lv": _("SLF level"), "what": _("What happened: "), "stack": _("Layers (bottom → top): ")},
     }
 
-    est_note = (f"Before {date.fromisoformat(first_station):%d %b} the values are reconstructed from weather-model history "
-                f"(snow depth scaled to the station, snow-surface temperature estimated from air temperature, cloud and wind). "
-                f"From then on they are measured." if first_station else "")
-    return f"""
+    est_note = (_("Before {date} the values are reconstructed from weather-model history (snow depth scaled to the "
+                  "station, snow-surface temperature estimated from air temperature, cloud and wind). From then on they "
+                  "are measured.", date=fd(date.fromisoformat(first_station), '%d %b')) if first_station else "")
+    html = f"""
 <section id=snowpack>
- <h2>Snowpack this season (Schneedeckenaufbau)</h2>
- <p class=lead>How this winter's [[snowpack|schneedecke]] was built, layer by layer, at the {e(st['name'])} [[IMIS station|imis]]
- ({st['elev']} m, flat ground). It shows which weather created weak layers and which made the snowpack stronger.
- {e(est_note)} This is a <b>teaching model</b>, not a snow profile: real layers vary from slope to slope, and shady slopes
- are usually weaker than this flat site. For decisions, the SLF bulletin and a real profile count.</p>
+ <h2>{_("Snowpack this season (Schneedeckenaufbau)")}</h2>
+ <p class=lead>{_("How this winter's [[snowpack|schneedecke]] was built, layer by layer, at the {name} [[IMIS station|imis]] "
+   "({elev} m, flat ground). It shows which weather created weak layers and which made the snowpack stronger. "
+   "{note} This is a <b>teaching model</b>, not a snow profile: real layers vary from slope to slope, and shady slopes "
+   "are usually weaker than this flat site. For decisions, the SLF bulletin and a real profile count.",
+   name=e(st['name']), elev=st['elev'], note=e(est_note))}</p>
 
  <div class=sp-now>
-  <div><h3>Today's snowpack <small>{today['hs'] or 0:.0f} cm at {st['elev']} m</small></h3>
-   <div class=prof><span class=surf>surface</span>{profile}<span class=gnd>ground</span></div></div>
-  <div><h3>Weak layers and warning signs</h3>{zones_html}
-   {f"<div class=slfnow><b>SLF today:</b> {e(slf_now['text'])}</div>" if slf_now else ''}</div>
+  <div><h3>{_("Today's snowpack")} <small>{e(_("{cm} cm at {elev} m", cm=f"{today['hs'] or 0:.0f}", elev=st['elev']))}</small></h3>
+   <div class=prof><span class=surf>{_("surface")}</span>{profile}<span class=gnd>{_("ground")}</span></div></div>
+  <div><h3>{_("Weak layers and warning signs")}</h3>{zones_html}
+   {f"<div class=slfnow><b>{_('SLF today:')}</b> {e(slf_now['text'])}</div>" if slf_now else ''}</div>
  </div>
 
- <h3 class=sp-h>The season so far</h3>
- <p class=small>Each column is one day; colours show the layer types the model expects. Hover or tap a day for details.
- Rows below: air temperature (band, min–max) and the night-time snow-surface temperature (line, dashed where estimated);
- the [[temperature gradient|temperaturgradient]] (orange above {GRAD_FACET} °C/m: faceting, red above {GRAD_STRONG});
- wind gusts; and the SLF [[danger level|gefahrenstufe]].</p>
+ <h3 class=sp-h>{_("The season so far")}</h3>
+ <p class=small>{_("Each column is one day; colours show the layer types the model expects. Hover or tap a day for details. "
+ "Rows below: air temperature (band, min–max) and the night-time snow-surface temperature (line, dashed where estimated); "
+ "the [[temperature gradient|temperaturgradient]] (orange above {gf} °C/m: faceting, red above {gs}); "
+ "wind gusts; and the SLF [[danger level|gefahrenstufe]].", gf=GRAD_FACET, gs=GRAD_STRONG)}</p>
  <div class=sp-legend>{legend}</div>
- <div class=sp-chart><svg id=spchart role=img aria-label="Season snowpack layers and weather"></svg></div>
+ <div class=sp-chart><svg id=spchart role=img aria-label="{_("Season snowpack layers and weather")}"></svg></div>
  <div id=spday class=spday></div>
 
- <h3 class=sp-h>The season's story</h3>
+ <h3 class=sp-h>{_("The season's story")}</h3>
  <ol class=story>{chapters}</ol>
 
- <h3 class=sp-h>The rules behind it</h3>
- <div class=scroll><table class=rules><thead><tr><th>Weather</th><th>What forms</th><th>Effect</th></tr></thead><tbody>{rules}</tbody></table></div>
+ <h3 class=sp-h>{_("The rules behind it")}</h3>
+ <div class=scroll><table class=rules><thead><tr><th>{_("Weather")}</th><th>{_("What forms")}</th><th>{_("Effect")}</th></tr></thead><tbody>{rules}</tbody></table></div>
 
- <details class=slfhist><summary>What SLF wrote about the snowpack this season ({len(sp['slf'])} updates)</summary><ol>{slf_hist}</ol></details>
+ <details class=slfhist><summary>{_("What SLF wrote about the snowpack this season ({n} updates)", n=len(sp['slf']))}</summary><ol>{slf_hist}</ol></details>
 </section>
 <script id=spdata type="application/json">{json.dumps(chart).replace("</", "<\\/")}</script>
-""".replace("[[snowpack|schneedecke]]", "<a class=gl href='#g-schneedecke'>snowpack</a>") \
-   .replace("[[IMIS station|imis]]", "<a class=gl href='#g-imis'>IMIS station</a>") \
-   .replace("[[temperature gradient|temperaturgradient]]", "<a class=gl href='#g-temperaturgradient'>temperature gradient</a>") \
-   .replace("[[danger level|gefahrenstufe]]", "<a class=gl href='#g-gefahrenstufe'>danger level</a>")
+"""
+    return links(html)
 
 
 CSS = """
@@ -327,7 +345,7 @@ const svg=document.getElementById('spchart'),box=document.getElementById('spday'
 const NS='http://www.w3.org/2000/svg';
 function el(n,a,t){const x=document.createElementNS(NS,n);for(const k in a)x.setAttribute(k,a[k]);if(t!=null)x.textContent=t;svg.appendChild(x);return x}
 const D=S.d,n=D.length;let sel=n-1,geo=null;
-const fmt=d=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const fmt=d=>new Date(d+'T12:00:00').toLocaleDateString(S.tx.locale,{day:'numeric',month:'short'});
 function draw(){
   const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.textContent='';
@@ -338,26 +356,26 @@ function draw(){
   const hmax=Math.max(50,...D.map(d=>d.hs||0))*1.08;
   const ys=v=>P.s[1]-(P.s[1]-P.s[0])*v/hmax;
   for(let v=0;v<=hmax;v+=hmax>150?50:25){el('line',{x1:L,x2:W-R,y1:ys(v),y2:ys(v),stroke:'#e3e8f0'});el('text',{x:L-5,y:ys(v)+4,'text-anchor':'end'},v)}
-  el('text',{x:L,y:P.s[0]+4,'font-weight':700,fill:'#0b1f4b'},'Snowpack layers (cm)');
+  el('text',{x:L,y:P.s[0]+4,'font-weight':700,fill:'#0b1f4b'},S.tx.layers);
   S.s.forEach((st,i)=>{let b=0;st.forEach(([k,t])=>{const y1=ys(b),y0=ys(b+t);el('rect',{x:x(i),y:y0,width:Math.max(1,cw+.4),height:Math.max(0,y1-y0),fill:S.types[k][1]});b+=t});
     if(st.length){el('line',{x1:x(i),x2:x(i)+cw,y1:ys(b),y2:ys(b),stroke:'#0b1f4b','stroke-width':1.5,'stroke-dasharray':D[i].src==='model'?'3 2':''})}});
-  if(S.station_from){const i=D.findIndex(d=>d.date>=S.station_from);if(i>0){el('line',{x1:x(i),x2:x(i),y1:P.s[0],y2:P.l[1],stroke:'#0b1f4b','stroke-dasharray':'2 3'});el('text',{x:x(i)+4,y:P.s[0]+18,fill:'#0b1f4b'},'measured →')}}
+  if(S.station_from){const i=D.findIndex(d=>d.date>=S.station_from);if(i>0){el('line',{x1:x(i),x2:x(i),y1:P.s[0],y2:P.l[1],stroke:'#0b1f4b','stroke-dasharray':'2 3'});el('text',{x:x(i)+4,y:P.s[0]+18,fill:'#0b1f4b'},S.tx.measured)}}
   // temperatures
   const tv=D.flatMap(d=>[d.tmin,d.tmax,d.tss]).filter(v=>v!=null);
   const tlo=Math.min(-25,...tv),thi=Math.max(5,...tv);
   const yt=v=>P.t[1]-(P.t[1]-P.t[0])*(v-tlo)/(thi-tlo);
-  el('text',{x:L,y:P.t[0]-6,'font-weight':700,fill:'#0b1f4b'},'Temperature (°C): air band, snow surface at night (line)');
+  el('text',{x:L,y:P.t[0]-6,'font-weight':700,fill:'#0b1f4b'},S.tx.temp);
   [0,-10,-20].forEach(v=>{if(v>=tlo&&v<=thi){el('line',{x1:L,x2:W-R,y1:yt(v),y2:yt(v),stroke:v===0?'#9aa6bd':'#e3e8f0'});el('text',{x:L-5,y:yt(v)+4,'text-anchor':'end'},v)}});
   D.forEach((d,i)=>{if(d.tmin!=null&&d.tmax!=null)el('rect',{x:x(i)+cw*.15,y:yt(d.tmax),width:cw*.7,height:Math.max(1,yt(d.tmin)-yt(d.tmax)),fill:'#f2b3a0',opacity:.8})});
   for(let i=1;i<n;i++){const a=D[i-1],b=D[i];if(a.tss!=null&&b.tss!=null)el('line',{x1:x(i-1)+cw/2,x2:x(i)+cw/2,y1:yt(a.tss),y2:yt(b.tss),stroke:'#1f4fb5','stroke-width':2,'stroke-dasharray':b.est?'4 3':''})}
   // gradient
   const gmax=Math.max(40,...D.map(d=>d.g||0));const yg=v=>P.g[1]-(P.g[1]-P.g[0])*Math.min(v,gmax)/gmax;
-  el('text',{x:L,y:P.g[0]-6,'font-weight':700,fill:'#0b1f4b'},'Temperature gradient (°C/m)');
+  el('text',{x:L,y:P.g[0]-6,'font-weight':700,fill:'#0b1f4b'},S.tx.grad);
   D.forEach((d,i)=>{if(d.g!=null)el('rect',{x:x(i)+cw*.15,y:yg(d.g),width:cw*.7,height:P.g[1]-yg(d.g),fill:d.g>=S.gs?'#c8102e':d.g>=S.gf?'#f4a340':'#b9c4d6'})});
   el('line',{x1:L,x2:W-R,y1:yg(S.gf),y2:yg(S.gf),stroke:'#f4a340','stroke-dasharray':'4 3'});el('text',{x:L-5,y:yg(S.gf)+4,'text-anchor':'end'},S.gf);
   // wind
   const wmax=Math.max(60,...D.map(d=>d.w||0));const yw=v=>P.w[1]-(P.w[1]-P.w[0])*v/wmax;
-  el('text',{x:L,y:P.w[0]-6,'font-weight':700,fill:'#0b1f4b'},'Wind gusts (km/h)');
+  el('text',{x:L,y:P.w[0]-6,'font-weight':700,fill:'#0b1f4b'},S.tx.gusts);
   D.forEach((d,i)=>{if(d.w!=null)el('rect',{x:x(i)+cw*.15,y:yw(d.w),width:cw*.7,height:P.w[1]-yw(d.w),fill:d.w>=40?'#6b2fbf':'#c9bfe6'})});
   el('text',{x:L-5,y:yw(40)+4,'text-anchor':'end'},40);
   // SLF level
@@ -371,13 +389,13 @@ function draw(){
 }
 function info(i){
   const d=D[i],st=S.s[i];box.textContent='';
-  const h=document.createElement('b');h.textContent=new Date(d.date+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'long'})+(d.src==='model'?' (reconstructed)':' (measured)');box.appendChild(h);
+  const h=document.createElement('b');h.textContent=new Date(d.date+'T12:00:00').toLocaleDateString(S.tx.locale,{weekday:'short',day:'numeric',month:'long'})+(d.src==='model'?S.tx.reconstructed:S.tx.measured_day);box.appendChild(h);
   const p=document.createElement('div');
   const f=(v,u,dg=0)=>v==null?'–':v.toFixed(dg)+u;
-  p.className='dkv';[['Snow depth',f(d.hs,' cm')],['New snow',f(d.hn,' cm')],['Air',f(d.tmin,'')+' to '+f(d.tmax,' °C')],['Surface at night',f(d.tss,' °C')+(d.est?' (est.)':'')],['Gradient',f(d.g,' °C/m')],['Gusts',f(d.w,' km/h')]].concat(d.lv?[['SLF level',String(d.lv)]]:[]).forEach(([k,v])=>{const s=document.createElement('span'),l=document.createElement('small');l.textContent=k;s.append(l,v);p.appendChild(s)});
+  p.className='dkv';[[S.tx.hs,f(d.hs,' cm')],[S.tx.hn,f(d.hn,' cm')],[S.tx.air,f(d.tmin,'')+S.tx.to+f(d.tmax,' °C')],[S.tx.surf,f(d.tss,' °C')+(d.est?S.tx.est:'')],[S.tx.g,f(d.g,' °C/m')],[S.tx.w,f(d.w,' km/h')]].concat(d.lv?[[S.tx.lv,String(d.lv)]]:[]).forEach(([k,v])=>{const s=document.createElement('span'),l=document.createElement('small');l.textContent=k;s.append(l,v);p.appendChild(s)});
   box.appendChild(p);
-  if(d.ev.length){const q=document.createElement('div');q.textContent='What happened: '+d.ev.join('; ');box.appendChild(q)}
-  if(st.length){const q=document.createElement('div');q.className='small';q.textContent='Layers (bottom → top): '+st.map(([k,t])=>S.types[k][0]+' '+t.toFixed(0)+' cm').join(', ');box.appendChild(q)}
+  if(d.ev.length){const q=document.createElement('div');q.textContent=S.tx.what+d.ev.join('; ');box.appendChild(q)}
+  if(st.length){const q=document.createElement('div');q.className='small';q.textContent=S.tx.stack+st.map(([k,t])=>S.types[k][0]+' '+t.toFixed(0)+' cm').join(', ');box.appendChild(q)}
 }
 function pick(ev){if(!geo)return;const r=svg.getBoundingClientRect();const i=Math.floor((ev.clientX-r.left-geo.L)/geo.cw);if(i>=0&&i<n&&i!==sel){sel=i;draw();info(i)}}
 svg.addEventListener('pointermove',pick);svg.addEventListener('pointerdown',pick);

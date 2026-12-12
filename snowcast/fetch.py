@@ -66,5 +66,5 @@ def fetch_ensemble(model_id):
     return data if isinstance(data, list) else [data]
 
 
-def fetch_bulletin():
-    return get_json(config.SLF_BULLETIN_URL, max_age_s=1800)
+def fetch_bulletin(lang="en"):
+    return get_json(config.SLF_BULLETIN_URL_LANG.format(lang=lang), max_age_s=1800)

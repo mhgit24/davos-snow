@@ -8,7 +8,8 @@ from zoneinfo import ZoneInfo
 from . import avalanche as av
 from . import config
 from .patterns import PATTERNS
-from . import layout, safer, snowreport
+from . import i18n, layout, safer, snowreport
+from .i18n import _, fd
 
 TZ = ZoneInfo(config.TIMEZONE)
 
@@ -22,6 +23,9 @@ def rng(s):
 
 
 def render(fc, pats, regions, ind, raw, failed, run_utc, frames=None, sp=None):
+    # point names in the page language (copies, the forecast itself is shared)
+    fc = dict(fc, points={k: dict(p, meta=dict(p["meta"], name=_(p["meta"]["name"])))
+                          for k, p in fc["points"].items()})
     days = fc["days"]
     pts = fc["points"]
     summit = pts[config.SUMMIT]
@@ -35,19 +39,19 @@ def render(fc, pats, regions, ind, raw, failed, run_utc, frames=None, sp=None):
     best = max(range(min(7, nd)), key=lambda d: summit["daily"][d]["p50"] if summit["daily"][d] else -1)
     bs = summit["daily"][best]
     top_level = max((r["bulletin"]["max_level"] or 0 for r in regions.values()), default=0)
-    span = f"{days[0]:%a}–{days[min(2, nd - 1)]:%a}"
+    span = f"{fd(days[0], '%a')}–{fd(days[min(2, nd - 1)], '%a')}"
     if w72 and w72["p50"] >= 5:
-        headline = (f"{w72['p50']:.0f} cm of new snow likely at {summit['meta']['elev']} m "
-                    f"from today to {days[min(2, nd - 1)]:%A}")
+        headline = _("{cm} cm of new snow likely at {elev} m from today to {day}", cm=f"{w72['p50']:.0f}",
+                     elev=summit['meta']['elev'], day=fd(days[min(2, nd - 1)], '%A'))
     elif bs and bs["p50"] >= 5:
-        headline = f"Next real snowfall: {days[best]:%A} ({bs['p50']:.0f} cm likely up high)"
+        headline = _("Next real snowfall: {day} ({cm} cm likely up high)", day=fd(days[best], '%A'), cm=f"{bs['p50']:.0f}")
     else:
-        headline = "No significant snowfall in the coming week"
+        headline = _("No significant snowfall in the coming week")
     pat_next = [p for p in pats[:7] if p]
     nord_days = [days[d] for d in range(min(7, nd)) if pats[d] and pats[d]["dominant"] == "nordstau"]
-    sub = (f"Nordstau, the classic big-snow setup for Davos Klosters, dominates on "
-           f"{len(nord_days)} of the next 7 days." if nord_days else
-           f"Main pattern this week: {PATTERNS[pat_next[0]['dominant']]['label']}." if pat_next else "")
+    sub = (_("Nordstau, the classic big-snow setup for Davos Klosters, dominates on {n} of the next 7 days.",
+             n=len(nord_days)) if nord_days else
+           _("Main pattern this week: {label}.", label=_(PATTERNS[pat_next[0]['dominant']]['label'])) if pat_next else "")
 
     def fig(label, s, note=""):
         if not s:
@@ -68,7 +72,7 @@ def render(fc, pats, regions, ind, raw, failed, run_utc, frames=None, sp=None):
 
     # ------------------------------------------------------------ chart data
     chart = {
-        "days": [f"{d:%a %d}" for d in days],
+        "days": [fd(d, "%a %d") for d in days],
         "points": [{"name": p["meta"]["name"], "elev": p["meta"]["elev"],
                     "d": [None if not s else [round(s["p10"], 1), round(s["p25"], 1), round(s["p50"], 1),
                                              round(s["p75"], 1), round(s["p90"], 1)]
@@ -81,18 +85,18 @@ def render(fc, pats, regions, ind, raw, failed, run_utc, frames=None, sp=None):
 
     # ------------------------------------------------------------ sections
     chart_html = f"""<div class=chartbox>
-   <div class=chartbar><span>Daily new snow, cm. Bar: median; line: 10–90 % range; colour: weather pattern.</span>
-    <select id=pt aria-label="Forecast point">{''.join(f'<option value={i}{" selected" if i == chart["summit"] else ""}>{e(p["meta"]["name"])} {p["meta"]["elev"]} m</option>' for i, p in enumerate(pts.values()))}</select></div>
-   <svg id=chart role=img aria-label="Daily new snow forecast"></svg>
+   <div class=chartbar><span>{_("Daily new snow, cm. Bar: median; line: 10–90 % range; colour: weather pattern.")}</span>
+    <select id=pt aria-label="{_("Forecast point")}">{''.join(f'<option value={i}{" selected" if i == chart["summit"] else ""}>{e(p["meta"]["name"])} {p["meta"]["elev"]} m</option>' for i, p in enumerate(pts.values()))}</select></div>
+   <svg id=chart role=img aria-label="{_("Daily new snow forecast")}"></svg>
   </div>"""
-    rules = "".join(f"<tr><td>{snowreport.gl(x)}</td><td>{snowreport.gl(y)}</td><td><span class='rk {k}'>{snowreport.gl(c)}</span></td></tr>"
+    rules = "".join(f"<tr><td>{snowreport.gl(_(x))}</td><td>{snowreport.gl(_(y))}</td><td><span class='rk {k}'>{snowreport.gl(_(c))}</span></td></tr>"
                     for x, y, k, c in snowreport.RULES)
-    rules_html = f"""<section id=rules><h2>Start here</h2>
- <p>This site combines weather forecasts, the SLF avalanche bulletin and snow station data for Davos Klosters.
- <b>Today</b> sums everything up; each card leads to a page with the details. Tap <b>i</b> or <b>How to read this</b>
- for explanations, and any underlined word for its meaning.</p>
- <h3 class=sp-h>How weak and strong layers form</h3>
- <div class=scroll><table class=rules><thead><tr><th>Weather</th><th>What forms</th><th>Effect</th></tr></thead><tbody>{rules}</tbody></table></div></section>"""
+    rules_html = f"""<section id=rules><h2>{_("Start here")}</h2>
+ <p>{_("This site combines weather forecasts, the SLF avalanche bulletin and snow station data for Davos Klosters. "
+       "<b>Today</b> sums everything up; each card leads to a page with the details. Tap the <b>i</b> icon or "
+       "<b>How to read this</b> for explanations, and any underlined word for its meaning.")}</p>
+ <h3 class=sp-h>{_("How weak and strong layers form")}</h3>
+ <div class=scroll><table class=rules><thead><tr><th>{_("Weather")}</th><th>{_("What forms")}</th><th>{_("Effect")}</th></tr></thead><tbody>{rules}</tbody></table></div></section>"""
     sec = {
         "chart": chart_html,
         "avalanche": bulletin_section(regions),
@@ -115,10 +119,15 @@ def render(fc, pats, regions, ind, raw, failed, run_utc, frames=None, sp=None):
 <script id=data type="application/json">{json.dumps(chart).replace("</", "<\\/")}</script>
 <script id=frames type="application/json">{json.dumps(frames or []).replace("</", "<\\/")}</script>
 """
-    patc = json.dumps({k: [v["label"], v["color"]] for k, v in PATTERNS.items()})
-    page = PAGE.replace("%BODY%", body).replace("%PATCOLORS%", patc)
+    patc = json.dumps({k: [_(v["label"]), v["color"]] for k, v in PATTERNS.items()})
+    js_text = json.dumps({"now": _("(now)"), "in_h": _("(in {n} h)"), "in_d": _("(in {n} days)"),
+                          "play": _("Play"), "pause": _("Pause"),
+                          "map_alt": _("Forecast weather map of Europe, {label}")})
+    page = (PAGE.replace("%BODY%", body).replace("%PATCOLORS%", patc).replace("%JSTEXT%", js_text)
+            .replace("%LANG%", i18n.LANG).replace("%TITLE%", e(_("Davos Klosters snow outlook"))))
     page = page.replace("</style>", snowreport.CSS + safer.CSS + layout.CSS + "</style>", 1)
-    return page.replace("</body>", "<script>" + snowreport.JS + "</script><script>" + layout.JS + "</script>\n</body>")
+    js = snowreport.JS + "</script><script>" + layout.JS.replace("%GLINK%", e(_("All terms in the glossary →")))
+    return page.replace("</body>", "<script>" + js + "</script>\n</body>")
 
 
 # ---------------------------------------------------------------- bulletin
@@ -133,14 +142,19 @@ def rose(aspects, color):
         x1, y1 = 20 + 18 * math.cos(math.radians(a1)), 20 + 18 * math.sin(math.radians(a1))
         fill = color if a in aspects else "var(--rose)"
         segs.append(f"<path d='M20 20L{x0:.1f} {y0:.1f}A18 18 0 0 1 {x1:.1f} {y1:.1f}Z' fill='{fill}' stroke='var(--bg)' stroke-width=1.2 />")
-    return f"<svg class=rose viewBox='0 0 40 40' aria-label='Aspects: {e(', '.join(aspects))}'>{''.join(segs)}<text x=20 y=7 text-anchor=middle>N</text></svg>"
+    return f"<svg class=rose viewBox='0 0 40 40' aria-label='{e(_("Aspects: {list}", list=i18n.aspects(aspects)))}'>{''.join(segs)}<text x=20 y=7 text-anchor=middle>N</text></svg>"
+
+
+def slf_url():
+    return ("https://www.slf.ch/de/lawinenbulletin-und-schneesituation/" if i18n.LANG == "de"
+            else "https://www.slf.ch/en/avalanche-bulletin-and-snow-situation/")
 
 
 def bulletin_section(regions):
     if not regions:
-        return ("<section id=avalanche><h2>Avalanche bulletin unavailable</h2><p>The SLF bulletin "
-                "could not be fetched. Check it at <a href='https://www.slf.ch/en/avalanche-bulletin-and-snow-situation/'>slf.ch</a> "
-                "or in the White Risk app before going off-piste.</p></section>")
+        return (f"<section id=avalanche><h2>{_('Avalanche bulletin unavailable')}</h2><p>"
+                + _("The SLF bulletin could not be fetched. Check it at <a href='{url}'>slf.ch</a> "
+                    "or in the White Risk app before going off-piste.", url=slf_url()) + "</p></section>")
     groups = {}
     for rid, r in regions.items():
         b = r["bulletin"]
@@ -154,32 +168,31 @@ def bulletin_section(regions):
         sub = next((r["sub"] for r in b["ratings"] if r["level"] == lv), "")
         probs = []
         for p in b["problems"]:
-            elev = ("above " + p["lower"] + " m" if p["lower"] and not p["upper"] else
-                    "below " + p["upper"] + " m" if p["upper"] and not p["lower"] else
-                    f"{p['lower']}–{p['upper']} m" if p["lower"] else "all elevations")
+            elev = (_("above {m} m", m=p["lower"]) if p["lower"] and not p["upper"] else
+                    _("below {m} m", m=p["upper"]) if p["upper"] and not p["lower"] else
+                    f"{p['lower']}–{p['upper']} m" if p["lower"] else _("all elevations"))
             probs.append(f"<div class=prob>{rose(p['aspects'], av.LEVEL_COLORS.get(p['level'] or lv, '#888'))}"
-                         f"<div><b>{e(p['type'])}</b><span>{e(elev)}; {e(', '.join(p['aspects']) or '–')}</span></div></div>")
+                         f"<div><b>{e(p['type'])}</b><span>{e(elev)}; {e(i18n.aspects(p['aspects']) or '–')}</span></div></div>")
         comment = next((p["comment"] for p in b["problems"] if p["comment"]), "")
-        valid = f"{b['start'].astimezone(TZ):%a %H:%M} – {b['end'].astimezone(TZ):%a %H:%M}"
+        valid = f"{fd(b['start'].astimezone(TZ), '%a %H:%M')} – {fd(b['end'].astimezone(TZ), '%a %H:%M')}"
         cards.append(f"""
 <article class=bull>
- <div class=lvlbox style='--lv:{av.LEVEL_COLORS.get(lv, '#ccc')}'><b>{lv}{e(sub)}</b><span>{e(av.LEVEL_NAMES.get(lv, '?'))}</span></div>
+ <div class=lvlbox style='--lv:{av.LEVEL_COLORS.get(lv, '#ccc')}'><b>{lv}{e(sub)}</b><span>{e(_(av.LEVEL_NAMES.get(lv, '?')))}</span></div>
  <div class=bmain>
   <h3>{e(', '.join(g['names']))}</h3>
-  <p class=meta>Valid {e(valid)}{'. Next update ' + e(datetime.fromisoformat(b['next_update'].replace('Z', '+00:00')).astimezone(TZ).strftime('%a %H:%M')) if b.get('next_update') else ''}</p>
+  <p class=meta>{e(_("Valid {span}", span=valid))}{'. ' + e(_("Next update {when}", when=fd(datetime.fromisoformat(b['next_update'].replace('Z', '+00:00')).astimezone(TZ), '%a %H:%M'))) if b.get('next_update') else ''}</p>
   <div class=probs>{''.join(probs)}</div>
   {f"<p>{e(comment).replace(chr(10), '<br>')}</p>" if comment else ''}
-  {f"<details><summary>Snowpack and tendency</summary><p>{e(b['snowpack']).replace(chr(10), '<br>')}</p><p><b>Tendency:</b> {e(b['tendency'])}</p></details>" if b['snowpack'] or b['tendency'] else ''}
-  {f"<details><summary>SLF weather review and forecast</summary><p>{e(b['weather_review']).replace(chr(10), '<br>')}</p><p>{e(b['weather_forecast']).replace(chr(10), '<br>')}</p></details>" if b['weather_review'] or b['weather_forecast'] else ''}
+  {f"<details><summary>{_('Snowpack and tendency')}</summary><p>{e(b['snowpack']).replace(chr(10), '<br>')}</p><p><b>{_('Tendency:')}</b> {e(b['tendency'])}</p></details>" if b['snowpack'] or b['tendency'] else ''}
+  {f"<details><summary>{_('SLF weather review and forecast')}</summary><p>{e(b['weather_review']).replace(chr(10), '<br>')}</p><p>{e(b['weather_forecast']).replace(chr(10), '<br>')}</p></details>" if b['weather_review'] or b['weather_forecast'] else ''}
  </div>
 </article>""")
     return f"""
 <section id=avalanche>
- <h2>Official avalanche bulletin (SLF)</h2>
- <p class=lead>This is the bulletin from the WSL Institute for Snow and Avalanche Research SLF,
- the same one the White Risk app shows. It is the authority for any off-piste decision.
- Full bulletin and maps: <a href="https://www.slf.ch/en/avalanche-bulletin-and-snow-situation/">slf.ch</a>
- and <a href="https://www.whiterisk.ch">whiterisk.ch</a></p>
+ <h2>{_("Official avalanche bulletin (SLF)")}</h2>
+ <p class=lead>{_("This is the bulletin from the WSL Institute for Snow and Avalanche Research SLF, "
+   "the same one the White Risk app shows. It is the authority for any off-piste decision. "
+   "Full bulletin and maps: <a href='{url}'>slf.ch</a> and <a href='https://www.whiterisk.ch'>whiterisk.ch</a>", url=slf_url())}</p>
  {''.join(cards)}
 </section>"""
 
@@ -187,22 +200,22 @@ def bulletin_section(regions):
 def indicator_section(ind, days):
     rows = []
     for d, i in enumerate(ind):
-        flags = "".join(f"<li class={k}>{e(t)}</li>" for k, t in i["flags"]) or "<li>No notable weather loading</li>"
+        flags = "".join(f"<li class={k}>{e(t)}</li>" for k, t in i["flags"]) or f"<li>{_('No notable weather loading')}</li>"
         hn3 = i["hn3"]
         rows.append(f"""
-<tr><td data-l=Day><b>{days[d]:%a %d %b}</b> <span class='pill {i['level']}'>{i['level']}</span></td>
-<td data-l="3-day new snow">{fmt_cm(hn3['p50'] if hn3 else None)} cm <small>({rng(hn3)})</small></td>
-<td data-l="Critical amount">{i['crit']} cm{'<br><small>' + e(', '.join(i['unfav'])) + '</small>' if i['unfav'] else ''}</td>
-<td data-l="Warning signs"><ul>{flags}</ul></td></tr>""")
+<tr><td data-l="{_('Day')}"><b>{fd(days[d], '%a %d %b')}</b> <span class='pill {i['level']}'>{_(i['level'])}</span></td>
+<td data-l="{_('3-day new snow')}">{fmt_cm(hn3['p50'] if hn3 else None)} cm <small>({rng(hn3)})</small></td>
+<td data-l="{_('Critical amount')}">{i['crit']} cm{'<br><small>' + e(', '.join(i['unfav'])) + '</small>' if i['unfav'] else ''}</td>
+<td data-l="{_('Warning signs')}"><ul>{flags}</ul></td></tr>""")
     return f"""
 <section id=indicators>
- <h2>What the coming weather does to the snowpack</h2>
- <p class=lead>Computed from the forecast at Weissfluhjoch, 2660 m. These are <b>weather warning signs</b>, not avalanche
- danger levels: they flag the classic triggers the SLF watches for (critical new-snow amount, wind drift, warming, rain on snow).
- The critical amount follows the Swiss rule of thumb: about 30–50 cm with favourable conditions, 20–30 cm mixed,
- 10–20 cm when strong wind, cold or a weak old snowpack make it worse.</p>
+ <h2>{_("What the coming weather does to the snowpack")}</h2>
+ <p class=lead>{_("Computed from the forecast at Weissfluhjoch, 2660 m. These are <b>weather warning signs</b>, not avalanche "
+   "danger levels: they flag the classic triggers the SLF watches for (critical new-snow amount, wind drift, warming, rain on snow). "
+   "The critical amount follows the Swiss rule of thumb: about 30–50 cm with favourable conditions, 20–30 cm mixed, "
+   "10–20 cm when strong wind, cold or a weak old snowpack make it worse.")}</p>
  <table class="ind stack">
- <thead><tr><th>Day and loading</th><th>3-day new snow</th><th>Critical amount</th><th>Warning signs</th></tr></thead>
+ <thead><tr><th>{_("Day and loading")}</th><th>{_("3-day new snow")}</th><th>{_("Critical amount")}</th><th>{_("Warning signs")}</th></tr></thead>
  <tbody>{''.join(rows)}</tbody></table>
 </section>"""
 
@@ -235,36 +248,37 @@ GUIDE = [
 
 def maps_section(frames):
     if not frames:
-        return ("<section id=maps><h2>Weather maps</h2><p class=lead>The maps could not be created in this run; "
-                "they will be back with the next update.</p></section>")
-    key = "".join(f"<li><i class='{c}'></i><span>{e(t)}</span></li>" for c, t in MAP_KEY)
-    guide = "".join(f"<div class=pexp><i style='background:{PATTERNS[k]['color']}'></i><div><b>{e(PATTERNS[k]['label'])}</b>"
-                    f"<p>{e(t)}</p></div></div>" for k, t in GUIDE)
+        return (f"<section id=maps><h2>{_('Weather maps')}</h2><p class=lead>"
+                + _("The maps could not be created in this run; they will be back with the next update.") + "</p></section>")
+    key = "".join(f"<li><i class='{c}'></i><span>{e(_(t))}</span></li>" for c, t in MAP_KEY)
+    guide = "".join(f"<div class=pexp><i style='background:{PATTERNS[k]['color']}'></i><div><b>{e(_(PATTERNS[k]['label']))}</b>"
+                    f"<p>{e(_(t))}</p></div></div>" for k, t in GUIDE)
     return f"""
 <section id=maps>
- <h2>Weather maps: the next 7 days</h2>
- <p class=lead>The ECMWF ensemble average, every 12 hours. Step through the maps and watch the troughs, highs and lows
- move in. The text under each map explains what it means for Davos. Use the slider, the buttons or the ← → keys.</p>
+ <h2>{_("Weather maps: the next 7 days")}</h2>
+ <p class=lead>{_("The ECMWF ensemble average, every 12 hours. Step through the maps and watch the troughs, highs and lows "
+   "move in. The text under each map explains what it means for Davos. Use the slider, the buttons or the ← → keys.")}</p>
  <div class=viewer id=viewer>
   <div class=vbar>
-   <button id=prev aria-label="Previous map">‹</button>
-   <input id=slider type=range min=0 max={len(frames) - 1} value=0 aria-label="Map time">
-   <button id=next aria-label="Next map">›</button>
-   <button id=play aria-label="Play">Play</button>
+   <button id=prev aria-label="{_("Previous map")}">‹</button>
+   <input id=slider type=range min=0 max={len(frames) - 1} value=0 aria-label="{_("Map time")}">
+   <button id=next aria-label="{_("Next map")}">›</button>
+   <button id=play aria-label="{_("Play")}">{_("Play")}</button>
   </div>
   <p class=vtime><b id=vlabel></b> <span id=vlead></span> <span id=vpat class=vpat></span></p>
-  <div class=mapwrap><a id=maplink href="#maps" title="Open full size"><img id=mapimg alt="Forecast weather map of Europe" width=1056 height=1012></a></div>
-  <p class=small>Tap or click the map to open it full size.</p>
+  <div class=mapwrap><a id=maplink href="#maps" title="{_("Open full size")}"><img id=mapimg alt="{_("Forecast weather map of Europe")}" width=1056 height=1012></a></div>
+  <p class=small>{_("Tap or click the map to open it full size.")}</p>
   <ul id=vtext class=vtext></ul>
  </div>
  <div class=mapinfo>
-  <div><h3>How to read the map</h3><ul class=key>{key}</ul></div>
-  <div><h3>Live radar: what is falling right now</h3>
-   <p>Radar shows current precipitation and the last few hours, not the coming days. For Switzerland the best source is
-   MeteoSwiss: open <a href="https://www.meteoswiss.admin.ch">meteoswiss.admin.ch</a> (or the MeteoSwiss app) and choose the
-   precipitation radar on the map. Use it on the day itself to see when a front reaches Davos.</p></div>
+  <div><h3>{_("How to read the map")}</h3><ul class=key>{key}</ul></div>
+  <div><h3>{_("Live radar: what is falling right now")}</h3>
+   <p>{_("Radar shows current precipitation and the last few hours, not the coming days. For Switzerland the best source is "
+   "MeteoSwiss: open <a href='{url}'>meteoswiss.admin.ch</a> (or the MeteoSwiss app) and choose the "
+   "precipitation radar on the map. Use it on the day itself to see when a front reaches Davos.",
+   url="https://www.meteoschweiz.admin.ch" if i18n.LANG == "de" else "https://www.meteoswiss.admin.ch")}</p></div>
  </div>
- <h3 class=gh>What each weather pattern looks like on the map</h3>
+ <h3 class=gh>{_("What each weather pattern looks like on the map")}</h3>
  <div class=pexps>{guide}</div>
 </section>"""
 
@@ -279,7 +293,7 @@ def shade(cm):
 
 
 def elevation_section(pts, days):
-    head = "".join(f"<th>{d:%a}<br>{d:%d}</th>" for d in days)
+    head = "".join(f"<th>{fd(d, '%a')}<br>{fd(d, '%d')}</th>" for d in days)
     rows = []
     for p in sorted(pts.values(), key=lambda p: -p["meta"]["elev"]):
         cells = []
@@ -299,11 +313,11 @@ def elevation_section(pts, days):
                     + "</tr>")
     return f"""
 <section id=elevation>
- <h2>New snow by elevation and day</h2>
- <p class=lead>Big number: median new snow in cm (unsettled, as measured on a snow board).
- Small number: chance of at least 10 cm that day. Darker means more snow.</p>
+ <h2>{_("New snow by elevation and day")}</h2>
+ <p class=lead>{_("Big number: median new snow in cm (unsettled, as measured on a snow board). "
+   "Small number: chance of at least 10 cm that day. Darker means more snow.")}</p>
  <div class=scroll><table class=grid><thead><tr><th></th>{head}</tr></thead><tbody>{''.join(rows)}</tbody></table></div>
- <div class=scroll><table class=wins><thead><tr><th>Point</th><th>Today + 2 days</th><th>Next 7 days</th><th>≥10 cm in 3 days</th><th>≥30 cm</th><th>≥50 cm</th></tr></thead>
+ <div class=scroll><table class=wins><thead><tr><th>{_("Point")}</th><th>{_("Today + 2 days")}</th><th>{_("Next 7 days")}</th><th>{_("≥10 cm in 3 days")}</th><th>≥30 cm</th><th>≥50 cm</th></tr></thead>
  <tbody>{''.join(wins)}</tbody></table></div>
 </section>"""
 
@@ -313,21 +327,21 @@ def pattern_section(pats, days):
     for d, p in enumerate(pats):
         if not p:
             continue
-        segs = "".join(f"<i style='width:{v * 100:.1f}%;background:{PATTERNS[k]['color']}' title='{e(PATTERNS[k]['label'])} {v:.0%}'></i>"
+        segs = "".join(f"<i style='width:{v * 100:.1f}%;background:{PATTERNS[k]['color']}' title='{e(_(PATTERNS[k]['label']))} {v:.0%}'></i>"
                        for k, v in p["shares"].items())
         if p["dominant"] not in seen:
             seen.append(p["dominant"])
-        rows.append(f"<div class=prow><span class=pd>{days[d]:%a %d}</span><span class=pbar>{segs}</span>"
-                    f"<span class=pl><b>{e(PATTERNS[p['dominant']]['label'])}</b> {p['confidence']:.0%}, "
-                    f"{e(av.compass(p['wind_dir']))} {p['wind_avg_p50']:.0f} km/h</span></div>")
-    expl = "".join(f"<div class=pexp><i style='background:{PATTERNS[k]['color']}'></i><div><b>{e(PATTERNS[k]['label'])}</b>"
-                   f"<p>{e(PATTERNS[k]['meaning'])}</p></div></div>" for k in seen)
+        rows.append(f"<div class=prow><span class=pd>{fd(days[d], '%a %d')}</span><span class=pbar>{segs}</span>"
+                    f"<span class=pl><b>{e(_(PATTERNS[p['dominant']]['label']))}</b> {p['confidence']:.0%}, "
+                    f"{e(i18n.aspect(av.compass(p['wind_dir'])))} {p['wind_avg_p50']:.0f} km/h</span></div>")
+    expl = "".join(f"<div class=pexp><i style='background:{PATTERNS[k]['color']}'></i><div><b>{e(_(PATTERNS[k]['label']))}</b>"
+                   f"<p>{e(_(PATTERNS[k]['meaning']))}</p></div></div>" for k in seen)
     return f"""
 <section id=patterns>
- <h2>Large-scale weather pattern</h2>
- <p class=lead>Each ECMWF ensemble member (102 in total, IFS and AIFS) is classified by its 700 hPa flow (about 3000 m)
- and 500 hPa height over Davos. The bar shows how the members split; agreement above ~70 % is a confident signal.
- Wind is the ensemble-median daily mean at ridge level.</p>
+ <h2>{_("Large-scale weather pattern")}</h2>
+ <p class=lead>{_("Each ECMWF ensemble member (102 in total, IFS and AIFS) is classified by its 700 hPa flow (about 3000 m) "
+   "and 500 hPa height over Davos. The bar shows how the members split; agreement above ~70 % is a confident signal. "
+   "Wind is the ensemble-median daily mean at ridge level.")}</p>
  <div class=prows>{''.join(rows)}</div>
  <div class=pexps>{expl}</div>
 </section>"""
@@ -348,14 +362,14 @@ def snowline_section(sl, pts, days):
         if not s:
             continue
         l, m, h = (min(max(x, 0), top) / top * 100 for x in (s["p25"], s["p50"], s["p75"]))
-        rows.append(f"<div class=srow><span class=pd>{days[d]:%a %d}</span><span class=strack>"
+        rows.append(f"<div class=srow><span class=pd>{fd(days[d], '%a %d')}</span><span class=strack>"
                     f"<i class=sband style='left:{l:.1f}%;width:{max(h - l, 0.8):.1f}%'></i>"
                     f"<i class=smed style='left:{m:.1f}%'></i></span><span class=sv>{s['p50']:.0f} m</span></div>")
     return f"""
 <section id=snowline>
- <h2>Snow line</h2>
- <p class=lead>Estimated height where precipitation turns from rain to snow (where the median temperature is +1 °C),
- during the hours with precipitation. Shaded: middle 50 % of models and hours. Scale 0–{top} m.</p>
+ <h2>{_("Snow line")}</h2>
+ <p class=lead>{_("Estimated height where precipitation turns from rain to snow (where the median temperature is +1 °C), "
+   "during the hours with precipitation. Shaded: middle 50 % of models and hours. Scale 0–{top} m.", top=top)}</p>
  <div class=srows><div class=srow><span class=pd></span><span class='strack axis'>{marks}</span><span class=sv></span></div>{''.join(rows)}</div>
 </section>"""
 
@@ -363,7 +377,7 @@ def snowline_section(sl, pts, days):
 def model_section(summit, days, raw):
     names = {m["id"]: m["name"] for m in config.MODELS}
     n = min(10, len(days))
-    head = "".join(f"<th>{d:%a %d}</th>" for d in days[:n])
+    head = "".join(f"<th>{fd(d, '%a %d')}</th>" for d in days[:n])
     rows = []
     for m, meds in summit["model_medians"].items():
         if not any(x is not None for x in meds[:n]):
@@ -373,49 +387,49 @@ def model_section(summit, days, raw):
             members = sum(1 for k in raw[m][0]["hourly"] if k.startswith("precipitation"))
         except Exception:
             pass
-        rows.append(f"<tr><th class=rowh>{e(names.get(m, m))}<small>{members or '?'} members</small></th>"
+        rows.append(f"<tr><th class=rowh>{e(names.get(m, m))}<small>{_('{n} members', n=members or '?')}</small></th>"
                     + "".join(f"<td>{fmt_cm(x)}</td>" for x in meds[:n]) + "</tr>")
     blend = "".join(f"<td><b>{fmt_cm(s['p50'] if s else None)}</b></td>" for s in summit["daily"][:n])
     return f"""
 <section id=models>
- <h2>Model agreement at {e(summit['meta']['name'])}</h2>
- <p class=lead>Median daily new snow (cm) from each ensemble. The short-range MeteoSwiss models resolve the Alps best
- and get the most weight while they run; the global ensembles carry the outlook beyond day 5.</p>
- <div class=scroll><table class=models><thead><tr><th>Model</th>{head}</tr></thead>
- <tbody>{''.join(rows)}<tr class=blend><th class=rowh>Weighted blend</th>{blend}</tr></tbody></table></div>
+ <h2>{_("Model agreement at {name}", name=e(summit['meta']['name']))}</h2>
+ <p class=lead>{_("Median daily new snow (cm) from each ensemble. The short-range MeteoSwiss models resolve the Alps best "
+   "and get the most weight while they run; the global ensembles carry the outlook beyond day 5.")}</p>
+ <div class=scroll><table class=models><thead><tr><th>{_("Model")}</th>{head}</tr></thead>
+ <tbody>{''.join(rows)}<tr class=blend><th class=rowh>{_("Weighted blend")}</th>{blend}</tr></tbody></table></div>
 </section>"""
 
 
 def method_section(failed, run_utc):
     fail = ""
     if failed:
-        fail = "<p class=warn>Missing this run: " + e("; ".join(n for n, _ in failed)) + "</p>"
+        fail = "<p class=warn>" + e(_("Missing this run: {list}", list="; ".join(n for n, _x in failed))) + "</p>"
     return f"""
 <section id=method>
- <h2>How this works</h2>
+ <h2>{_("How this works")}</h2>
  {fail}
  <ol>
-  <li><b>Ensembles.</b> Hourly precipitation and temperature for every member of six ensembles
-  (MeteoSwiss ICON-CH1 and CH2, DWD ICON, ECMWF IFS and AIFS, NOAA GEFS) via Open-Meteo, with temperatures corrected to
-  each point's real elevation.</li>
-  <li><b>Rain or snow.</b> All snow at or below 0 °C, all rain at +2 °C or above, mixed in between.</li>
-  <li><b>Depth.</b> Water turned into snow depth with a temperature-dependent density (Hedström &amp; Pomeroy):
-  about 1 mm → 0.8 cm near 0 °C, 1 mm → 1.4 cm at −10 °C.</li>
-  <li><b>Blend.</b> Each model gets a weight, shared across its members; the probabilities come from the pooled members.
-  Multi-day totals only use models that cover the whole period, so they can differ from the sum of the daily medians.
-  Today counts from midnight, including hours already past.</li>
-  <li><b>Archive.</b> Every run and every SLF bulletin is stored, including the new snow SLF measured, so the forecasts can later be checked and
-  corrected for this valley.</li>
+  <li>{_("<b>Ensembles.</b> Hourly precipitation and temperature for every member of six ensembles "
+  "(MeteoSwiss ICON-CH1 and CH2, DWD ICON, ECMWF IFS and AIFS, NOAA GEFS) via Open-Meteo, with temperatures corrected to "
+  "each point's real elevation.")}</li>
+  <li>{_("<b>Rain or snow.</b> All snow at or below 0 °C, all rain at +2 °C or above, mixed in between.")}</li>
+  <li>{_("<b>Depth.</b> Water turned into snow depth with a temperature-dependent density (Hedström &amp; Pomeroy): "
+  "about 1 mm → 0.8 cm near 0 °C, 1 mm → 1.4 cm at −10 °C.")}</li>
+  <li>{_("<b>Blend.</b> Each model gets a weight, shared across its members; the probabilities come from the pooled members. "
+  "Multi-day totals only use models that cover the whole period, so they can differ from the sum of the daily medians. "
+  "Today counts from midnight, including hours already past.")}</li>
+  <li>{_("<b>Archive.</b> Every run and every SLF bulletin is stored, including the new snow SLF measured, so the forecasts "
+  "can later be checked and corrected for this valley.")}</li>
  </ol>
- <p class=small>Run {e(run_utc)}. Forecast data: Open-Meteo (CC BY 4.0), from MeteoSwiss, DWD, ECMWF and NOAA.
- Avalanche bulletin: WSL Institute for Snow and Avalanche Research SLF. This page is a personal forecasting tool, not an official
- product: for avalanche decisions, follow the SLF bulletin and local conditions.</p>
+ <p class=small>{_("Run {run}. Forecast data: Open-Meteo (CC BY 4.0), from MeteoSwiss, DWD, ECMWF and NOAA. "
+ "Avalanche bulletin: WSL Institute for Snow and Avalanche Research SLF. This page is a personal forecasting tool, not an official "
+ "product: for avalanche decisions, follow the SLF bulletin and local conditions.", run=e(run_utc))}</p>
 </section>"""
 
 
 PAGE = r"""<!DOCTYPE html>
-<html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
-<title>Davos Klosters snow outlook</title>
+<html lang=%LANG%><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>%TITLE%</title>
 <meta name="claude:search" content="A snow and avalanche outlook dashboard for an alpine ski region. It shows daily new-snow forecasts by elevation from several weather-model ensembles, the large-scale weather pattern, snow line, model agreement, and the official avalanche bulletin with danger levels and problem aspects. Similar to a powder forecast or snow report.">
 <link rel=preconnect href=https://fonts.googleapis.com><link rel=preconnect href=https://fonts.gstatic.com crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;600&display=swap" rel=stylesheet>
@@ -521,7 +535,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--snow);outline-o
 %BODY%
 <script>
 {
-const D=JSON.parse(document.getElementById('data').textContent);
+const D=JSON.parse(document.getElementById('data').textContent),TX=%JSTEXT%;
 const svg=document.getElementById('chart'),sel=document.getElementById('pt');
 const NS='http://www.w3.org/2000/svg';
 function el(n,a,t){const x=document.createElementNS(NS,n);for(const k in a)x.setAttribute(k,a[k]);if(t!=null)x.textContent=t;svg.appendChild(x);return x}
@@ -555,19 +569,19 @@ if(F.length){
   F.forEach(f=>{const i=new Image();i.src=f.src});
   function show(i){
     cur=Math.max(0,Math.min(F.length-1,i));const f=F[cur];sl.value=cur;img.src=f.src;document.getElementById('maplink').href=f.src;
-    img.alt='Forecast weather map of Europe, '+f.label;
+    img.alt=TX.map_alt.replace('{label}',f.label);
     document.getElementById('vlabel').textContent=f.label;
-    document.getElementById('vlead').textContent=f.lead<=0?'(now)':'(in '+(f.lead<48?f.lead+' h':Math.round(f.lead/24)+' days')+')';
+    document.getElementById('vlead').textContent=f.lead<=0?TX.now:(f.lead<48?TX.in_h.replace('{n}',f.lead):TX.in_d.replace('{n}',Math.round(f.lead/24)));
     const vp=document.getElementById('vpat');
     if(f.pattern&&PC[f.pattern]){vp.textContent=PC[f.pattern][0];vp.style.background=PC[f.pattern][1];vp.hidden=false}else vp.hidden=true;
     const ul=document.getElementById('vtext');ul.textContent='';
     f.text.forEach(t=>{const li=document.createElement('li');li.textContent=t;if(t.startsWith('→'))li.className='res';ul.appendChild(li)});
   }
-  function stop(){clearInterval(timer);timer=null;pl.textContent='Play'}
+  function stop(){clearInterval(timer);timer=null;pl.textContent=TX.play}
   document.getElementById('prev').addEventListener('click',()=>{stop();show(cur-1)});
   document.getElementById('next').addEventListener('click',()=>{stop();show(cur+1)});
   sl.addEventListener('input',()=>{stop();show(+sl.value)});
-  pl.addEventListener('click',()=>{if(timer){stop();return}if(cur>=F.length-1)show(0);pl.textContent='Pause';timer=setInterval(()=>{if(cur>=F.length-1)stop();else show(cur+1)},1400)});
+  pl.addEventListener('click',()=>{if(timer){stop();return}if(cur>=F.length-1)show(0);pl.textContent=TX.pause;timer=setInterval(()=>{if(cur>=F.length-1)stop();else show(cur+1)},1400)});
   document.addEventListener('keydown',ev=>{if(ev.target.closest&&ev.target.closest('select,input:not([type=range])'))return;
     if(ev.key==='ArrowRight'){ev.preventDefault();stop();show(cur+1)}else if(ev.key==='ArrowLeft'){ev.preventDefault();stop();show(cur-1)}});
   show(0);

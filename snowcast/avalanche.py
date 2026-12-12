@@ -12,6 +12,7 @@ from datetime import datetime, timezone
 import numpy as np
 
 from . import config
+from .i18n import _, aspect, aspects
 
 LEVELS = {"low": 1, "moderate": 2, "considerable": 3, "high": 4, "very_high": 5}
 LEVEL_NAMES = {1: "Low", 2: "Moderate", 3: "Considerable", 4: "High", 5: "Very high"}
@@ -63,7 +64,7 @@ def parse_bulletin(data):
         for p in b.get("avalancheProblems", []):
             el = p.get("elevation", {})
             problems.append({
-                "type": PROBLEMS.get(p.get("problemType"), p.get("problemType", "")),
+                "type": _(PROBLEMS.get(p.get("problemType"), p.get("problemType", ""))),
                 "raw_type": p.get("problemType"),
                 "aspects": p.get("aspects", []),
                 "lower": el.get("lowerBound"),
@@ -97,7 +98,7 @@ def parse_bulletin(data):
     out = {}
     for rid, bs in regions.items():
         bs.sort(key=lambda x: (not x["current"], x["start"]))
-        out[rid] = {"name": config.SLF_REGIONS[rid], "bulletin": bs[0], "others": bs[1:]}
+        out[rid] = {"name": _(config.SLF_REGIONS[rid]), "bulletin": bs[0], "others": bs[1:]}
     return out
 
 
@@ -151,43 +152,44 @@ def indicators(fc, patterns, bulletin_regions):
 
         unfav = []
         if wind is not None and wind >= 45:
-            unfav.append("strong wind")
+            unfav.append(_("strong wind"))
         if tmin is not None and tmax is not None and (tmin + tmax) / 2 <= -8:
-            unfav.append("cold (slow settling)")
+            unfav.append(_("cold (slow settling)"))
         if weak_layers and d <= 2:
-            unfav.append("weak old snowpack (per SLF)")
+            unfav.append(_("weak old snowpack (per SLF)"))
         crit = {0: 30, 1: 20}.get(len(unfav), 10)
 
         flags, score = [], 0
         if hn3:
             if hn3["p50"] >= crit:
-                flags.append(("critical", f"3-day new snow ~{hn3['p50']:.0f} cm reaches the "
-                              f"critical amount ({crit}+ cm under these conditions)"))
+                flags.append(("critical", _("3-day new snow ~{cm} cm reaches the critical amount "
+                                            "({crit}+ cm under these conditions)", cm=f"{hn3['p50']:.0f}", crit=crit)))
                 score += 2
             elif hn3["p90"] >= crit:
-                flags.append(("watch", f"3-day new snow could reach the critical amount "
-                              f"({crit}+ cm) in wetter scenarios (p90 {hn3['p90']:.0f} cm)"))
+                flags.append(("watch", _("3-day new snow could reach the critical amount ({crit}+ cm) "
+                                         "in wetter scenarios (p90 {cm} cm)", crit=crit, cm=f"{hn3['p90']:.0f}")))
                 score += 1
         recent_snow = hn3["p50"] if hn3 else 0
         if wind is not None and wdir is not None and wind >= 30 and (recent_snow >= 5 or d < 2):
             strong = wind >= 50
             flags.append(("critical" if strong else "watch",
-                          f"{'Strong' if strong else 'Moderate'} {compass(wdir)} wind at ridge level "
-                          f"(~{wind:.0f} km/h average): fresh wind slabs likely on "
-                          f"{', '.join(lee_aspects(wdir))} slopes"))
+                          _("Strong {dir} wind at ridge level (~{kmh} km/h average): fresh wind slabs likely on {lee} slopes"
+                            if strong else
+                            "Moderate {dir} wind at ridge level (~{kmh} km/h average): fresh wind slabs likely on {lee} slopes",
+                            dir=aspect(compass(wdir)), kmh=f"{wind:.0f}", lee=aspects(lee_aspects(wdir)))))
             score += 2 if strong else 1
         if tmax is not None and (tmax > 0 or (tmax_prev is not None and tmax >= -3 and tmax - tmax_prev >= 5)):
             big = recent_snow >= 20
             flags.append(("critical" if big else "watch",
-                          f"Warming at {summit['meta']['elev']} m (max {tmax:+.0f} °C)"
-                          + (": first warm-up after fresh snow, natural releases possible"
-                             if big else ": moist snow, loose wet slides on sunny slopes")))
+                          _("Warming at {elev} m (max {t} °C): first warm-up after fresh snow, natural releases possible"
+                            if big else "Warming at {elev} m (max {t} °C): moist snow, loose wet slides on sunny slopes",
+                            elev=summit['meta']['elev'], t=f"{tmax:+.0f}")))
             score += 2 if big else 1
         if rain is not None and rain >= 3:
             heavy = rain >= 10
             flags.append(("critical" if heavy else "watch",
-                          f"Rain on snow at {village['meta']['elev']} m (~{rain:.0f} mm): "
-                          "wet-snow and glide avalanches below the snow line"))
+                          _("Rain on snow at {elev} m (~{mm} mm): wet-snow and glide avalanches below the snow line",
+                            elev=village['meta']['elev'], mm=f"{rain:.0f}")))
             score += 2 if heavy else 1
 
         level = "low" if score <= 1 else "elevated" if score <= 3 else "high"
