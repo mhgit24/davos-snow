@@ -120,21 +120,38 @@
 "wind_night": 14.935885714285718
 },
 "2026-12-12": {
-"hs": 108.262,
-"partial": true,
+"hs": 107.987,
+"partial": false,
 "rh_night": 100.0,
-"ta_max": -7.473,
+"ta_max": -7.089,
 "ta_min": -12.86,
 "ta_night": -12.292142857142858,
 "td_night": -12.29214285714286,
-"ts0": -0.3508510638297872,
+"ts0": -0.3505416666666667,
 "ts25": -2.8835714285714285,
 "tss_min": -23.82,
 "tss_night": -12.61,
-"wind_dir": 315.40631105193887,
+"wind_dir": 314.9716950126451,
 "wind_max": 39.348,
-"wind_mean": 12.574876595744682,
+"wind_mean": 12.587100000000001,
 "wind_night": 14.80294285714286
+},
+"2026-12-13": {
+"hs": 105.987,
+"partial": true,
+"rh_night": 28.061666666666667,
+"ta_max": -5.307,
+"ta_min": -6.832,
+"ta_night": -6.313583333333334,
+"td_night": -21.856821828574805,
+"ts0": -0.33708333333333335,
+"ts25": -2.8669166666666666,
+"tss_min": -20.73,
+"tss_night": -17.6125,
+"wind_dir": 300.98343980286194,
+"wind_max": 27.8136,
+"wind_mean": 8.955000000000002,
+"wind_night": 8.955000000000002
 }
 },
 "imis_hn": {
@@ -2892,6 +2909,73 @@
 "wind_dir": "NW"
 }
 ]
+},
+"2026-12-13": {
+"level": 3,
+"problems": [
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"SE",
+"S",
+"SW",
+"W",
+"NW"
+],
+"lower": "1800",
+"raw": "new_snow",
+"type": "New snow"
+},
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"SE",
+"S",
+"SW",
+"W",
+"NW"
+],
+"lower": "1800",
+"raw": "persistent_weak_layers",
+"type": "Persistent weak layers"
+}
+],
+"snowpack": "The new and wind-drifted snow from the last few days is gradually stabilising.\nThe weak old snow surface, which was faceted and loose especially on shady slopes, has been overlain by a thick layer. Fractures in these layers are now possible only in isolated cases, especially in places where the snow cover is shallow.\nOn shady slopes above around 2600 m, a layer of coarse-grained, weak old snow lies at the snow base. In isolated cases avalanches can penetrate down into these layers.",
+"snowpack_de": "Der Neu- und Triebschnee der letzten Tage stabilisiert sich allmählich.\nDie schwache Altschneeoberfläche, welche vor allem an Schattenhängen aufbauend umgewandelt und locker war, wurde mächtig überlagert. Brüche sind in diesen Schichten nur noch vereinzelt möglich, vor allem an schneearmen Stellen.\nAn Schattenhängen oberhalb von rund 2600 m liegt an der Basis der Schneedecke eine Schicht aus grobkörnigem, schwachem Altschnee. Vereinzelt können Lawinen bis in diese Schichten durchreissen.",
+"sub": "+",
+"weather": [
+{
+"end": "2026-12-11",
+"hn1500": 22,
+"hn2500": 27,
+"t2000_max": -0.9,
+"t2000_min": -4.9,
+"wind": 53,
+"wind_dir": "NW"
+},
+{
+"end": "2026-12-12",
+"hn1500": 5,
+"hn2500": 7,
+"t2000_max": -5.1,
+"t2000_min": -8.8,
+"wind": 43,
+"wind_dir": "NW"
+},
+{
+"end": "2026-12-13",
+"hn1500": 3,
+"hn2500": 4,
+"t2000_max": -1.7,
+"t2000_min": -6.4,
+"wind": 26,
+"wind_dir": "W"
+}
+]
 }
 },
 "slf_weather": {
@@ -3140,8 +3224,8 @@
 },
 "2026-12-11": {
 "end": "2026-12-11",
-"hn1500": 27,
-"hn2500": 41,
+"hn1500": 22,
+"hn2500": 27,
 "t2000_max": -0.9,
 "t2000_min": -4.9,
 "wind": 53,
@@ -3149,12 +3233,21 @@
 },
 "2026-12-12": {
 "end": "2026-12-12",
-"hn1500": 6,
-"hn2500": 8,
+"hn1500": 5,
+"hn2500": 7,
 "t2000_max": -5.1,
-"t2000_min": -8.9,
+"t2000_min": -8.8,
 "wind": 43,
 "wind_dir": "NW"
+},
+"2026-12-13": {
+"end": "2026-12-13",
+"hn1500": 3,
+"hn2500": 4,
+"t2000_max": -1.7,
+"t2000_min": -6.4,
+"wind": 26,
+"wind_dir": "W"
 }
 }
 }
