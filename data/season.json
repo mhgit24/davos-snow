@@ -154,21 +154,38 @@
 "wind_night": 8.7714
 },
 "2026-12-14": {
-"hs": 100.587,
-"partial": true,
+"hs": 100.562,
+"partial": false,
 "rh_night": 99.47857142857143,
-"ta_max": -4.677,
+"ta_max": -4.031,
 "ta_min": -7.999,
 "ta_night": -7.535357142857143,
 "td_night": -7.603070146151553,
-"ts0": -0.31893617021276593,
+"ts0": -0.31893750000000004,
 "ts25": -3.0652857142857144,
 "tss_min": -9.57,
 "tss_night": -8.518571428571429,
-"wind_dir": 313.20220830224207,
+"wind_dir": 312.9744157628801,
 "wind_max": 39.924,
-"wind_mean": 14.804348936170214,
+"wind_mean": 14.613750000000001,
 "wind_night": 11.802600000000002
+},
+"2026-12-15": {
+"hs": 100.212,
+"partial": true,
+"rh_night": 100.0,
+"ta_max": -2.93,
+"ta_min": -4.046,
+"ta_night": -3.5269999999999997,
+"td_night": -3.5269999999999992,
+"ts0": -0.3165,
+"ts25": -2.9715833333333332,
+"tss_min": -4.233,
+"tss_night": -3.6978333333333335,
+"wind_dir": 309.78331065239047,
+"wind_max": 27.0396,
+"wind_mean": 13.7364,
+"wind_night": 13.7364
 }
 },
 "imis_hn": {
@@ -3062,6 +3079,85 @@
 "wind_dir": "NW"
 }
 ]
+},
+"2026-12-15": {
+"level": 3,
+"problems": [
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"SE",
+"S",
+"SW",
+"W",
+"NW"
+],
+"lower": "2200",
+"raw": "persistent_weak_layers",
+"type": "Persistent weak layers"
+},
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"SE",
+"S",
+"SW",
+"W",
+"NW"
+],
+"lower": "2200",
+"raw": "wind_slab",
+"type": "Wind slab"
+},
+{
+"aspects": [
+"E",
+"SE",
+"S",
+"SW",
+"W"
+],
+"lower": null,
+"raw": "gliding_snow",
+"type": "Gliding snow"
+}
+],
+"snowpack": "The snow depths are average for the time of year. The new and wind-drifted snow from the last few days lies, especially on shady slopes, on a weak, faceted and loose old snowpack. Here fractures remain possible.\nWith the marked warming and incoming radiation, the snow surface on steep sunny slopes will become moist as the day progresses. In addition, gliding avalanche activity will increase again.",
+"snowpack_de": "Die Schneehöhen sind für die Jahreszeit durchschnittlich. Neu- und Triebschnee der letzten Tage liegt vor allem an Schattenhängen auf einer schwachen, aufbauend umgewandelten und lockeren Altschneedecke. Hier sind weiterhin Brüche möglich.\nMit der markanten Erwärmung und der Sonneneinstrahlung wird die Schneeoberfläche an steilen Sonnenhängen im Tagesverlauf feucht. Zudem nimmt die Aktivität von Gleitschneelawinen wieder zu.",
+"sub": "=",
+"weather": [
+{
+"end": "2026-12-13",
+"hn1500": 2,
+"hn2500": 3,
+"t2000_max": -0.5,
+"t2000_min": -6.8,
+"wind": 31,
+"wind_dir": "W"
+},
+{
+"end": "2026-12-14",
+"hn1500": 2,
+"hn2500": 7,
+"t2000_max": -2,
+"t2000_min": -4.1,
+"wind": 40,
+"wind_dir": "NW"
+},
+{
+"end": "2026-12-15",
+"hn1500": 0,
+"hn2500": 4,
+"t2000_max": 6.2,
+"t2000_min": -3.3,
+"wind": 34,
+"wind_dir": "NW"
+}
+]
 }
 },
 "slf_weather": {
@@ -3337,11 +3433,20 @@
 },
 "2026-12-14": {
 "end": "2026-12-14",
-"hn1500": 6,
-"hn2500": 11,
+"hn1500": 2,
+"hn2500": 7,
 "t2000_max": -2,
 "t2000_min": -4.1,
 "wind": 40,
+"wind_dir": "NW"
+},
+"2026-12-15": {
+"end": "2026-12-15",
+"hn1500": 0,
+"hn2500": 4,
+"t2000_max": 6.2,
+"t2000_min": -3.3,
+"wind": 34,
 "wind_dir": "NW"
 }
 }
