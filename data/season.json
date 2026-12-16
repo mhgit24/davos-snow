@@ -171,21 +171,38 @@
 "wind_night": 11.802600000000002
 },
 "2026-12-15": {
-"hs": 98.137,
-"partial": true,
+"hs": 98.112,
+"partial": false,
 "rh_night": 100.0,
 "ta_max": 5.462,
 "ta_min": -4.046,
 "ta_night": -3.387928571428571,
 "td_night": -3.3879285714285707,
-"ts0": -0.31480851063829784,
+"ts0": -0.3146041666666667,
 "ts25": -2.9694285714285718,
 "tss_min": -12.8,
 "tss_night": -3.5225714285714287,
-"wind_dir": 306.0530784334869,
+"wind_dir": 305.8965309881023,
 "wind_max": 27.0396,
-"wind_mean": 5.557557446808511,
+"wind_mean": 5.502225,
 "wind_night": 13.454742857142856
+},
+"2026-12-16": {
+"hs": 97.287,
+"partial": true,
+"rh_night": 64.128,
+"ta_max": 5.088,
+"ta_min": 3.488,
+"ta_night": 4.0053,
+"td_night": -2.170348641060891,
+"ts0": -0.30979999999999996,
+"ts25": -2.7539000000000002,
+"tss_min": -10.86,
+"tss_night": -10.075,
+"wind_dir": 102.57808613069972,
+"wind_max": 16.056,
+"wind_mean": 1.4680800000000003,
+"wind_night": 1.4680800000000003
 }
 },
 "imis_hn": {
@@ -3159,6 +3176,81 @@
 "wind_dir": "NW"
 }
 ]
+},
+"2026-12-16": {
+"level": 3,
+"problems": [
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"SE",
+"W",
+"NW"
+],
+"lower": "2200",
+"raw": "persistent_weak_layers",
+"type": "Persistent weak layers"
+},
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"SE",
+"W",
+"NW"
+],
+"lower": "2200",
+"raw": "wind_slab",
+"type": "Wind slab"
+},
+{
+"aspects": [
+"E",
+"SE",
+"S",
+"SW",
+"W"
+],
+"lower": null,
+"raw": "gliding_snow",
+"type": "Gliding snow"
+}
+],
+"snowpack": "The snow depths are average for the time of year. The new and wind-drifted snow from the last few days lies, especially on shady slopes, on a weak, faceted and loose old snowpack. Here fractures remain possible.\nWith the marked warming and incoming radiation, the snow surface on steep sunny slopes will become moist as the day progresses. In addition, gliding avalanche activity will increase again.",
+"snowpack_de": "Die Schneehöhen sind für die Jahreszeit durchschnittlich. Neu- und Triebschnee der letzten Tage liegt vor allem an Schattenhängen auf einer schwachen, aufbauend umgewandelten und lockeren Altschneedecke. Hier sind weiterhin Brüche möglich.\nMit der markanten Erwärmung wurde die Schneeoberfläche bis in hohe Lagen feucht. In der Nacht auf Mittwoch bildet sich eine brüchige Schmelzharschkruste, die im Tagesverlauf aufweicht. Es sind einzelne Gleitschneelawinen möglich.",
+"sub": "−",
+"weather": [
+{
+"end": "2026-12-14",
+"hn1500": 2,
+"hn2500": 7,
+"t2000_max": -2,
+"t2000_min": -4.1,
+"wind": 40,
+"wind_dir": "NW"
+},
+{
+"end": "2026-12-15",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 7.1,
+"t2000_min": -2.9,
+"wind": 29,
+"wind_dir": "NW"
+},
+{
+"end": "2026-12-16",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 7.2,
+"t2000_min": 5.6,
+"wind": 16,
+"wind_dir": "S"
+}
+]
 }
 },
 "slf_weather": {
@@ -3434,8 +3526,8 @@
 },
 "2026-12-14": {
 "end": "2026-12-14",
-"hn1500": 6,
-"hn2500": 11,
+"hn1500": 2,
+"hn2500": 7,
 "t2000_max": -2,
 "t2000_min": -4.1,
 "wind": 40,
@@ -3444,11 +3536,20 @@
 "2026-12-15": {
 "end": "2026-12-15",
 "hn1500": 0,
-"hn2500": 2,
-"t2000_max": 6.5,
+"hn2500": 0,
+"t2000_max": 7.1,
 "t2000_min": -2.9,
 "wind": 29,
 "wind_dir": "NW"
+},
+"2026-12-16": {
+"end": "2026-12-16",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 7.2,
+"t2000_min": 5.6,
+"wind": 16,
+"wind_dir": "S"
 }
 }
 }
