@@ -188,21 +188,38 @@
 "wind_night": 13.454742857142856
 },
 "2026-12-16": {
-"hs": 95.087,
-"partial": true,
+"hs": 94.637,
+"partial": false,
 "rh_night": 63.49285714285714,
 "ta_max": 5.325,
-"ta_min": 1.152,
+"ta_min": 0.259,
 "ta_night": 3.766714285714286,
 "td_night": -2.5317344056840643,
-"ts0": -0.30752173913043473,
+"ts0": -0.30724999999999997,
 "ts25": -2.744642857142857,
-"tss_min": -14.09,
+"tss_min": -16.42,
 "tss_night": -10.427142857142856,
-"wind_dir": 156.80889204952666,
+"wind_dir": 157.42081571739857,
 "wind_max": 24.858,
-"wind_mean": 3.5153217391304348,
+"wind_mean": 3.4156500000000003,
 "wind_night": 1.3744285714285716
+},
+"2026-12-17": {
+"hs": 94.787,
+"partial": true,
+"rh_night": 55.059000000000005,
+"ta_max": 1.714,
+"ta_min": -0.045,
+"ta_night": 1.2129999999999999,
+"td_night": -6.829750044176194,
+"ts0": -0.3019,
+"ts25": -2.6672000000000002,
+"tss_min": -15.98,
+"tss_night": -11.236,
+"wind_dir": 142.76896813174363,
+"wind_max": 34.704,
+"wind_mean": 9.209520000000001,
+"wind_night": 9.209520000000001
 }
 },
 "imis_hn": {
@@ -3252,6 +3269,66 @@
 "wind_dir": "SW"
 }
 ]
+},
+"2026-12-17": {
+"level": 3,
+"problems": [
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"NW"
+],
+"lower": "2200",
+"raw": "persistent_weak_layers",
+"type": "Persistent weak layers"
+},
+{
+"aspects": [
+"E",
+"SE",
+"S",
+"SW",
+"W"
+],
+"lower": null,
+"raw": "gliding_snow",
+"type": "Gliding snow"
+}
+],
+"snowpack": "In the middle part of the snowpack, especially on west-, north- and east-facing slopes, there is a faceted, soft weak layer.  Avalanche releases by people and stability tests show that this layer is still prone to triggering. Whumpfing sounds and shooting cracks can indicate the weak old snowpack.\nWith the incoming solar radiation and the mild temperatures, the snow surface became moist during the day up to high altitude. Overnight to Thursday, a breakable melt-freeze crust forms as a result.\nGliding avalanches are still to be expected.",
+"snowpack_de": "Im mittleren Teil der Schneedecke befindet sich vor allem an West-, Nord- und Osthängen eine kantig aufgebaute, weiche Schwachschicht.  Lawinenauslösungen durch Personen und Stabilitätstests zeigen, dass diese immer noch störanfällig ist. Wummgeräusche und Rissbildungen können auf die schwache Altschneedecke hinweisen.\nMit der Sonneneinstrahlung und den milden Temperaturen wurde die Schneeoberfläche tagsüber bis in hohe Lagen angefeuchtet. In der Nacht auf Donnerstag bildet sich infolgedessen eine brüchige Schmelzharschkruste.\nEs sind weiterhin Gleitschneelawinen zu erwarten.",
+"sub": "−",
+"weather": [
+{
+"end": "2026-12-15",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 6.5,
+"t2000_min": -2.9,
+"wind": 29,
+"wind_dir": "NW"
+},
+{
+"end": "2026-12-16",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 7.9,
+"t2000_min": 6,
+"wind": 18,
+"wind_dir": "SW"
+},
+{
+"end": "2026-12-17",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 6.3,
+"t2000_min": 1.4,
+"wind": 34,
+"wind_dir": "S"
+}
+]
 }
 },
 "slf_weather": {
@@ -3537,7 +3614,7 @@
 "2026-12-15": {
 "end": "2026-12-15",
 "hn1500": 0,
-"hn2500": 2,
+"hn2500": 0,
 "t2000_max": 6.5,
 "t2000_min": -2.9,
 "wind": 29,
@@ -3548,9 +3625,18 @@
 "hn1500": 0,
 "hn2500": 0,
 "t2000_max": 7.9,
-"t2000_min": 5.9,
+"t2000_min": 6,
 "wind": 18,
 "wind_dir": "SW"
+},
+"2026-12-17": {
+"end": "2026-12-17",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 6.3,
+"t2000_min": 1.4,
+"wind": 34,
+"wind_dir": "S"
 }
 }
 }
