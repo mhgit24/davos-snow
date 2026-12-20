@@ -256,21 +256,21 @@
 "wind_night": 12.422314285714284
 },
 "2026-12-20": {
-"hs": 90.812,
+"hs": 93.262,
 "partial": true,
-"rh_night": 99.88,
-"ta_max": -2.65,
-"ta_min": -3.349,
-"ta_night": -2.901,
-"td_night": -2.9171733814830385,
-"ts0": -0.2944,
-"ts25": -2.7813,
+"rh_night": 99.91428571428571,
+"ta_max": -2.34,
+"ta_min": -3.355,
+"ta_night": -2.7964999999999995,
+"td_night": -2.8080607071609376,
+"ts0": -0.2944090909090909,
+"ts25": -2.7785,
 "tss_min": -4.048,
-"tss_night": -3.4101,
-"wind_dir": 165.8893510988371,
-"wind_max": 40.788000000000004,
-"wind_mean": 16.86672,
-"wind_night": 16.86672
+"tss_night": -3.3763571428571426,
+"wind_dir": 158.84949056223627,
+"wind_max": 51.048,
+"wind_mean": 15.832636363636363,
+"wind_night": 16.625314285714285
 }
 },
 "imis_hn": {
@@ -289,7 +289,8 @@
 "2026-12-15": 0.0,
 "2026-12-16": 0.0,
 "2026-12-17": 0.0,
-"2026-12-18": 0.0
+"2026-12-18": 0.0,
+"2026-12-19": 2.5
 },
 "model": {
 "2026-10-01": {
@@ -3514,29 +3515,31 @@
 "N",
 "NE",
 "E",
-"W",
-"NW"
-],
-"lower": "2200",
-"raw": "persistent_weak_layers",
-"type": "Persistent weak layers"
-},
-{
-"aspects": [
-"N",
-"NE",
-"E",
+"SE",
 "W",
 "NW"
 ],
 "lower": "2200",
 "raw": "wind_slab",
 "type": "Wind slab"
+},
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"SE",
+"W",
+"NW"
+],
+"lower": "2200",
+"raw": "persistent_weak_layers",
+"type": "Persistent weak layers"
 }
 ],
 "snowpack": "The snow layering is unfavourable. Particularly on west, north and east-facing slopes, avalanches can be triggered in a faceted, soft weak layer in the middle part of the snowpack. As individual avalanche releases in recent days have shown, above 2500 m avalanches can in some cases also be triggered in a weak layer near the ground and release the entire snowpack.",
 "snowpack_de": "Der Schneedeckenaufbau ist ungünstig. Besonders an West-, Nord- und Osthängen können Lawinen in einer kantig aufgebauten, weichen Schwachschicht im mittleren Teil der Schneedecke ausgelöst werden. Wie einzelne Lawinenabgänge in den vergangenen Tagen zeigten, können Lawinen oberhalb von 2500 m teils auch in einer bodennahen Schwachschicht anbrechen und die gesamte Schneedecke mitreissen.",
-"sub": "−",
+"sub": "=",
 "weather": [
 {
 "end": "2026-12-18",
@@ -3550,19 +3553,19 @@
 {
 "end": "2026-12-19",
 "hn1500": 0,
-"hn2500": 1,
-"t2000_max": 1.3,
+"hn2500": 2,
+"t2000_max": 1.5,
 "t2000_min": -0.7,
 "wind": 43,
 "wind_dir": "S"
 },
 {
 "end": "2026-12-20",
-"hn1500": 0,
-"hn2500": 11,
-"t2000_max": 2.1,
-"t2000_min": -0.2,
-"wind": 55,
+"hn1500": 5,
+"hn2500": 18,
+"t2000_max": 1.2,
+"t2000_min": -1,
+"wind": 53,
 "wind_dir": "S"
 }
 ]
@@ -3887,19 +3890,19 @@
 "2026-12-19": {
 "end": "2026-12-19",
 "hn1500": 0,
-"hn2500": 1,
-"t2000_max": 1.3,
+"hn2500": 2,
+"t2000_max": 1.5,
 "t2000_min": -0.7,
 "wind": 43,
 "wind_dir": "S"
 },
 "2026-12-20": {
 "end": "2026-12-20",
-"hn1500": 0,
-"hn2500": 11,
-"t2000_max": 2.1,
-"t2000_min": -0.2,
-"wind": 55,
+"hn1500": 5,
+"hn2500": 18,
+"t2000_max": 1.2,
+"t2000_min": -1,
+"wind": 53,
 "wind_dir": "S"
 }
 }
