@@ -324,21 +324,38 @@
 "wind_night": 7.124657142857143
 },
 "2026-12-24": {
-"hs": 96.687,
-"partial": true,
+"hs": 104.187,
+"partial": false,
 "rh_night": 99.65714285714286,
-"ta_max": -3.397,
+"ta_max": -2.757,
 "ta_min": -8.74,
 "ta_night": -6.337428571428572,
 "td_night": -6.382370241679432,
-"ts0": -0.28259375,
+"ts0": -0.2825625,
 "ts25": -2.8176428571428573,
 "tss_min": -9.62,
 "tss_night": -7.337214285714286,
-"wind_dir": 300.3851329396117,
-"wind_max": 45.072,
-"wind_mean": 8.8212375,
+"wind_dir": 292.4224348679564,
+"wind_max": 59.652,
+"wind_mean": 11.091225,
 "wind_night": 7.027457142857143
+},
+"2026-12-25": {
+"hs": 120.337,
+"partial": true,
+"rh_night": 99.86428571428571,
+"ta_max": -2.264,
+"ta_min": -5.193,
+"ta_night": -4.250214285714286,
+"td_night": -4.268301987692581,
+"ts0": -0.2854090909090909,
+"ts25": -2.807785714285714,
+"tss_min": -5.688,
+"tss_night": -4.7095714285714285,
+"wind_dir": 301.6975285269349,
+"wind_max": 55.26,
+"wind_mean": 14.494254545454547,
+"wind_night": 11.306314285714286
 }
 },
 "imis_hn": {
@@ -362,7 +379,8 @@
 "2026-12-20": 11.9,
 "2026-12-21": 4.9,
 "2026-12-22": 0.0,
-"2026-12-23": 2.0
+"2026-12-23": 2.0,
+"2026-12-24": 23.4
 },
 "model": {
 "2026-10-01": {
@@ -3932,8 +3950,8 @@
 "NW"
 ],
 "lower": "2000",
-"raw": "new_snow",
-"type": "New snow"
+"raw": "wind_slab",
+"type": "Wind slab"
 },
 {
 "aspects": [
@@ -3968,7 +3986,7 @@
 ],
 "snowpack": "The snow layering is unfavourable over a wide area.\nFaceted weak layers are present both in the middle part of the snowpack and at the snow base, especially on west-, north- and east-facing slopes above around 2400 m. Avalanches can be triggered in these layers and release the entire snowpack. In addition, fresh wind slabs are prone to triggering.\nBelow around 1800 m, the snow will become moist with the rain.",
 "snowpack_de": "Der Schneedeckenaufbau ist verbreitet ungünstig.\nKantig aufgebaute Schwachschichten sind einerseits im mittleren Teil der Schneedecke und andererseits an der Basis der Schneedecke besonders an West-, Nord- und Osthängen oberhalb von rund 2400 m vorhanden. Lawinen können in diesen Schichten ausgelöst werden und die ganze Schneedecke mitreissen. Zudem sind frische Triebschneeansammlungen störanfällig.\nUnterhalb von rund 1800 m wird der Schnee mit dem Regen feucht.",
-"sub": "=",
+"sub": "+",
 "weather": [
 {
 "end": "2026-12-23",
@@ -3982,20 +4000,20 @@
 {
 "end": "2026-12-24",
 "hn1500": 0,
-"hn2500": 2,
+"hn2500": 6,
 "t2000_max": 1.1,
 "t2000_min": -4.9,
-"wind": 40,
+"wind": 44,
 "wind_dir": "NW"
 },
 {
 "end": "2026-12-25",
 "hn1500": 0,
-"hn2500": 27,
-"t2000_max": -0.1,
-"t2000_min": -3.3,
-"wind": 46,
-"wind_dir": "NW"
+"hn2500": 29,
+"t2000_max": 0,
+"t2000_min": -2.2,
+"wind": 42,
+"wind_dir": "N"
 }
 ]
 }
@@ -4364,20 +4382,20 @@
 "2026-12-24": {
 "end": "2026-12-24",
 "hn1500": 0,
-"hn2500": 2,
+"hn2500": 6,
 "t2000_max": 1.1,
 "t2000_min": -4.9,
-"wind": 40,
+"wind": 44,
 "wind_dir": "NW"
 },
 "2026-12-25": {
 "end": "2026-12-25",
 "hn1500": 0,
-"hn2500": 27,
-"t2000_max": -0.1,
-"t2000_min": -3.3,
-"wind": 46,
-"wind_dir": "NW"
+"hn2500": 29,
+"t2000_max": 0,
+"t2000_min": -2.2,
+"wind": 42,
+"wind_dir": "N"
 }
 }
 }
