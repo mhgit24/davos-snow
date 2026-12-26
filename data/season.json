@@ -1390,6 +1390,20 @@
 "wind_max": 94.0,
 "wind_mean": 23.7375,
 "wind_night": 12.728571428571428
+},
+"2026-12-25": {
+"cloud_night": 100.0,
+"hn": 18.48,
+"hs_raw": 83.0,
+"rain": 0,
+"rh_night": 96.14285714285714,
+"ta_max": -1.4,
+"ta_min": -5.9,
+"ta_night": -5.214285714285714,
+"td_night": -5.732864416573949,
+"wind_max": 82.8,
+"wind_mean": 23.304166666666664,
+"wind_night": 20.957142857142856
 }
 },
 "slf": {
@@ -4016,6 +4030,103 @@
 "wind_dir": "N"
 }
 ]
+},
+"2026-12-26": {
+"level": 3,
+"problems": [
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"SE",
+"S",
+"SW",
+"W",
+"NW"
+],
+"lower": "2000",
+"raw": "persistent_weak_layers",
+"type": "Persistent weak layers"
+},
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"SE",
+"S",
+"SW",
+"W",
+"NW"
+],
+"lower": "2000",
+"raw": "wind_slab",
+"type": "Wind slab"
+},
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"SE",
+"S",
+"SW",
+"W",
+"NW"
+],
+"lower": null,
+"raw": "gliding_snow",
+"type": "Gliding snow"
+},
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"SE",
+"S",
+"SW",
+"W",
+"NW"
+],
+"lower": null,
+"raw": "wet_snow",
+"type": "Wet snow"
+}
+],
+"snowpack": "The snow layering is unfavourable over a wide area.\nFaceted weak layers are present both in the middle part of the snowpack and at the snow base, especially on west-, north- and east-facing slopes above approximately 2400 m. Avalanches can be triggered in these layers and release the entire snowpack. In addition, instabilities are present in near-surface snow layers.\nBelow approximately 1800 m, a crust will form in places on the snow surface overnight to Saturday. This will soften during the day with warmth and incoming radiation on steep south-facing slopes.",
+"snowpack_de": "Der Schneedeckenaufbau ist verbreitet ungünstig.\nKantig aufgebaute Schwachschichten sind einerseits im mittleren Teil der Schneedecke und andererseits an der Basis der Schneedecke besonders an West-, Nord- und Osthängen oberhalb von rund 2400 m vorhanden. Lawinen können in diesen Schichten ausgelöst werden und die ganze Schneedecke mitreissen. Zudem sind in oberflächennahen Schneeschichten Instabilitäten vorhanden.\nUnterhalb von rund 1800 m entsteht in der Nacht auf Samstag an der Schneeoberfläche teils eine Kruste. Diese weicht mit Wärme und Sonneneinstrahlung tagsüber an steilen Südhängen auf.",
+"sub": "=",
+"weather": [
+{
+"end": "2026-12-24",
+"hn1500": 0,
+"hn2500": 2,
+"t2000_max": 1.1,
+"t2000_min": -4.9,
+"wind": 44,
+"wind_dir": "NW"
+},
+{
+"end": "2026-12-25",
+"hn1500": 0,
+"hn2500": 33,
+"t2000_max": 1,
+"t2000_min": -2.2,
+"wind": 45,
+"wind_dir": "N"
+},
+{
+"end": "2026-12-26",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 6,
+"t2000_min": -0.1,
+"wind": 39,
+"wind_dir": "N"
+}
+]
 }
 },
 "slf_weather": {
@@ -4382,7 +4493,7 @@
 "2026-12-24": {
 "end": "2026-12-24",
 "hn1500": 0,
-"hn2500": 6,
+"hn2500": 2,
 "t2000_max": 1.1,
 "t2000_min": -4.9,
 "wind": 44,
@@ -4391,10 +4502,19 @@
 "2026-12-25": {
 "end": "2026-12-25",
 "hn1500": 0,
-"hn2500": 29,
-"t2000_max": 0,
+"hn2500": 33,
+"t2000_max": 1,
 "t2000_min": -2.2,
-"wind": 42,
+"wind": 45,
+"wind_dir": "N"
+},
+"2026-12-26": {
+"end": "2026-12-26",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 6,
+"t2000_min": -0.1,
+"wind": 39,
 "wind_dir": "N"
 }
 }
