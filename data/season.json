@@ -358,20 +358,20 @@
 "wind_night": 11.306314285714286
 },
 "2026-12-26": {
-"hs": 110.862,
+"hs": 110.087,
 "partial": true,
 "rh_night": null,
-"ta_max": 4.822,
+"ta_max": 6.534,
 "ta_min": -1.191,
 "ta_night": null,
 "td_night": null,
-"ts0": -0.2763333333333334,
+"ts0": -0.2812,
 "ts25": null,
-"tss_min": -10.13,
+"tss_min": -14.53,
 "tss_night": null,
-"wind_dir": 296.34902752869834,
+"wind_dir": 295.910650174457,
 "wind_max": 18.730800000000002,
-"wind_mean": 5.2482,
+"wind_mean": 5.21268,
 "wind_night": 0.0
 }
 },
