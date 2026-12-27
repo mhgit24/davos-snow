@@ -373,6 +373,23 @@
 "wind_max": 18.730800000000002,
 "wind_mean": 5.21268,
 "wind_night": 0.0
+},
+"2026-12-27": {
+"hs": 110.062,
+"partial": true,
+"rh_night": 28.198888888888888,
+"ta_max": 4.732,
+"ta_min": 1.663,
+"ta_night": 2.6305555555555555,
+"td_night": -14.007831470262241,
+"ts0": -0.283,
+"ts25": -2.398,
+"tss_min": -12.3,
+"tss_night": -10.264444444444443,
+"wind_dir": 333.63786820146447,
+"wind_max": 34.848,
+"wind_mean": 12.7672,
+"wind_night": 12.7672
 }
 },
 "imis_hn": {
@@ -1422,6 +1439,20 @@
 "wind_max": 82.8,
 "wind_mean": 23.304166666666664,
 "wind_night": 20.957142857142856
+},
+"2026-12-26": {
+"cloud_night": 62.285714285714285,
+"hn": 0,
+"hs_raw": 86.0,
+"rain": 0,
+"rh_night": 93.42857142857143,
+"ta_max": 4.1,
+"ta_min": -1.7,
+"ta_night": -1.4285714285714286,
+"td_night": -2.351928934893128,
+"wind_max": 52.2,
+"wind_mean": 9.15,
+"wind_night": 17.04285714285714
 }
 },
 "slf": {
@@ -4145,6 +4176,88 @@
 "wind_dir": "N"
 }
 ]
+},
+"2026-12-27": {
+"level": 2,
+"problems": [
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"SE",
+"S",
+"SW",
+"W",
+"NW"
+],
+"lower": "2000",
+"raw": "wind_slab",
+"type": "Wind slab"
+},
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"SE",
+"S",
+"SW",
+"W",
+"NW"
+],
+"lower": "2000",
+"raw": "persistent_weak_layers",
+"type": "Persistent weak layers"
+},
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"SE",
+"S",
+"SW",
+"W",
+"NW"
+],
+"lower": null,
+"raw": "gliding_snow",
+"type": "Gliding snow"
+}
+],
+"snowpack": "Above approximately 2200 m, the near-surface layers are in some cases still prone to triggering, especially on shady slopes. On steep south-facing slopes, a crust will form on the snow surface overnight to Sunday.\nWith a little new snow, small wind slabs will form as the day progresses, especially adjacent to ridgelines. In deeper layers of the old snowpack, people can still release fractures only in isolated cases, especially where the snow cover is rather shallow or at transitions from shallow to deep snow.",
+"snowpack_de": "Oberhalb von rund 2200 m sind die oberflächennahen Schichten vor allem an Schattenhängen teils noch störanfällig. An steilen Südhängen bildet sich in der Nacht auf Sonntag eine Kruste an der Schneeoberfläche.\nMit wenig Neuschnee entstehen im Tagesverlauf vor allem in Kammlagen kleine Triebschneeansammlungen. In tieferen Schichten der Altschneedecke können Personen nur noch vereinzelt Brüche auslösen, vor allem an eher schneearmen Stellen oder an Übergängen von wenig zu viel Schnee.",
+"sub": "+",
+"weather": [
+{
+"end": "2026-12-25",
+"hn1500": 0,
+"hn2500": 33,
+"t2000_max": 1,
+"t2000_min": -2.2,
+"wind": 42,
+"wind_dir": "N"
+},
+{
+"end": "2026-12-26",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 6.4,
+"t2000_min": 0.6,
+"wind": 38,
+"wind_dir": "N"
+},
+{
+"end": "2026-12-27",
+"hn1500": 0,
+"hn2500": 3,
+"t2000_max": 7,
+"t2000_min": -5,
+"wind": 25,
+"wind_dir": "NW"
+}
+]
 }
 },
 "slf_weather": {
@@ -4520,7 +4633,7 @@
 "2026-12-25": {
 "end": "2026-12-25",
 "hn1500": 0,
-"hn2500": 29,
+"hn2500": 33,
 "t2000_max": 1,
 "t2000_min": -2.2,
 "wind": 42,
@@ -4530,10 +4643,19 @@
 "end": "2026-12-26",
 "hn1500": 0,
 "hn2500": 0,
-"t2000_max": 6.1,
+"t2000_max": 6.4,
 "t2000_min": 0.6,
 "wind": 38,
 "wind_dir": "N"
+},
+"2026-12-27": {
+"end": "2026-12-27",
+"hn1500": 0,
+"hn2500": 3,
+"t2000_max": 7,
+"t2000_min": -5,
+"wind": 25,
+"wind_dir": "NW"
 }
 }
 }
