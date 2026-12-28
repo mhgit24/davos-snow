@@ -375,21 +375,38 @@
 "wind_night": 11.820342857142856
 },
 "2026-12-27": {
-"hs": 108.662,
-"partial": true,
+"hs": 108.537,
+"partial": false,
 "rh_night": 39.424285714285716,
 "ta_max": 4.732,
 "ta_min": -9.49,
 "ta_night": 1.1776428571428572,
 "td_night": -11.136404408771314,
-"ts0": -0.27763043478260874,
+"ts0": -0.2773541666666667,
 "ts25": -2.3877142857142855,
 "tss_min": -12.3,
 "tss_night": -9.468857142857143,
-"wind_dir": 327.3217430188736,
+"wind_dir": 326.9101175899977,
 "wind_max": 44.028000000000006,
-"wind_mean": 11.632147826086959,
+"wind_mean": 11.593350000000001,
 "wind_night": 13.895742857142858
+},
+"2026-12-28": {
+"hs": 108.46199999999999,
+"partial": true,
+"rh_night": 99.1,
+"ta_max": -6.759,
+"ta_min": -7.977,
+"ta_night": -7.742454545454546,
+"td_night": -7.859321569939281,
+"ts0": -0.271,
+"ts25": -2.307,
+"tss_min": -9.74,
+"tss_night": -8.409727272727274,
+"wind_dir": 318.5049119523575,
+"wind_max": 29.988,
+"wind_mean": 5.950472727272727,
+"wind_night": 5.950472727272727
 }
 },
 "imis_hn": {
@@ -4259,6 +4276,73 @@
 "wind_dir": "NW"
 }
 ]
+},
+"2026-12-28": {
+"level": 2,
+"problems": [
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"SE",
+"S",
+"SW",
+"W",
+"NW"
+],
+"lower": "2000",
+"raw": "wind_slab",
+"type": "Wind slab"
+},
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"SE",
+"S",
+"SW",
+"W",
+"NW"
+],
+"lower": "2000",
+"raw": "persistent_weak_layers",
+"type": "Persistent weak layers"
+}
+],
+"snowpack": "With a small amount of new snow, small wind slabs formed especially adjacent to ridgelines. In addition, above around 2200 m, near-surface layers are in some cases still prone to triggering, especially on shady slopes.\nIn deeper layers of the old snowpack, people can release fractures only in very isolated cases now, especially where the snow cover is rather shallow or at transitions from shallow to deep snow.\nIndividual gliding avalanches are still possible.",
+"snowpack_de": "Mit wenig Neuschnee entstanden vor allem in Kammlagen kleine Triebschneeansammlungen. Zudem sind oberhalb von rund 2200 m oberflächennahe Schichten vor allem an Schattenhängen teils noch störanfällig.\nIn tieferen Schichten der Altschneedecke können Personen nur noch sehr vereinzelt Brüche auslösen, vor allem an eher schneearmen Stellen oder an Übergängen von wenig zu viel Schnee.\nEinzelne Gleitschneelawinen sind weiterhin möglich.",
+"sub": "+",
+"weather": [
+{
+"end": "2026-12-26",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 6.4,
+"t2000_min": 0.6,
+"wind": 38,
+"wind_dir": "N"
+},
+{
+"end": "2026-12-27",
+"hn1500": 0,
+"hn2500": 5,
+"t2000_max": 7.1,
+"t2000_min": -5.1,
+"wind": 38,
+"wind_dir": "NW"
+},
+{
+"end": "2026-12-28",
+"hn1500": 3,
+"hn2500": 5,
+"t2000_max": -1.3,
+"t2000_min": -5.5,
+"wind": 38,
+"wind_dir": "NW"
+}
+]
 }
 },
 "slf_weather": {
@@ -4652,10 +4736,19 @@
 "2026-12-27": {
 "end": "2026-12-27",
 "hn1500": 0,
-"hn2500": 4,
+"hn2500": 5,
 "t2000_max": 7.1,
-"t2000_min": -5,
-"wind": 34,
+"t2000_min": -5.1,
+"wind": 38,
+"wind_dir": "NW"
+},
+"2026-12-28": {
+"end": "2026-12-28",
+"hn1500": 3,
+"hn2500": 5,
+"t2000_max": -1.3,
+"t2000_min": -5.5,
+"wind": 38,
 "wind_dir": "NW"
 }
 }
