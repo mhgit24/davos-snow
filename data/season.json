@@ -393,20 +393,37 @@
 },
 "2026-12-28": {
 "hs": 108.412,
-"partial": true,
+"partial": false,
 "rh_night": 96.37142857142858,
 "ta_max": -2.811,
 "ta_min": -7.977,
 "ta_night": -7.352571428571429,
 "td_night": -7.83119632548328,
-"ts0": -0.2699782608695652,
+"ts0": -0.2700416666666667,
 "ts25": -2.3073571428571427,
 "tss_min": -14.83,
 "tss_night": -8.14942857142857,
-"wind_dir": 312.98768733512355,
+"wind_dir": 312.8816380459318,
 "wind_max": 36.75600000000001,
-"wind_mean": 10.276278260869566,
+"wind_mean": 10.380374999999999,
 "wind_night": 6.890142857142858
+},
+"2026-12-29": {
+"hs": 107.787,
+"partial": true,
+"rh_night": 99.6923076923077,
+"ta_max": -6.514,
+"ta_min": -8.07,
+"ta_night": -7.162,
+"td_night": -7.202045595080126,
+"ts0": -0.26784615384615384,
+"ts25": -2.319769230769231,
+"tss_min": -19.48,
+"tss_night": -12.028153846153845,
+"wind_dir": 323.304842338039,
+"wind_max": 23.659200000000002,
+"wind_mean": 6.442892307692307,
+"wind_night": 6.442892307692307
 }
 },
 "imis_hn": {
@@ -4344,6 +4361,73 @@
 "wind_dir": "NW"
 }
 ]
+},
+"2026-12-29": {
+"level": 2,
+"problems": [
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"SE",
+"S",
+"SW",
+"W",
+"NW"
+],
+"lower": "2000",
+"raw": "wind_slab",
+"type": "Wind slab"
+},
+{
+"aspects": [
+"N",
+"NE",
+"E",
+"SE",
+"S",
+"SW",
+"W",
+"NW"
+],
+"lower": "2000",
+"raw": "persistent_weak_layers",
+"type": "Persistent weak layers"
+}
+],
+"snowpack": "The snow layering is mostly favourable. Especially on west-, north- and east-facing slopes above approximately 2400 m, weak layers are present in the middle and lower part of the snowpack. These are generally well covered and can be triggered by people only in isolated cases, especially in places where the snow cover is shallow, but can then release the entire snowpack. Since Saturday, fewer avalanches have been triggered by people than in the preceding days.",
+"snowpack_de": "Der Schneedeckenaufbau ist mehrheitlich günstig. Besonders an West-, Nord- und Osthängen oberhalb von rund 2400 m sind Schwachschichten im mittleren und unteren Teil der Schneedecke vorhanden. Diese sind meist gut überlagert und können nur vereinzelt und besonders an schneearmen Stellen durch Personen ausgelöst werden, dann aber die ganze Schneedecke mitreissen. Seit Samstag wurden weniger Lawinen durch Personen ausgelöst als in den Tagen zuvor.",
+"sub": "+",
+"weather": [
+{
+"end": "2026-12-27",
+"hn1500": 0,
+"hn2500": 5,
+"t2000_max": 7.1,
+"t2000_min": -4.6,
+"wind": 38,
+"wind_dir": "NW"
+},
+{
+"end": "2026-12-28",
+"hn1500": 0,
+"hn2500": 4,
+"t2000_max": 0,
+"t2000_min": -5,
+"wind": 40,
+"wind_dir": "NW"
+},
+{
+"end": "2026-12-29",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 0.7,
+"t2000_min": -2.5,
+"wind": 34,
+"wind_dir": "NW"
+}
+]
 }
 },
 "slf_weather": {
@@ -4737,7 +4821,7 @@
 "2026-12-27": {
 "end": "2026-12-27",
 "hn1500": 0,
-"hn2500": 4,
+"hn2500": 5,
 "t2000_max": 7.1,
 "t2000_min": -4.6,
 "wind": 38,
@@ -4745,11 +4829,20 @@
 },
 "2026-12-28": {
 "end": "2026-12-28",
-"hn1500": 2,
-"hn2500": 5,
-"t2000_max": -1,
+"hn1500": 0,
+"hn2500": 4,
+"t2000_max": 0,
 "t2000_min": -5,
 "wind": 40,
+"wind_dir": "NW"
+},
+"2026-12-29": {
+"end": "2026-12-29",
+"hn1500": 0,
+"hn2500": 0,
+"t2000_max": 0.7,
+"t2000_min": -2.5,
+"wind": 34,
 "wind_dir": "NW"
 }
 }
